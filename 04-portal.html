@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="02/12/2026 12:19 (Brasília), GitHub Pages, commit 2941d8d">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("present") === "1") document.documentElement.classList.add("is-presenting");
+  if (params.get("embed") === "1") document.documentElement.classList.add("tenant-embed");
+})();
+</script>
+
+<link rel="icon" href="assets/favicon.svg?v=20261201" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=20261201" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="favicon.ico?v=20261201">
+<link rel="apple-touch-icon" href="assets/favicon-180.png?v=20261201">
+<title>04 · Portal do cliente — iMoview</title>
+<meta name="description" content="Canvas da frente 04: portal do proprietário e do inquilino Iterlex.">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/canvas.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/tenant.css">
+<link rel="stylesheet" href="assets/portal.css">
+<style>
+  .pt--owner { height: 1300px; }
+  .pt--statement { height: 1264px; }
+  .pt--tenant { height: 1223px; }
+  .pt--request { height: 1370px; }
+  .pt--owner-request { height: 1410px; }
+  .pt .eyebrow { font-size: 9px; }
+  .pt .badge { height: 20px; font-size: 8px; }
+  .pt .badge--brass { background: transparent; }
+  .pt .btn { font-size: 10px; height: 32px; }
+  .pt .pt__hero .btn { height: 33px; }
+
+  .pt-kicker { display: flex; align-items: center; gap: 8px; }
+  .pt-kicker .rule { width: 22px; height: 1px; background: var(--brass); }
+
+  .pt-summary { display: grid; grid-template-columns: 1.2fr 1fr 1fr; background: var(--surface); border: 1px solid var(--line); }
+  .pt-summary > div { padding: 14px 18px; border-left: 1px solid var(--line); }
+  .pt-summary > div:first-child { border-left: 0; }
+  .pt-summary span { display: block; font-size: 8px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+  .pt-summary b { display: block; font-family: var(--font-display); font-size: 23px; font-weight: 430; line-height: 1; margin-top: 6px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .pt-summary small { display: block; font-family: var(--font-text); font-size: 9px; color: var(--ink-3); margin-top: 5px; }
+
+  .pt-statement-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .pt-statement-head .amount { text-align: right; }
+  .pt-statement-head .amount span { display: block; font-size: 8px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .pt-statement-head .amount b { display: block; font-family: var(--font-display); font-size: 46px; font-weight: 370; letter-spacing: -.04em; line-height: 1; margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+  .pt-receipt { display: grid; grid-template-columns: 1fr auto; gap: 10px 24px; align-items: center; }
+  .pt-receipt__line { display: flex; justify-content: space-between; gap: 18px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 9.5px; color: var(--ink-2); }
+  .pt-receipt__line b { font-weight: 550; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pt-receipt__line--total { border-bottom: 0; border-top: 1px solid var(--line-strong); margin-top: 3px; padding-top: 10px; font-size: 10px; }
+  .pt-receipt__line--total b { font-family: var(--font-display); font-size: 24px; font-weight: 440; letter-spacing: -.02em; }
+  .pt-receipt__side { width: 160px; border-left: 1px solid var(--line); padding-left: 16px; }
+  .pt-receipt__side span { display: block; font-size: 8px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .pt-receipt__side b { display: block; font-size: 10px; font-weight: 600; margin-top: 5px; line-height: 1.35; }
+  .pt-receipt__side p { font-size: 8.5px; color: var(--ink-3); line-height: 1.45; margin-top: 4px; }
+
+  .pt-source { display: flex; gap: 11px; align-items: flex-start; padding: 12px 14px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 14%, transparent); }
+  .pt-source .icon { color: var(--accent); margin-top: 1px; }
+  .pt-source b { display: block; font-size: 10px; font-weight: 600; color: var(--accent); }
+  .pt-source p { font-size: 9px; color: var(--accent); line-height: 1.5; margin-top: 3px; }
+  .pt-source code { font-family: var(--font-text); font-size: 8px; background: color-mix(in srgb, var(--accent) 8%, transparent); padding: 1px 4px; }
+
+  .pt-retention { background: var(--warning-soft); border: 1px solid color-mix(in srgb, var(--warning) 16%, transparent); padding: 11px 13px; }
+  .pt-retention b { display: flex; align-items: center; gap: 6px; font-size: 9.5px; color: var(--warning); font-weight: 650; }
+  .pt-retention p { font-size: 9px; color: var(--warning); line-height: 1.5; margin-top: 4px; }
+
+  .pt-help { display: flex; align-items: center; gap: 12px; padding: 13px 16px; }
+  .pt-help .icon { color: var(--brass); }
+  .pt-help b { display: block; font-size: 10px; font-weight: 600; }
+  .pt-help span { display: block; font-size: 9px; color: var(--ink-3); margin-top: 1px; }
+  .pt-help .btn { margin-left: auto; height: 29px; font-size: 9px; }
+
+  .pt-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); background: var(--surface); }
+  .pt-step { padding: 13px 15px; border-left: 1px solid var(--line); display: flex; gap: 9px; align-items: flex-start; }
+  .pt-step:first-child { border-left: 0; }
+  .pt-step__num { width: 20px; height: 20px; border: 1px solid var(--line-strong); display: grid; place-items: center; font-size: 9.5px; line-height: 1; font-family: var(--font-display); color: var(--ink-3); flex: 0 0 auto; }
+  .pt-step--done .pt-step__num { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .pt-step b { display: block; font-size: 9.5px; font-weight: 600; }
+  .pt-step > div > span { display: block; font-size: 8.5px; color: var(--ink-3); line-height: 1.45; margin-top: 2px; }
+
+  .pt-request-title { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .pt-request-title .code { font-family: var(--font-display); font-size: 22px; color: var(--ink-3); font-weight: 400; letter-spacing: -.015em; }
+  .pt-request-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 9px; color: var(--ink-3); margin-top: 6px; }
+  .pt-request-meta span { display: inline-flex; align-items: center; gap: 4px; }
+  .pt-request-meta i { width: 2px; height: 2px; border-radius: 50%; background: var(--line-strong); }
+  .pt-photo-grid { display: flex; gap: 8px; margin-top: 12px; }
+  .pt-photo-grid img { width: 152px; height: 104px; object-fit: cover; border: 1px solid var(--line); }
+  .pt-photo-grid .more { width: 72px; height: 104px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--surface-sunken); color: var(--ink-2); font-size: 9px; }
+  .pt-desc { font-size: 10px; color: var(--ink-2); line-height: 1.6; }
+  .pt-quote-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 8.5px; color: var(--positive); font-weight: 600; }
+  .pt-reply { display: flex; gap: 7px; padding: 10px 13px; border-top: 1px solid var(--line); background: var(--surface); align-items: center; }
+  .pt-reply .input { height: 30px; font-size: 9.5px; }
+  .pt-reply .btn { height: 30px; }
+  .pt-assignee { display: flex; align-items: center; gap: 9px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .pt-assignee:last-child { border-bottom: 0; }
+  .pt-assignee .avatar { width: 28px; height: 28px; font-size: 8px; }
+  .pt-assignee b { display: block; font-size: 9.5px; font-weight: 600; }
+  .pt-assignee > div span { display: block; font-size: 8.5px; color: var(--ink-3); margin-top: 1px; }
+  .pt-assignee .btn { margin-left: auto; height: 27px; font-size: 8.5px; }
+  .pt-sla-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 9px; color: var(--ink-2); }
+  .pt-sla-row:last-child { border-bottom: 0; }
+  .pt-sla-row b { font-weight: 600; color: var(--ink); }
+
+  .pt--m .pt-feature__value { font-size: 34px; }
+  .m-owner .pt__wrap { padding-bottom: 10px; }
+  .m-owner .was-h1 { font-size: 25px; }
+  .m-owner .pt-metrics { margin-top: 10px; }
+  .m-owner .pt-property { padding: 9px 12px; }
+  .m-owner .pt-property img { width: 64px; height: 48px; }
+  .m-owner .pt-property p { display: none; }
+  .m-owner .pt-property__meta { margin-top: 4px; }
+  .m-owner .pt-property__meta span:nth-child(2) { display: none; }
+  .m-owner .pt-card__foot { display: none; }
+  .m-owner .m-hide { display: none; }
+  .m-owner .pt-feature__meta { margin-top: 8px; }
+  .m-owner .pt-feature__head { padding: 9px 12px; }
+  .m-owner .pt-feature__body { padding: 11px 12px; }
+  .m-owner .pt-feature .btn { height: 29px; }
+  .m-owner .pt__footer { display: none; }
+  .m-tenant .pt__wrap { padding-bottom: 12px; }
+  /* O frame fixo de 844px não pode cortar o QR; o card de pagamento mantém a altura do conteúdo. */
+  .m-tenant .pt__wrap > .pt-card:first-of-type { min-height: 333px; }
+  .m-tenant .was-h1 { font-size: 24px; }
+  .m-tenant .pt-pay__amount { font-size: 36px; }
+  .m-tenant .pt-pay__status { margin-top: 9px; }
+  .m-tenant .pt-pay__main { padding: 11px 14px; }
+  .m-tenant .pt-pay__aside { padding: 10px 14px; }
+  .m-tenant .pt-pay__actions { margin-top: 12px; }
+  .m-tenant .pt-pix { grid-template-columns: 68px 1fr; }
+  .m-tenant .pt-pix__qr { width: 68px; height: 68px; }
+  .m-tenant .pt-steps { grid-template-columns: 1fr; }
+  .m-tenant .pt-step { border-left: 0; border-top: 1px solid var(--line); padding: 8px 11px; }
+  .m-tenant .pt-step:first-child { border-top: 0; }
+  .m-tenant .pt__footer { display: none; }
+  .m-tenant .pt-confirm-note { margin-top: 9px; }
+
+  .pt--portfolio, .pt--docs, .pt--payments, .pt--tenant-docs { overflow: hidden; }
+  .pt--portfolio { height: 1240px; }
+  .pt--docs { height: 1220px; }
+  .pt--payments { height: 1470px; }
+  .pt--tenant-docs { height: 1200px; }
+  .pt--docs .pt-doc b, .pt--tenant-docs .pt-doc b { font-size: 9.5px; }
+</style>
+<script>
+(function () {
+  var icon = document.createElement("link");
+  icon.rel = "icon";
+  icon.type = "image/svg+xml";
+  icon.href = "assets/favicon.svg?v=" + Date.now();
+  document.head.appendChild(icon);
+})();
+</script>
+</head>
+<body class="review-body">
+<header class="reviewbar">
+  <div class="reviewbar__inner">
+    <a class="reviewbar__brand" href="index.html">
+      <span class="reviewbar__wordmark">iMoview</span>
+      <span class="reviewbar__sub">Design review · Fase 0</span>
+    </a>
+    <nav class="reviewbar__nav" aria-label="Frentes do ecossistema">
+      <a href="index.html"><span class="idx">00</span> Visão geral</a>
+      <a href="01-site.html"><span class="idx">01</span> Site</a>
+      <a href="02-gestao.html"><span class="idx">02</span> Gestão</a>
+      <a href="03-locacao-financeiro.html"><span class="idx">03</span> Locação · Financeiro</a>
+      <a href="04-portal.html" aria-current="page"><span class="idx">04</span> Portal</a>
+      <a href="05-app.html"><span class="idx">05</span> App · PWA</a>
+      <a href="06-crm.html"><span class="idx">06</span> CRM</a>
+      <a href="07-arquitetura.html"><span class="idx">07</span> Arquitetura</a>
+    </nav>
+    <div class="reviewbar__status"><span class="dot"></span> Em aprovação</div>
+  </div>
+</header>
+
+<main class="review-main">
+  <header class="front-head">
+    <div class="front-head__index">04</div>
+    <div>
+      <p class="eyebrow eyebrow--on-dark" style="color:var(--brass-soft)">Frente 04 · Portal do cliente</p>
+      <h1 class="front-head__title">O cliente vê o que é dele. Nada mais, nada menos.</h1>
+      <p class="front-head__lede">Proprietários acompanham repasses, documentos e imóveis. Inquilinos pagam, falam com a Iterlex e acompanham solicitações. O portal não é uma vitrine: é o mesmo dado da operação, filtrado por vínculo e explicado em linguagem humana.</p>
+    </div>
+    <div class="front-head__meta">
+      <span class="stamp"><span class="dot"></span> Conceito · 11 telas</span>
+      <dl><dt>Superfície</dt><dd>Cliente final</dd></dl>
+      <dl><dt>Acesso</dt><dd>Vínculo explícito</dd></dl>
+      <dl><dt>Regra</dt><dd>Nada presumido</dd></dl>
+    </div>
+  </header>
+
+  <section class="board" aria-labelledby="p1">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">01 · Visão do proprietário</p>
+        <h2 class="board__title" id="p1">A carteira inteira começa pelo próximo repasse.</h2>
+        <p class="board__desc">Renda, imóveis e pendências em uma leitura de cliente, não de operador. Cada valor abre o demonstrativo que o originou; cada imóvel mostra o contrato e o inquilino vigentes.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="1300">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Portal · proprietário</b> · início</span><span>1440 × 1300 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen pt pt--owner">
+          <header class="pt__header">
+            <div class="pt__header-inner">
+              <a class="pt__brand" href="#"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Portal do cliente</small></div></a>
+              <nav class="pt__nav" aria-label="Navegação do portal">
+                <a href="#" class="is-active">Visão geral</a>
+                <a href="#">Meus imóveis</a>
+                <a href="#">Financeiro</a>
+                <a href="#">Documentos</a>
+                <a href="#">Solicitações</a>
+              </nav>
+              <div class="pt__header-tools">
+                <button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button>
+                <div class="pt__user"><span class="avatar">HD</span><div><b>Helena Duarte</b><span>Proprietária</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+              </div>
+            </div>
+          </header>
+          <div class="pt__subbar">
+            <div class="pt__subinner">
+              <div class="pt__crumbs">Portal <span class="sep">/</span> <b>Visão geral</b></div>
+              <div class="pt__context"><span>Você está como</span><b>Proprietária</b><span class="badge badge--brass">3 imóveis</span><span style="color:var(--line-strong)">|</span><span>Outubro de 2026</span></div>
+            </div>
+          </div>
+
+          <div class="pt__wrap">
+            <div class="pt__hero">
+              <div>
+                <div class="pt-kicker"><span class="rule"></span><p class="eyebrow">Portal do proprietário · 22 de outubro</p></div>
+                <h3 class="was-h1">Boa tarde, Helena.</h3>
+                <p>Seus imóveis estão sob administração da Iterlex. O próximo repasse confirmado está previsto para 10 de novembro.</p>
+              </div>
+              <div class="pt__hero-side">
+                <button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-message"/></svg>Falar com a Iterlex</button>
+                <button class="btn btn--primary"><svg class="icon icon--sm"><use href="#i-download"/></svg>Informe anual</button>
+              </div>
+            </div>
+
+            <div class="pt-metrics">
+              <div class="pt-metric">
+                <span class="pt-metric__label"><svg class="icon icon--sm"><use href="#i-wallet"/></svg>Recebido em outubro</span>
+                <div class="pt-metric__value">R$ 7.300</div>
+                <div class="pt-metric__sub"><span class="status-line status-line--ok"><span class="dot"></span>3 aluguéis confirmados</span></div>
+              </div>
+              <div class="pt-metric">
+                <span class="pt-metric__label"><svg class="icon icon--sm"><use href="#i-calendar"/></svg>Próximo repasse</span>
+                <div class="pt-metric__value">R$ 2.180</div>
+                <div class="pt-metric__sub">10 nov · imóvel AL-1420</div>
+              </div>
+              <div class="pt-metric">
+                <span class="pt-metric__label"><svg class="icon icon--sm"><use href="#i-building"/></svg>Patrimônio administrado</span>
+                <div class="pt-metric__value">3 <small>imóveis</small></div>
+                <div class="pt-metric__sub">R$ 1,38 mi · avaliação de referência</div>
+              </div>
+            </div>
+
+            <div class="pt-grid pt-grid--main" style="margin-top:16px">
+              <div class="pt-stack">
+                <section class="pt-feature">
+                  <div class="pt-feature__head">
+                    <div><p class="eyebrow">Próximo repasse · AL-1420</p></div>
+                    <span class="badge badge--success pt-feature__stamp">Confirmado</span>
+                  </div>
+                  <div class="pt-feature__body">
+                    <div class="pt-feature__split">
+                      <div>
+                        <div class="pt-feature__value">R$ 2.180<small>,00</small></div>
+                        <div class="pt-feature__meta"><span>Crédito em <b>10 de novembro</b></span><span>Itaú · conta •• 4421</span></div>
+                      </div>
+                      <div class="pt-feature__rows">
+                        <div class="pt-feature__row"><span>Aluguel confirmado</span><b>R$ 2.400,00</b></div>
+                        <div class="pt-feature__row"><span>Taxa de administração</span><b>− R$ 192,00</b></div>
+                        <div class="pt-feature__row"><span>Seguro-fiança</span><b>− R$ 28,00</b></div>
+                      </div>
+                    </div>
+                    <div class="row between" style="margin-top:16px">
+                      <span style="font-size:9px;color:var(--deep-muted);display:inline-flex;align-items:center;gap:6px"><svg class="icon icon--sm"><use href="#i-shield"/></svg>Valor confirmado por conciliação bancária em 11/10</span>
+                      <button class="btn btn--on-dark">Ver demonstrativo <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></button>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head">
+                    <div><div class="pt-card__title">Seus imóveis</div><div class="pt-card__sub">Contratos ativos e situação de cada unidade</div></div>
+                    <a class="pt-link" href="#">Ver os 3 imóveis <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
+                  </div>
+                  <div class="pt-property">
+                    <img src="assets/img/property-01.jpg" alt="Sala de estar do apartamento AL-1420, Vila Samaha" width="208" height="136">
+                    <div class="pt-property__body">
+                      <div class="pt-property__top"><h4 class="was-h3">Apartamento AL-1420</h4><span class="badge badge--success">Alugado</span></div>
+                      <p>Rua Barão do Rio Branco, 412 · Vila Samaha · 2 quartos · 84 m²</p>
+                      <div class="pt-property__meta"><span>Inquilino <b>Rafael Nogueira</b></span><span>Contrato <b>LOC-2026-0142</b></span><span>Vence <b>10/11/2028</b></span></div>
+                    </div>
+                    <div class="pt-property__side"><b>R$ 2.400</b><span>aluguel mensal</span></div>
+                  </div>
+                  <div class="pt-property">
+                    <img src="assets/img/property-05.jpg" alt="Casa SR-0871, Santa Rita" width="208" height="136">
+                    <div class="pt-property__body">
+                      <div class="pt-property__top"><h4 class="was-h3">Casa SR-0871</h4><span class="badge badge--success">Alugado</span></div>
+                      <p>Avenida Getúlio Vargas, 1.240 · Santa Rita · 3 quartos · 132 m²</p>
+                      <div class="pt-property__meta"><span>Inquilina <b>Clara Moreno</b></span><span>Contrato <b>LOC-2025-0098</b></span><span>Vence <b>01/02/2027</b></span></div>
+                    </div>
+                    <div class="pt-property__side"><b>R$ 2.950</b><span>aluguel mensal</span></div>
+                  </div>
+                  <div class="pt-property">
+                    <img src="assets/img/property-03.jpg" alt="Casa PN-1188, Ponte Alta" width="208" height="136">
+                    <div class="pt-property__body">
+                      <div class="pt-property__top"><h4 class="was-h3">Casa PN-1188</h4><span class="badge badge--success">Alugado</span></div>
+                      <p>Rua São Benedito, 322 · Ponte Alta · 2 quartos · 96 m²</p>
+                      <div class="pt-property__meta"><span>Inquilina <b>Beatriz Lima</b></span><span>Contrato <b>LOC-2026-0121</b></span><span>Reparo elétrico até 28/10</span></div>
+                    </div>
+                    <div class="pt-property__side"><b>R$ 1.950</b><span>aluguel mensal</span></div>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head">
+                    <div><div class="pt-card__title">Documentos recentes</div><div class="pt-card__sub">Contratos, laudos e comprovantes dos seus imóveis</div></div>
+                    <a class="pt-link" href="#">Abrir pasta <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
+                  </div>
+                  <div class="pt-card__body" style="display:grid;grid-template-columns:1fr 1fr;gap:0 24px">
+                    <div class="pt-doc"><svg class="icon"><use href="#i-file"/></svg><div><b>Comprovante de repasse · outubro</b><span>PDF · 82 KB · 11/10/2026</span></div><svg class="icon icon--sm"><use href="#i-download"/></svg></div>
+                    <div class="pt-doc"><svg class="icon"><use href="#i-file"/></svg><div><b>Laudo de vistoria · AL-1420</b><span>PDF · 2,4 MB · 20/10/2026</span></div><svg class="icon icon--sm"><use href="#i-download"/></svg></div>
+                    <div class="pt-doc"><svg class="icon"><use href="#i-file"/></svg><div><b>Contrato LOC-2026-0142</b><span>PDF assinado · 22/10/2026</span></div><svg class="icon icon--sm"><use href="#i-download"/></svg></div>
+                    <div class="pt-doc"><svg class="icon"><use href="#i-file"/></svg><div><b>Extrato anual 2025</b><span>PDF · 318 KB · 15/01/2026</span></div><svg class="icon icon--sm"><use href="#i-download"/></svg></div>
+                  </div>
+                </section>
+              </div>
+
+              <aside class="pt-stack">
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Resumo de outubro</div><div class="pt-card__sub">Competência 10/2026</div></div><span class="badge badge--neutral">Fechado</span></div>
+                  <div class="pt-card__body" style="padding-top:8px;padding-bottom:8px">
+                    <div class="pt-receipt__line"><span>Aluguéis confirmados</span><b>R$ 7.300</b></div>
+                    <div class="pt-receipt__line"><span>Repasses liquidados</span><b>R$ 6.632</b></div>
+                    <div class="pt-receipt__line"><span>Taxas e seguros</span><b>− R$ 668</b></div>
+                    <div class="pt-receipt__line"><span>Saldo em conta</span><b>R$ 0,00</b></div>
+                  </div>
+                  <div class="pt-card__foot"><span>Repasses sempre após confirmação</span><a class="pt-link" href="#">Extrato</a></div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Solicitações</div><div class="pt-card__sub">2 abertas · 1 concluída no mês</div></div><a class="pt-link" href="#">Ver todas</a></div>
+                  <div class="pt-list">
+                    <div class="pt-list__item"><span class="pt-list__icon pt-list__icon--warn"><svg class="icon icon--sm"><use href="#i-wrench"/></svg></span><div><b>Reparo elétrico · PN-1188</b><span>Orçamento aprovado · visita em 24/10</span></div><time>2 d</time></div>
+                    <div class="pt-list__item"><span class="pt-list__icon"><svg class="icon icon--sm"><use href="#i-message"/></svg></span><div><b>Revisão de cláusula · SR-0871</b><span>Aguardando sua confirmação</span></div><time>5 d</time></div>
+                    <div class="pt-list__item"><span class="pt-list__icon pt-list__icon--ok"><svg class="icon icon--sm"><use href="#i-check"/></svg></span><div><b>Vistoria de saída · AL-1420</b><span>Concluída · laudo disponível</span></div><time>12 d</time></div>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Seu gerente</div><div class="pt-card__sub">Atendimento de segunda a sexta, 9h–18h</div></div></div>
+                  <div class="pt-card__body">
+                    <div class="pt-person"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora de carteira · Iterlex Aparecida</span></div></div>
+                    <div class="pt-contact-actions"><button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-message"/></svg>Mensagem</button><button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-phone"/></svg>Ligar</button></div>
+                  </div>
+                </section>
+
+                <div class="pt-note"><svg class="icon icon--sm"><use href="#i-lock"/></svg><p><b>Acesso por vínculo.</b> Você vê apenas os imóveis em que consta como proprietária. Toda consulta a documentos é registrada na trilha de auditoria.</p></div>
+              </aside>
+            </div>
+          </div>
+
+          <footer class="pt__footer">
+            <span class="sig"><span class="dot"></span> Iterlex · dados atualizados em 22/10/2026 às 14h32</span>
+            <span>Sessão protegida · Precisa de ajuda? <a href="#" style="color:var(--accent);font-weight:550">Central do cliente</a></span>
+          </footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption">
+        <p><b style="color:var(--deep-ink);font-weight:550">Leitura de cliente.</b> O próximo repasse é o herói da tela; os demais números servem para contextualizar, não para competir. A carteira e as pendências levam ao registro de origem.</p>
+        <span class="caption-index">01 / 10</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="p2">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">02 · Demonstrativo de repasse</p>
+        <h2 class="board__title" id="p2">O valor não aparece sozinho: ele tem uma história.</h2>
+        <p class="board__desc">Composição, origem, conta de destino, rastro e comprovante. O proprietário consegue responder “de onde veio este dinheiro?” sem abrir um chamado.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="1264">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Portal · proprietário</b> · demonstrativo</span><span>1440 × 1264 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen pt pt--statement">
+          <header class="pt__header">
+            <div class="pt__header-inner">
+              <a class="pt__brand" href="#"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Portal do cliente</small></div></a>
+              <nav class="pt__nav" aria-label="Navegação do portal">
+                <a href="#">Visão geral</a><a href="#">Meus imóveis</a><a href="#" class="is-active">Financeiro</a><a href="#">Documentos</a><a href="#">Solicitações</a>
+              </nav>
+              <div class="pt__header-tools">
+                <button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button>
+                <div class="pt__user"><span class="avatar">HD</span><div><b>Helena Duarte</b><span>Proprietária</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+              </div>
+            </div>
+          </header>
+          <div class="pt__subbar">
+            <div class="pt__subinner">
+              <div class="pt__crumbs">Financeiro <span class="sep">/</span> Extratos <span class="sep">/</span> <b>Outubro 2026</b></div>
+              <div class="pt__context"><span>Imóvel</span><b>AL-1420 · Vila Samaha</b><span style="color:var(--line-strong)">|</span><span>Competência 10/2026</span></div>
+            </div>
+          </div>
+
+          <div class="pt__wrap">
+            <div class="pt-statement-head">
+              <div class="pt__hero" style="display:block;margin:0">
+                <div class="pt-kicker"><span class="rule"></span><p class="eyebrow">Extrato de repasse · RP-2026-0098</p></div>
+                <h3 class="was-h1" style="font-size:38px">Repasse de outubro.</h3>
+                <p>Apartamento AL-1420 · contrato LOC-2026-0142 · proprietária Helena Duarte.</p>
+                <div class="row gap-2" style="margin-top:10px"><span class="badge badge--success">Liquidado</span><span class="badge badge--neutral">Sem retenções</span><span class="badge badge--outline">Comprovante anexado</span></div>
+              </div>
+              <div class="amount"><span>Valor líquido creditado</span><b>R$ 2.180,00</b><div style="font-size:10px;color:var(--ink-3);margin-top:6px">creditado em 11/11/2026 às 14h05</div></div>
+            </div>
+
+            <div class="pt-summary" style="margin-top:20px">
+              <div><span>Recebimento confirmado</span><b>R$ 2.400,00</b><small>PIX · 10/10/2026 · 09h12</small></div>
+              <div><span>Taxas e seguro</span><b>− R$ 220,00</b><small>administração 8% + seguro-fiança</small></div>
+              <div><span>Conta de destino</span><b>Itaú · •• 4421</b><small>Helena Duarte · CPF ***.904.188-**</small></div>
+            </div>
+
+            <div class="pt-grid pt-grid--main" style="margin-top:16px">
+              <div class="pt-stack">
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Composição do repasse</div><div class="pt-card__sub">Cada linha deriva de um evento financeiro confirmado</div></div><button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-download"/></svg>Baixar PDF</button></div>
+                  <div class="pt-card__body" style="padding:0">
+                    <table class="pt-table">
+                      <thead><tr><th>Origem</th><th>Detalhe</th><th class="num">Valor</th></tr></thead>
+                      <tbody>
+                        <tr><td class="strong">Aluguel de outubro<span class="sub">Rafael Nogueira · PIX confirmado</span></td><td>Vencimento 10/10/2026<span class="sub">txid 9f2a...c91 · conciliação 10/10 09h14</span></td><td class="num strong">R$ 2.400,00</td></tr>
+                        <tr><td>Taxa de administração<span class="sub">8% sobre o aluguel</span></td><td>Contrato LOC-2026-0142<span class="sub">prevista em cláusula 5.2</span></td><td class="num">− R$ 192,00</td></tr>
+                        <tr><td>Seguro-fiança<span class="sub">rateio mensal da apólice</span></td><td>Apólice 8842-1<span class="sub">Porto Seguro · vigência 2026–2028</span></td><td class="num">− R$ 28,00</td></tr>
+                        <tr class="total"><td colspan="2"><strong>Repasse líquido</strong><span class="sub">creditado na conta cadastrada</span></td><td class="num">R$ 2.180,00</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Origem do valor</div><div class="pt-card__sub">Por que este valor pode ser considerado confirmado</div></div><span class="badge badge--success">2 fontes</span></div>
+                  <div class="pt-card__body">
+                    <div class="pt-source"><svg class="icon icon--lg"><use href="#i-shield"/></svg><div><b>Webhook assinado + conciliação bancária</b><p>O gateway confirmou o PIX às 09h12 e a conciliação localizou o crédito na conta da Iterlex às 09h14. O repasse foi liberado somente depois das duas confirmações. <code>evt_pix_9f2a</code> · <code>match_1182</code></p></div></div>
+                    <div class="row between" style="margin-top:12px"><span class="meta" style="font-size:9px">Nenhuma baixa manual foi usada neste ciclo.</span><a class="pt-link" href="#">Ver trilha completa <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Documentos deste repasse</div><div class="pt-card__sub">Anexos assinados e comprovantes</div></div></div>
+                  <div class="pt-card__body" style="padding-top:6px;padding-bottom:6px">
+                    <div class="pt-doc"><svg class="icon"><use href="#i-file"/></svg><div><b>Comprovante de TED · Itaú</b><span>PDF · 62 KB · 11/10/2026 14h05</span></div><span class="badge badge--success">Verificado</span></div>
+                    <div class="pt-doc"><svg class="icon"><use href="#i-file"/></svg><div><b>Demonstrativo de repasse · outubro</b><span>PDF · 82 KB · gerado automaticamente</span></div><svg class="icon icon--sm"><use href="#i-download"/></svg></div>
+                    <div class="pt-doc"><svg class="icon"><use href="#i-file"/></svg><div><b>Recibo de aluguel · Rafael Nogueira</b><span>PDF · 44 KB · emitido após confirmação</span></div><svg class="icon icon--sm"><use href="#i-download"/></svg></div>
+                  </div>
+                </section>
+              </div>
+
+              <aside class="pt-stack">
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Rastro do repasse</div><div class="pt-card__sub">Do PIX ao crédito na sua conta</div></div></div>
+                  <div class="pt-timeline">
+                    <div class="pt-tl pt-tl--done"><span class="pt-tl__date">10 out<br>09h12</span><span class="pt-tl__rail"><span class="pt-tl__dot"></span></span><div><b>PIX recebido</b><p>Rafael Nogueira · R$ 2.400,00</p></div></div>
+                    <div class="pt-tl pt-tl--done"><span class="pt-tl__date">10 out<br>09h14</span><span class="pt-tl__rail"><span class="pt-tl__dot"></span></span><div><b>Conciliação confirmada</b><p>Crédito localizado na conta da Iterlex</p></div></div>
+                    <div class="pt-tl pt-tl--done"><span class="pt-tl__date">10 nov<br>11h40</span><span class="pt-tl__rail"><span class="pt-tl__dot"></span></span><div><b>Repasse aprovado</b><p>Marina Costa · alçada financeira</p></div></div>
+                    <div class="pt-tl pt-tl--done"><span class="pt-tl__date">11 nov<br>14h02</span><span class="pt-tl__rail"><span class="pt-tl__dot"></span></span><div><b>TED enviada</b><p>Itaú · conta •• 4421</p></div></div>
+                    <div class="pt-tl pt-tl--current"><span class="pt-tl__date">11 nov<br>14h05</span><span class="pt-tl__rail"><span class="pt-tl__dot"></span></span><div><b>Crédito confirmado</b><p>Comprovante bancário anexado</p></div><time>fim</time></div>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Conta de destino</div><div class="pt-card__sub">Cadastro validado pela titularidade</div></div><span class="badge badge--success">Validada</span></div>
+                  <div class="pt-card__body">
+                    <div class="pt-bank"><svg class="icon"><use href="#i-lock"/></svg><div><b>Itaú Unibanco · ag. 1842</b><span>Conta 44.201-7 · Helena Duarte</span></div></div>
+                    <p style="font-size:8.5px;color:var(--ink-3);line-height:1.5;margin-top:9px">Alterações de conta exigem dupla aprovação e novo envio de documento. O histórico fica disponível para você.</p>
+                    <button class="btn btn--quiet btn--block" style="height:29px;font-size:9px;margin-top:9px"><svg class="icon icon--sm"><use href="#i-edit"/></svg>Solicitar alteração</button>
+                  </div>
+                </section>
+
+                <div class="pt-retention"><b><svg class="icon icon--sm"><use href="#i-alert"/></svg>Sem retenções neste ciclo</b><p>Não há valores retidos para reserva, reparo ou cobrança em aberto. Se houver, cada retenção aparecerá com motivo, prazo e responsável.</p></div>
+
+                <section class="pt-card">
+                  <div class="pt-help"><svg class="icon icon--lg"><use href="#i-message"/></svg><div><b>Dúvida sobre este repasse?</b><span>Fale com a Marina, sua gestora.</span></div><button class="btn btn--quiet">Abrir conversa</button></div>
+                </section>
+              </aside>
+            </div>
+          </div>
+
+          <footer class="pt__footer">
+            <span class="sig"><span class="dot"></span> Documento gerado a partir de eventos confirmados · retenção de 5 anos</span>
+            <span>Contestação disponível por 30 dias · <a href="#" style="color:var(--accent);font-weight:550">Contestar</a></span>
+          </footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption">
+        <p><b style="color:var(--deep-ink);font-weight:550">Confiança demonstrável.</b> A tela não pede que o cliente acredite no número: mostra a origem, as duas confirmações, o comprovante bancário e quem autorizou.</p>
+        <span class="caption-index">02 / 10</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="p3">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">03 · Visão do inquilino</p>
+        <h2 class="board__title" id="p3">Pagar é simples. Saber que foi pago também.</h2>
+        <p class="board__desc">O boleto e o PIX convivem no mesmo lugar. A tela diferencia “emitido”, “aguardando confirmação” e “pago” com honestidade — sem aliviar o inquilino de uma dúvida real.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="1223">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Portal · inquilino</b> · pagamento</span><span>1440 × 1223 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen pt pt--tenant">
+          <header class="pt__header">
+            <div class="pt__header-inner">
+              <a class="pt__brand" href="#"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Portal do cliente</small></div></a>
+              <nav class="pt__nav" aria-label="Navegação do portal">
+                <a href="#" class="is-active">Minha casa</a><a href="#">Pagamentos</a><a href="#">Solicitações</a><a href="#">Documentos</a>
+              </nav>
+              <div class="pt__header-tools">
+                <button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button>
+                <div class="pt__user"><span class="avatar">RN</span><div><b>Rafael Nogueira</b><span>Inquilino</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+              </div>
+            </div>
+          </header>
+          <div class="pt__subbar">
+            <div class="pt__subinner">
+              <div class="pt__crumbs">Minha casa <span class="sep">/</span> <b>Aluguel de novembro</b></div>
+              <div class="pt__context"><span>Imóvel</span><b>AL-1420 · Vila Samaha</b><span style="color:var(--line-strong)">|</span><span>Contrato LOC-2026-0142</span></div>
+            </div>
+          </div>
+
+          <div class="pt__wrap">
+            <div class="pt__hero">
+              <div>
+                <div class="pt-kicker"><span class="rule"></span><p class="eyebrow">Portal do inquilino · competência 11/2026</p></div>
+                <h3 class="was-h1">Sua casa, em dia.</h3>
+                <p>O aluguel de novembro já está disponível. Você pode pagar por PIX ou boleto até 10 de novembro.</p>
+              </div>
+              <div class="pt__hero-side"><button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-message"/></svg>Falar com a Iterlex</button></div>
+            </div>
+
+            <section class="pt-card">
+              <div class="pt-card__head"><div><div class="pt-card__title">Aluguel de novembro</div><div class="pt-card__sub">Emitido em 22/10/2026 · cobrança CB-2026-1182</div></div><span class="badge badge--warning">Aguardando pagamento</span></div>
+              <div class="pt-pay">
+                <div class="pt-pay__main">
+                  <span class="pt-pay__label">Valor a pagar</span>
+                  <div class="pt-pay__amount">R$ 2.400,00</div>
+                  <div class="pt-pay__meta"><span>Vence em <b>10/11/2026</b></span><span>Competência <b>11/2026</b></span><span>Sem multa</span></div>
+                  <div class="pt-pay__status"><span class="dot"></span>Ainda não identificamos o pagamento</div>
+                  <div class="pt-pay__actions"><button class="btn btn--primary"><svg class="icon icon--sm"><use href="#i-copy"/></svg>Copiar PIX</button><button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-download"/></svg>Baixar boleto</button></div>
+                  <div class="pt-confirm-note"><svg class="icon icon--sm"><use href="#i-info"/></svg><p><b>Se você acabou de pagar:</b> a confirmação pode levar até 1 dia útil. O comprovante fica disponível aqui assim que o banco confirmar. Não consideramos o aluguel pago apenas pelo envio ao gateway.</p></div>
+                </div>
+                <div class="pt-pay__aside">
+                  <div class="pt-pix">
+                    <div class="pt-pix__qr"><img src="assets/img/qr-demo.svg" alt="QR Code PIX de demonstração, não escaneável" width="116" height="116"></div>
+                    <div class="pt-pix__code"><label>PIX copia e cola</label><code>00020126580014BR.GOV.BCB.PIX0136inter lex-cb-2026-1182...520400005303986540612500.005802BR</code><button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-copy"/></svg>Copiar código</button></div>
+                  </div>
+                  <h4 class="was-h4" style="margin-top:14px">Prefere boleto?</h4>
+                  <p>O boleto registrado vence no mesmo dia e pode ser pago em qualquer banco até 22h.</p>
+                  <div class="pt-pay__alt"><button class="btn btn--quiet">Abrir boleto</button><button class="btn btn--quiet">Enviar por e-mail</button></div>
+                  <div style="border-top:1px solid var(--line);margin-top:13px;padding-top:10px"><div class="row between"><span style="font-size:9px;color:var(--ink-3)">Pagamento via PIX</span><span class="badge badge--neutral">Instantâneo</span></div><div class="row between" style="margin-top:6px"><span style="font-size:9px;color:var(--ink-3)">Confirmação</span><span style="font-size:9px;color:var(--ink-2)">até 1 dia útil</span></div></div>
+                </div>
+              </div>
+            </section>
+
+            <div class="pt-grid pt-grid--2" style="margin-top:16px">
+              <section class="pt-card">
+                <div class="pt-card__head"><div><div class="pt-card__title">Seu contrato</div><div class="pt-card__sub">LOC-2026-0142 · ativo</div></div><a class="pt-link" href="#">Ver contrato <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                <div class="pt-contract">
+                  <div><span>Aluguel</span><b>R$ 2.400,00</b></div>
+                  <div><span>Vencimento</span><b>Todo dia 10</b></div>
+                  <div><span>Garantia</span><b>Seguro-fiança</b></div>
+                  <div><span>Reajuste</span><b>IGP-M · out/2027</b></div>
+                </div>
+                <div class="pt-card__body" style="border-top:1px solid var(--line);padding-top:11px;padding-bottom:11px">
+                  <div class="pt-list__item" style="padding:0;border:0"><span class="pt-list__icon"><svg class="icon icon--sm"><use href="#i-home"/></svg></span><div><b>Apartamento AL-1420</b><span>Rua Barão do Rio Branco, 412 · Vila Samaha · 84 m²</span></div><a class="pt-link" href="#">Ver imóvel</a></div>
+                </div>
+                <div class="pt-card__foot"><span>Próxima vistoria: 20/10/2027</span><span>Documentos em dia</span></div>
+              </section>
+
+              <section class="pt-card">
+                <div class="pt-card__head"><div><div class="pt-card__title">Próximos vencimentos</div><div class="pt-card__sub">Valores previstos, sujeitos ao reajuste anual</div></div></div>
+                <div class="pt-card__body" style="padding:0">
+                  <table class="pt-table">
+                    <thead><tr><th>Competência</th><th>Vencimento</th><th class="num">Valor</th><th>Status</th></tr></thead>
+                    <tbody>
+                      <tr><td class="strong">Novembro / 2026</td><td>10/11/2026</td><td class="num strong">R$ 2.400</td><td><span class="badge badge--warning">Em aberto</span></td></tr>
+                      <tr><td>Dezembro / 2026</td><td>10/12/2026</td><td class="num">R$ 2.400</td><td><span class="badge badge--neutral">Previsto</span></td></tr>
+                      <tr><td>Janeiro / 2027</td><td>10/01/2027</td><td class="num">R$ 2.400</td><td><span class="badge badge--neutral">Previsto</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="pt-card__foot"><span>Histórico completo em Pagamentos</span><a class="pt-link" href="#">Abrir histórico</a></div>
+              </section>
+            </div>
+
+            <div class="pt-grid pt-grid--2" style="margin-top:16px">
+              <section class="pt-card">
+                <div class="pt-card__head"><div><div class="pt-card__title">Como a confirmação funciona</div><div class="pt-card__sub">O mesmo critério para todo mundo</div></div></div>
+                <div class="pt-card__body" style="padding:0">
+                  <div class="pt-steps" style="border:0">
+                    <div class="pt-step pt-step--done"><span class="pt-step__num">1</span><div><b>Cobrança emitida</b><span>Documento e PIX gerados com o valor do contrato.</span></div></div>
+                    <div class="pt-step"><span class="pt-step__num">2</span><div><b>Pagamento enviado</b><span>Seu banco ou o gateway registra a tentativa.</span></div></div>
+                    <div class="pt-step"><span class="pt-step__num">3</span><div><b>Crédito confirmado</b><span>Webhook válido ou conciliação bancária. Aí sim: pago.</span></div></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="pt-card">
+                <div class="pt-card__head"><div><div class="pt-card__title">Precisa de ajuda?</div><div class="pt-card__sub">Atendimento da Iterlex Aparecida</div></div></div>
+                <div class="pt-card__body" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                  <div class="pt-person"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora · segunda a sexta</span></div></div>
+                  <div class="row gap-2" style="justify-content:flex-end"><button class="btn btn--quiet" style="height:29px;font-size:9px"><svg class="icon icon--sm"><use href="#i-message"/></svg>Mensagem</button><button class="btn btn--quiet" style="height:29px;font-size:9px"><svg class="icon icon--sm"><use href="#i-phone"/></svg>Ligar</button></div>
+                </div>
+                <div class="pt-card__foot"><span>Também atendemos por WhatsApp no mesmo número.</span><span>Seg–sex · 9h–18h</span></div>
+              </section>
+            </div>
+          </div>
+
+          <footer class="pt__footer">
+            <span class="sig"><span class="dot"></span> O status “pago” só aparece após confirmação bancária</span>
+            <span>Dados atualizados em 22/10/2026 às 14h32 · Sessão protegida</span>
+          </footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption">
+        <p><b style="color:var(--deep-ink);font-weight:550">Honestidade operacional.</b> “Emitida” e “paga” são estados diferentes, e a interface explica a diferença. O inquilino não fica refém de um status binário nem de uma promessa do gateway.</p>
+        <span class="caption-index">03 / 10</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="p4">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">04 · Solicitação de manutenção</p>
+        <h2 class="board__title" id="p4">Um chamado aberto é uma promessa com prazo.</h2>
+        <p class="board__desc">Descrição, fotos, orçamento, autorização, visita e conversa no mesmo registro. O inquilino acompanha o que foi aprovado e quem está autorizado a entrar — sem depender de memória ou de WhatsApp.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="1370">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Portal · inquilino</b> · solicitação</span><span>1440 × 1370 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen pt pt--request">
+          <header class="pt__header">
+            <div class="pt__header-inner">
+              <a class="pt__brand" href="#"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Portal do cliente</small></div></a>
+              <nav class="pt__nav" aria-label="Navegação do portal">
+                <a href="#">Minha casa</a><a href="#">Pagamentos</a><a href="#" class="is-active">Solicitações</a><a href="#">Documentos</a>
+              </nav>
+              <div class="pt__header-tools">
+                <button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button>
+                <div class="pt__user"><span class="avatar">RN</span><div><b>Rafael Nogueira</b><span>Inquilino</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+              </div>
+            </div>
+          </header>
+          <div class="pt__subbar">
+            <div class="pt__subinner">
+              <div class="pt__crumbs">Solicitações <span class="sep">/</span> <b>SOL-2026-0184</b></div>
+              <div class="pt__context"><span>Imóvel</span><b>AL-1420 · Vila Samaha</b><span style="color:var(--line-strong)">|</span><span>Aberta em 20/10/2026</span></div>
+            </div>
+          </div>
+
+          <div class="pt__wrap">
+            <div class="pt__hero">
+              <div>
+                <div class="pt-request-title"><h3 class="was-h1" style="font-size:34px">Infiltração na parede da sala.</h3><span class="badge badge--warning">Agendada</span></div>
+                <div class="pt-request-meta"><span><svg class="icon icon--sm"><use href="#i-wrench"/></svg>Alvenaria</span><i></i><span>Prioridade média</span><i></i><span>Protocolo SOL-2026-0184</span><i></i><span>SLA de primeira resposta: 4h</span></div>
+              </div>
+              <div class="pt__hero-side"><button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-message"/></svg>Abrir chat</button><button class="btn btn--quiet" type="button" aria-label="Mais opções do chamado"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-more"/></svg></button></div>
+            </div>
+
+            <div class="pt-request">
+              <div class="pt-stack">
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">O que está acontecendo</div><div class="pt-card__sub">Relato enviado por você em 20/10/2026 às 09h14</div></div><span class="badge badge--neutral">2 fotos</span></div>
+                  <div class="pt-card__body">
+                    <p class="pt-desc">Há uma mancha de umidade crescente na parede da sala, abaixo da janela. A pintura está descascando e o rodapé começou a estufar. Não há gotejamento visível; acredito que a origem seja a fachada. O restante do apartamento está seco.</p>
+                    <div class="pt-photo-grid">
+                      <img src="assets/img/detail.jpg" alt="Parede da sala com mancha de umidade junto à janela" width="304" height="208">
+                      <img src="assets/img/property-01.jpg" alt="Vista geral da sala do apartamento AL-1420" width="304" height="208">
+                      <span class="more">+ 1 foto<br>vídeo 12s</span>
+                    </div>
+                    <div class="row between" style="margin-top:11px"><span style="font-size:8.5px;color:var(--ink-3)">Acesso autorizado das 8h às 18h · Rafael Nogueira</span><a class="pt-link" href="#">Editar acesso</a></div>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Orçamento e autorização</div><div class="pt-card__sub">Aprovado por você antes da execução</div></div><span class="badge badge--success">Aprovado</span></div>
+                  <div class="pt-card__body">
+                    <div class="pt-quote">
+                      <div class="pt-quote__row"><span>Impermeabilização e reboco</span><b>R$ 180,00</b></div>
+                      <div class="pt-quote__row"><span>Mão de obra · alvenaria</span><b>R$ 220,00</b></div>
+                      <div class="pt-quote__row"><span>Deslocamento</span><b>R$ 80,00</b></div>
+                      <div class="pt-quote__total"><span>Total aprovado</span><b>R$ 480,00</b></div>
+                    </div>
+                    <div class="row between" style="margin-top:10px;align-items:flex-start;gap:16px">
+                      <div class="pt-quote-tag"><svg class="icon icon--sm"><use href="#i-check-circle"/></svg>Aprovado por você em 21/10/2026 às 18h42</div>
+                      <span style="font-size:8.5px;color:var(--ink-3);text-align:right">O valor é pago pela Iterlex ao fornecedor.<br>Você não recebe cobrança por este reparo.</span>
+                    </div>
+                    <div class="pt-sla" style="margin-top:11px"><svg class="icon icon--sm"><use href="#i-shield"/></svg><span><b>Garantia de 90 dias</b> sobre o serviço executado. O comprovante será anexado ao chamado.</span></div>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Conversa</div><div class="pt-card__sub">Visível para você e para a equipe da Iterlex</div></div><a class="pt-link" href="#">Ver histórico</a></div>
+                  <div>
+                    <div class="pt-msg"><span class="avatar">RN</span><div class="pt-msg__body"><div class="pt-msg__head"><b>Rafael Nogueira</b><span>20/10 · 09h14</span></div><p>Bom dia. A parede da sala começou a manchar perto da janela e a pintura está descascando. Envio as fotos. Consigo receber o técnico pela manhã.</p><span class="pt-msg__attach"><svg class="icon icon--sm"><use href="#i-paperclip"/></svg>2 fotos · 1 vídeo</span></div></div>
+                    <div class="pt-msg pt-msg--agent"><span class="avatar">MC</span><div class="pt-msg__body"><div class="pt-msg__head"><b>Marina Costa</b><span>20/10 · 11h02 · Iterlex</span></div><p>Bom dia, Rafael. Recebemos o chamado e já pedimos a avaliação de um fornecedor. A visita de diagnóstico está prevista para 22/10, entre 9h e 11h. Podemos confirmar esse horário?</p></div></div>
+                    <div class="pt-msg"><span class="avatar">RN</span><div class="pt-msg__body"><div class="pt-msg__head"><b>Rafael Nogueira</b><span>20/10 · 11h18</span></div><p>Confirmado. Estarei em casa. O porteiro pode liberar o acesso com o meu nome.</p></div></div>
+                    <div class="pt-msg pt-msg--agent"><span class="avatar">CT</span><div class="pt-msg__body"><div class="pt-msg__head"><b>Camila Torres</b><span>21/10 · 17h55 · Iterlex</span></div><p>Orçamento enviado para sua aprovação: R$ 480,00, com garantia de 90 dias. Assim que você aprovar, agendamos a execução. O valor não será cobrado de você.</p></div></div>
+                  </div>
+                  <div class="pt-reply"><span class="avatar">RN</span><input class="input" placeholder="Escreva uma mensagem para a equipe..." aria-label="Mensagem"><button class="btn btn--primary btn--icon" aria-label="Enviar"><svg class="icon icon--sm"><use href="#i-send"/></svg></button></div>
+                </section>
+              </div>
+
+              <aside class="pt-stack">
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Acompanhamento</div><div class="pt-card__sub">Estado atual e próximos passos</div></div></div>
+                  <div class="pt-timeline">
+                    <div class="pt-tl pt-tl--done"><span class="pt-tl__date">20 out<br>09h14</span><span class="pt-tl__rail"><span class="pt-tl__dot"></span></span><div><b>Solicitação aberta</b><p>Você · alvenaria · prioridade média</p></div></div>
+                    <div class="pt-tl pt-tl--done"><span class="pt-tl__date">20 out<br>11h02</span><span class="pt-tl__rail"><span class="pt-tl__dot"></span></span><div><b>Triagem concluída</b><p>Marina Costa · fornecedor acionado</p></div></div>
+                    <div class="pt-tl pt-tl--done"><span class="pt-tl__date">21 out<br>17h55</span><span class="pt-tl__rail"><span class="pt-tl__dot"></span></span><div><b>Orçamento aprovado</b><p>R$ 480,00 · por Rafael Nogueira</p></div></div>
+                    <div class="pt-tl pt-tl--current"><span class="pt-tl__date">24 out<br>09h00</span><span class="pt-tl__rail"><span class="pt-tl__dot"></span></span><div><b>Visita técnica agendada</b><p>Marcos Prado · janela 9h–11h</p></div><time>em 2 dias</time></div>
+                    <div class="pt-tl pt-tl--future"><span class="pt-tl__date">—</span><span class="pt-tl__rail"><span class="pt-tl__dot"></span></span><div><b>Execução e conclusão</b><p>Comprovante e garantia anexados</p></div></div>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Quem está cuidando</div><div class="pt-card__sub">Equipe autorizada para este chamado</div></div></div>
+                  <div class="pt-card__body" style="padding-top:5px;padding-bottom:5px">
+                    <div class="pt-assignee"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora responsável · Iterlex</span></div><button class="btn btn--quiet">Mensagem</button></div>
+                    <div class="pt-assignee"><span class="avatar avatar--brass">MP</span><div><b>Marcos Prado</b><span>Técnico · Prado Engenharia</span></div><button class="btn btn--quiet">Perfil</button></div>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Visita técnica</div><div class="pt-card__sub">24 de outubro · janela de 2 horas</div></div><span class="badge badge--brass">Confirmada</span></div>
+                  <div class="pt-card__body">
+                    <div class="pt-sla-row"><span>Horário</span><b>9h00 – 11h00</b></div>
+                    <div class="pt-sla-row"><span>Acesso</span><b>Portaria + você</b></div>
+                    <div class="pt-sla-row"><span>Serviço</span><b>Diagnóstico e reparo</b></div>
+                    <div class="pt-sla-row"><span>Duração estimada</span><b>90 min</b></div>
+                    <div class="row gap-2" style="margin-top:10px"><button class="btn btn--quiet" style="height:28px;font-size:9px;flex:1"><svg class="icon icon--sm"><use href="#i-calendar"/></svg>Adicionar à agenda</button><button class="btn btn--quiet" type="button" aria-label="Editar visita" style="height:28px;font-size:9px"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-edit"/></svg></button></div>
+                  </div>
+                </section>
+
+                <div class="pt-note"><svg class="icon icon--sm"><use href="#i-lock"/></svg><p><b>Privacidade do chamado.</b> Apenas você, a equipe responsável e o fornecedor autorizado acessam as fotos e o histórico. O fornecedor vê o endereço somente durante a janela agendada.</p></div>
+              </aside>
+            </div>
+          </div>
+
+          <footer class="pt__footer">
+            <span class="sig"><span class="dot"></span> Solicitação atualizada em 22/10/2026 às 14h32</span>
+            <span>Precisa cancelar? <a href="#" style="color:var(--accent);font-weight:550">Falar com a Iterlex</a></span>
+          </footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption">
+        <p><b style="color:var(--deep-ink);font-weight:550">Um só registro.</b> Orçamento, autorização e acesso vivem no chamado. A conversa não substitui o estado; ela acompanha o estado.</p>
+        <span class="caption-index">04 / 10</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="p5">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">05 · Portal responsivo</p>
+        <h2 class="board__title" id="p5">A mesma conta, sem versão de segunda classe.</h2>
+        <p class="board__desc">O portal no celular mantém a hierarquia e as regras do desktop. O que muda é a densidade — não o conteúdo, o vínculo ou o estado financeiro.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <div class="frames frames--phones">
+      <figure class="frame frame--phone" data-frame-w="390" data-frame-h="844">
+        <div class="frame__bar"><span><span class="frame__dot"></span><b>Portal · proprietário</b> · mobile</span><span>390 × 844</span></div>
+        <div class="frame__viewport">
+          <div class="screen pt pt--m m-owner">
+            <header class="pt__header">
+              <div class="pt__header-inner">
+                <a class="pt__brand" href="#"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Portal</small></div></a>
+                <div class="pt__header-tools"><button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button><button class="icon-btn" aria-label="Menu"><svg class="icon"><use href="#i-menu"/></svg></button></div>
+              </div>
+            </header>
+            <div class="pt__wrap">
+              <div class="pt__hero">
+                <div class="pt-kicker"><span class="rule"></span><p class="eyebrow">Proprietária · outubro 2026</p></div>
+                <h3 class="was-h1">Boa tarde, Helena.</h3>
+                <p>Seu próximo repasse está confirmado.</p>
+              </div>
+              <section class="pt-feature">
+                <div class="pt-feature__head"><p class="eyebrow">Próximo repasse · AL-1420</p><span class="badge badge--success pt-feature__stamp">Confirmado</span></div>
+                <div class="pt-feature__body">
+                  <div class="pt-feature__value">R$ 2.180<small>,00</small></div>
+                  <div class="pt-feature__meta"><span>10 nov</span><span>Itaú •• 4421</span></div>
+                  <div class="row between" style="margin-top:11px"><span style="font-size:8px;color:var(--deep-muted)">Aluguel 2.400 − taxas 220</span><button class="btn btn--on-dark">Extrato</button></div>
+                </div>
+              </section>
+              <div class="pt-metrics">
+                <div class="pt-metric"><span class="pt-metric__label">Recebido</span><div class="pt-metric__value">R$ 7.300</div><div class="pt-metric__sub">outubro</div></div>
+                <div class="pt-metric"><span class="pt-metric__label">Imóveis</span><div class="pt-metric__value">3</div><div class="pt-metric__sub">2 alugados · 1 reparo</div></div>
+              </div>
+              <section class="pt-card" style="margin-top:10px">
+                <div class="pt-card__head"><div><div class="pt-card__title">Seus imóveis</div></div><a class="pt-link" href="#">Ver todos</a></div>
+                <div class="pt-property">
+                  <img src="assets/img/property-01.jpg" alt="Apartamento AL-1420" width="128" height="96">
+                  <div class="pt-property__body"><div class="pt-property__top"><h4 class="was-h3">AL-1420 · Vila Samaha</h4></div><div class="pt-property__meta"><span>Rafael Nogueira</span><span>R$ 2.400</span><span>Ativo</span></div></div>
+                  <span class="badge badge--success">Alugado</span>
+                </div>
+                <div class="pt-property">
+                  <img src="assets/img/property-05.jpg" alt="Casa SR-0871" width="128" height="96">
+                  <div class="pt-property__body"><div class="pt-property__top"><h4 class="was-h3">SR-0871 · Santa Rita</h4></div><div class="pt-property__meta"><span>Clara Moreno</span><span>R$ 2.950</span><span>Ativo</span></div></div>
+                  <span class="badge badge--success">Alugado</span>
+                </div>
+              </section>
+              <section class="pt-card" style="margin-top:10px">
+                <div class="pt-card__head"><div><div class="pt-card__title">Solicitações</div></div><span class="badge badge--warning">2 abertas</span></div>
+                <div class="pt-list">
+                  <div class="pt-list__item"><span class="pt-list__icon pt-list__icon--warn"><svg class="icon icon--sm"><use href="#i-wrench"/></svg></span><div><b>Reparo elétrico · PN-1188</b><span>Visita em 24/10 · 9h</span></div><time>2 d</time></div>
+                  <div class="pt-list__item"><span class="pt-list__icon"><svg class="icon icon--sm"><use href="#i-message"/></svg></span><div><b>Revisão de cláusula</b><span>Aguardando você</span></div><time>5 d</time></div>
+                </div>
+              </section>
+              <div class="pt-help"><svg class="icon"><use href="#i-message"/></svg><div><b>Fale com a Marina</b><span>Sua gestora de carteira</span></div><button class="btn btn--quiet">Abrir</button></div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="frame__caption"><p><b style="color:var(--deep-ink);font-weight:550">Carteira no bolso.</b> O próximo repasse e as solicitações abertas ocupam a primeira dobra; a navegação completa fica no menu.</p><span class="caption-index">05a / 10</span></figcaption>
+      </figure>
+
+      <figure class="frame frame--phone" data-frame-w="390" data-frame-h="844">
+        <div class="frame__bar"><span><span class="frame__dot"></span><b>Portal · inquilino</b> · mobile</span><span>390 × 844</span></div>
+        <div class="frame__viewport">
+          <div class="screen pt pt--m m-tenant">
+            <header class="pt__header">
+              <div class="pt__header-inner">
+                <a class="pt__brand" href="#"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Portal</small></div></a>
+                <div class="pt__header-tools"><button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button><button class="icon-btn" aria-label="Menu"><svg class="icon"><use href="#i-menu"/></svg></button></div>
+              </div>
+            </header>
+            <div class="pt__wrap">
+              <div class="pt__hero">
+                <div class="pt-kicker"><span class="rule"></span><p class="eyebrow">Inquilino · 11/2026</p></div>
+                <h3 class="was-h1">Aluguel de novembro.</h3>
+                <p>Vence em 10 de novembro. Pague por PIX ou boleto.</p>
+              </div>
+              <section class="pt-card">
+                <div class="pt-pay">
+                  <div class="pt-pay__main">
+                    <span class="pt-pay__label">Valor a pagar</span>
+                    <div class="pt-pay__amount">R$ 2.400,00</div>
+                    <div class="pt-pay__meta"><span>Vence <b>10/11</b></span><span>CB-2026-1182</span></div>
+                    <div class="pt-pay__status"><span class="dot"></span>Aguardando pagamento</div>
+                    <div class="pt-pay__actions"><button class="btn btn--primary">Copiar PIX</button><button class="btn btn--quiet">Boleto</button></div>
+                  </div>
+                  <div class="pt-pay__aside">
+                    <div class="pt-pix">
+                      <div class="pt-pix__qr"><img src="assets/img/qr-demo.svg" alt="QR Code PIX de demonstração" width="116" height="116"></div>
+                      <div class="pt-pix__code"><label>PIX copia e cola</label><code>00020126580014BR.GOV.BCB.PIX...540612500.00</code><button class="btn btn--quiet">Copiar</button></div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <div class="pt-confirm-note" style="margin-top:10px"><svg class="icon icon--sm"><use href="#i-info"/></svg><p><b>Após pagar, aguarde a confirmação.</b> Pode levar até 1 dia útil. “Pago” só aparece depois do retorno do banco.</p></div>
+              <div class="row between" style="margin-top:10px;padding:9px 11px;border:1px solid var(--line);background:var(--surface)"><span style="font-size:8.5px;color:var(--ink-3)">Contrato LOC-2026-0142 · seguro-fiança · reajuste em out/2027</span><a class="pt-link" href="#">Ver</a></div>
+              <div class="pt-grid pt-grid--2" style="margin-top:10px">
+                <section class="pt-card"><div class="pt-card__body" style="display:flex;gap:8px;align-items:center"><svg class="icon" style="color:var(--accent)"><use href="#i-wrench"/></svg><div><b style="font-size:10px;display:block">Solicitar reparo</b><span style="font-size:8.5px;color:var(--ink-3)">Abrir chamado</span></div></div></section>
+                <section class="pt-card"><div class="pt-card__body" style="display:flex;gap:8px;align-items:center"><svg class="icon" style="color:var(--brass)"><use href="#i-message"/></svg><div><b style="font-size:10px;display:block">Falar com a Iterlex</b><span style="font-size:8.5px;color:var(--ink-3)">Seg–sex · 9h–18h</span></div></div></section>
+              </div>
+              <div class="pt-note" style="margin-top:10px"><svg class="icon icon--sm"><use href="#i-lock"/></svg><p><b>Sessão protegida.</b> Seus dados e os do imóvel ficam visíveis apenas para você e a equipe autorizada.</p></div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="frame__caption">
+          <p><b style="color:var(--deep-ink);font-weight:550">Densidade, não redução.</b> No celular, o portal prioriza o repasse e o pagamento; o restante continua acessível em um toque. Nenhum estado é escondido para caber na tela.</p>
+          <span class="caption-index">05b / 10</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="notes" aria-label="Decisões da frente 04">
+    <div class="note"><span class="note__mark">01</span><div><h3>Vínculo antes da tela</h3><p>Toda rota do portal resolve a relação pessoa–imóvel–contrato no servidor. Não existe “modo demonstração” que contorne o escopo.</p></div></div>
+    <div class="note"><span class="note__mark">02</span><div><h3>O número tem procedência</h3><p>Repasses e pagamentos exibem origem, data de confirmação e comprovante. O cliente não precisa abrir um chamado para entender o valor.</p></div></div>
+    <div class="note"><span class="note__mark">03</span><div><h3>Estados sem eufemismo</h3><p>“Emitida”, “aguardando confirmação”, “paga” e “liquidada” são distintos na interface e no banco. A linguagem acompanha a máquina de estados.</p></div></div>
+  </section>
+  <section class="board" aria-labelledby="p6">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">06 · Meus imóveis</p>
+        <h2 class="board__title" id="p6">A carteira inteira, com contrato e inquilino à vista.</h2>
+        <p class="board__desc">Cada unidade mostra o que está valendo agora: contrato, inquilino, aluguel e próximo evento. O proprietário reconhece a situação sem abrir um chamado.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="1240">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Portal · proprietário · meus imóveis</b></span><span>1440 × 1240 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen pt pt--portfolio">
+<header class="pt__header">
+  <div class="pt__header-inner">
+    <a class="pt__brand" href="#"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Portal do cliente</small></div></a>
+    <nav class="pt__nav" aria-label="Navegação do portal"><a href="#">Visão geral</a><a href="#" class="is-active">Meus imóveis</a><a href="#">Financeiro</a><a href="#">Documentos</a><a href="#">Solicitações</a></nav>
+    <div class="pt__header-tools">
+      <button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button>
+      <button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button>
+      <div class="pt__user"><span class="avatar">HD</span><div><b>Helena Duarte</b><span>Proprietária</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+    </div>
+  </div>
+</header>
+<div class="pt__subbar">
+  <div class="pt__subinner">
+    <div class="pt__crumbs">Portal <span class="sep">/</span> <b>Meus imóveis</b></div>
+    <div class="pt__context"><span>Você está como</span><b>Proprietária</b><span class="badge badge--brass">3 imóveis</span><span style="color:var(--line-strong)">|</span><span>Outubro de 2026</span></div>
+  </div>
+</div>
+<div class="pt__wrap">
+            <div class="pt__hero">
+              <div>
+                <div class="pt-kicker"><span class="rule"></span><p class="eyebrow">Portal do proprietário · carteira</p></div>
+                <h3 class="was-h1">Três imóveis, três situações.</h3>
+                <p>Contrato, inquilino, aluguel e próximo evento de cada unidade. O que muda na operação aparece aqui no mesmo dia.</p>
+              </div>
+              <div class="pt__hero-side">
+                <button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-message"/></svg>Falar com a Iterlex</button>
+                <button class="btn btn--primary"><svg class="icon icon--sm"><use href="#i-download"/></svg>Extrato da carteira</button>
+              </div>
+            </div>
+
+            <div class="pt-metrics">
+              <div class="pt-metric">
+                <span class="pt-metric__label"><svg class="icon icon--sm"><use href="#i-wallet"/></svg>Aluguéis confirmados</span>
+                <div class="pt-metric__value">R$ 7.300</div>
+                <div class="pt-metric__sub"><span class="status-line status-line--ok"><span class="dot"></span>3 de 3 em outubro</span></div>
+              </div>
+              <div class="pt-metric">
+                <span class="pt-metric__label"><svg class="icon icon--sm"><use href="#i-calendar"/></svg>Próximo repasse</span>
+                <div class="pt-metric__value">R$ 2.180</div>
+                <div class="pt-metric__sub">10 nov · imóvel AL-1420</div>
+              </div>
+              <div class="pt-metric">
+                <span class="pt-metric__label"><svg class="icon icon--sm"><use href="#i-building"/></svg>Patrimônio administrado</span>
+                <div class="pt-metric__value">3 <small>imóveis</small></div>
+                <div class="pt-metric__sub">R$ 1,38 mi · avaliação de referência</div>
+              </div>
+            </div>
+
+            <div class="pt-grid pt-grid--main" style="margin-top:16px">
+              <div class="pt-stack">
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Apartamento AL-1420</div><div class="pt-card__sub">Rua Barão do Rio Branco, 412 · Vila Samaha · 84 m²</div></div><span class="badge badge--success">Alugado</span></div>
+                  <div class="pt-property" style="border-bottom:0;padding:12px 18px">
+                    <img src="assets/img/property-01.jpg" alt="Sala do apartamento AL-1420, Vila Samaha" width="104" height="68">
+                    <div class="pt-property__body">
+                      <div class="pt-property__top"><h4 class="was-h3">2 quartos · 1 vaga · 84 m²</h4></div>
+                      <p>Contrato LOC-2026-0142 · vigência até 10/11/2028</p>
+                      <div class="pt-property__meta"><span>Inquilino <b>Rafael Nogueira</b></span><span>Reajuste <b>IGP-M em nov/2027</b></span></div>
+                    </div>
+                    <div class="pt-property__side"><b>R$ 2.400</b><span>aluguel mensal</span></div>
+                  </div>
+                  <div class="pt-card__foot"><span>Próxima vistoria periódica em 18/05/2027</span><a class="pt-link" href="#">Ver contrato <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Casa SR-0871</div><div class="pt-card__sub">Avenida Getúlio Vargas, 1.240 · Santa Rita · 132 m²</div></div><span class="badge badge--success">Alugado</span></div>
+                  <div class="pt-property" style="border-bottom:0;padding:12px 18px">
+                    <img src="assets/img/property-05.jpg" alt="Fachada da casa SR-0871, Santa Rita" width="104" height="68">
+                    <div class="pt-property__body">
+                      <div class="pt-property__top"><h4 class="was-h3">3 quartos · 2 vagas · 132 m²</h4></div>
+                      <p>Contrato LOC-2025-0098 · vigência até 01/02/2027</p>
+                      <div class="pt-property__meta"><span>Inquilina <b>Clara Moreno</b></span><span>Renovação <b>em 60 dias</b></span></div>
+                    </div>
+                    <div class="pt-property__side"><b>R$ 2.950</b><span>aluguel mensal</span></div>
+                  </div>
+                  <div class="pt-card__foot"><span>Vistoria periódica em 18/11/2026</span><a class="pt-link" href="#">Ver contrato <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Casa PN-1188</div><div class="pt-card__sub">Rua São Benedito, 322 · Ponte Alta · 96 m²</div></div><span class="badge badge--success">Alugado</span></div>
+                  <div class="pt-property" style="border-bottom:0;padding:12px 18px">
+                    <img src="assets/img/property-03.jpg" alt="Sala da casa PN-1188, Ponte Alta" width="104" height="68">
+                    <div class="pt-property__body">
+                      <div class="pt-property__top"><h4 class="was-h3">2 quartos · 1 vaga · 96 m²</h4></div>
+                      <p>Contrato LOC-2026-0121 · vigência até 10/03/2027</p>
+                      <div class="pt-property__meta"><span>Inquilina <b>Beatriz Lima</b></span><span>Garantia <b>título de capitalização</b></span></div>
+                    </div>
+                    <div class="pt-property__side"><b>R$ 1.950</b><span>aluguel mensal</span></div>
+                  </div>
+                  <div class="pt-card__foot"><span>Pendência: comprovante de renda de novembro</span><a class="pt-link" href="#">Ver contrato <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                </section>
+              </div>
+
+              <aside class="pt-stack">
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Situação da carteira</div><div class="pt-card__sub">Outubro de 2026</div></div><span class="badge badge--success">Em dia</span></div>
+                  <div class="pt-card__body" style="display:grid;gap:10px">
+                    <div><div class="status-line status-line--ok"><span class="dot"></span>Contratos ativos <b style="margin-left:auto">3</b></div><div class="metric__bar" style="--p:100%;margin-top:5px"></div></div>
+                    <div><div class="status-line status-line--ok"><span class="dot"></span>Aluguéis confirmados <b style="margin-left:auto">3</b></div><div class="metric__bar" style="--p:100%;margin-top:5px"></div></div>
+                    <div><div class="status-line status-line--warn"><span class="dot"></span>Documento a revisar <b style="margin-left:auto">1</b></div><div class="metric__bar metric__bar--warn" style="--p:33%;margin-top:5px"></div></div>
+                    <div><div class="status-line"><span class="dot" style="background:var(--brass)"></span>Reajustes em 90 dias <b style="margin-left:auto">1</b></div><div class="metric__bar" style="--p:20%;margin-top:5px"></div></div>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Próximos eventos</div><div class="pt-card__sub">Agenda dos seus contratos</div></div></div>
+                  <div class="pt-card__body" style="display:grid;gap:2px">
+                    <div class="pt-list__item" style="padding:8px 0"><span class="pt-list__icon pt-list__icon--ok"><svg class="icon icon--sm"><use href="#i-wallet"/></svg></span><div><b>Repasse de outubro</b><span>10/11 · R$ 2.180,00 · AL-1420</span></div></div>
+                    <div class="pt-list__item" style="padding:8px 0"><span class="pt-list__icon"><svg class="icon icon--sm"><use href="#i-camera"/></svg></span><div><b>Vistoria periódica</b><span>18/11 · SR-0871 · 09h00</span></div></div>
+                    <div class="pt-list__item" style="padding:8px 0;border-bottom:0"><span class="pt-list__icon pt-list__icon--warn"><svg class="icon icon--sm"><use href="#i-file"/></svg></span><div><b>Renovação de contrato</b><span>01/02/2027 · SR-0871 · Clara Moreno</span></div></div>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-help"><svg class="icon icon--lg"><use href="#i-message"/></svg><div><b>Quer revisar a carteira?</b><span>Marina Costa atende de segunda a sexta.</span></div><button class="btn btn--quiet">Abrir conversa</button></div>
+                </section>
+
+                <div class="pt-source"><svg class="icon icon--lg"><use href="#i-shield"/></svg><div><b>Mesma fonte da operação</b><p>O que aparece aqui vem do contrato e do financeiro, não de um cadastro paralelo. Divergência de valor abre contestação, não edição silenciosa.</p></div></div>
+              </aside>
+            </div></div>
+<footer class="pt__footer">
+  <span class="sig"><span class="dot"></span> Dados atualizados em 23/10/2026 às 09h14 · Sessão protegida</span>
+  <span>Documentos e valores vinculados ao contrato vigente</span>
+</footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption">
+        <p><b style="color:var(--deep-ink);font-weight:550">Cada imóvel tem um estado, não um selo.</b> A ficha reúne endereço, contrato, inquilino, aluguel e próximo evento. O rodapé do card antecipa o que exige decisão antes de virar urgência.</p>
+        <span class="caption-index">04.6 · 06 / 10</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="p7">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">07 · Documentos do proprietário</p>
+        <h2 class="board__title" id="p7">O documento certo, na versão que vale.</h2>
+        <p class="board__desc">Contratos, laudos, repasses e comprovantes indexados pelo contrato. A versão vigente fica em destaque, e a assinatura em falta tem prazo e efeito.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="1220">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Portal · proprietário · documentos</b></span><span>1440 × 1220 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen pt pt--docs">
+<header class="pt__header">
+  <div class="pt__header-inner">
+    <a class="pt__brand" href="#"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Portal do cliente</small></div></a>
+    <nav class="pt__nav" aria-label="Navegação do portal"><a href="#">Visão geral</a><a href="#">Meus imóveis</a><a href="#">Financeiro</a><a href="#" class="is-active">Documentos</a><a href="#">Solicitações</a></nav>
+    <div class="pt__header-tools">
+      <button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button>
+      <button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button>
+      <div class="pt__user"><span class="avatar">HD</span><div><b>Helena Duarte</b><span>Proprietária</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+    </div>
+  </div>
+</header>
+<div class="pt__subbar">
+  <div class="pt__subinner">
+    <div class="pt__crumbs">Documentos <span class="sep">/</span> <b>Biblioteca</b></div>
+    <div class="pt__context"><span>Escopo</span><b>3 imóveis</b><span style="color:var(--line-strong)">|</span><span>24 arquivos</span></div>
+  </div>
+</div>
+<div class="pt__wrap">
+            <div class="pt__hero">
+              <div>
+                <div class="pt-kicker"><span class="rule"></span><p class="eyebrow">Portal do proprietário · documentos</p></div>
+                <h3 class="was-h1">Vinte e quatro documentos. Nenhuma versão perdida.</h3>
+                <p>Contratos, laudos, repasses e comprovantes com data, autor e versão vigente. O que está pendente de assinatura aparece antes do arquivo.</p>
+              </div>
+              <div class="pt__hero-side">
+                <button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-search"/></svg>Buscar documento</button>
+                <button class="btn btn--primary"><svg class="icon icon--sm"><use href="#i-download"/></svg>Baixar pasta</button>
+              </div>
+            </div>
+
+            <div class="pt-metrics">
+              <div class="pt-metric">
+                <span class="pt-metric__label"><svg class="icon icon--sm"><use href="#i-file"/></svg>Documentos</span>
+                <div class="pt-metric__value">24</div>
+                <div class="pt-metric__sub">3 imóveis · 2 contratos vigentes</div>
+              </div>
+              <div class="pt-metric">
+                <span class="pt-metric__label"><svg class="icon icon--sm"><use href="#i-sparkle"/></svg>Novos este mês</span>
+                <div class="pt-metric__value">3</div>
+                <div class="pt-metric__sub">repasse, comprovante e laudo</div>
+              </div>
+              <div class="pt-metric">
+                <span class="pt-metric__label"><svg class="icon icon--sm"><use href="#i-edit"/></svg>Assinatura pendente</span>
+                <div class="pt-metric__value">1</div>
+                <div class="pt-metric__sub"><span style="color:var(--warning)">Laudo SR-0871 · até 25/10</span></div>
+              </div>
+            </div>
+
+            <div class="pt-grid pt-grid--main" style="margin-top:16px">
+              <div class="pt-stack">
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Biblioteca</div><div class="pt-card__sub">Filtre por tipo ou por imóvel</div></div><div class="segmented"><button aria-pressed="true">Todos</button><button aria-pressed="false">Contratos</button><button aria-pressed="false">Repasses</button><button aria-pressed="false">Vistorias</button></div></div>
+                  <div class="toolbar">
+                    <div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Nome, contrato ou competência" aria-label="Buscar documento"></div>
+                    <select class="select" aria-label="Imóvel"><option>Todos os imóveis</option><option>AL-1420 · Vila Samaha</option><option>SR-0871 · Santa Rita</option><option>PN-1188 · Ponte Alta</option></select>
+                    <div class="toolbar__spacer"></div>
+                    <span class="badge badge--neutral">24 arquivos</span>
+                  </div>
+                  <table class="pt-table">
+                    <thead><tr><th>Documento</th><th>Referência</th><th>Data</th><th>Tamanho</th><th>Status</th><th></th></tr></thead>
+                    <tbody>
+                      <tr><td class="strong">Contrato de locação<span class="sub">LOC-2026-0142 · AL-1420</span></td><td>3 partes assinadas</td><td>12/03/2026</td><td>486 KB</td><td><span class="badge badge--success">Vigente</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                      <tr><td class="strong">Aditivo de garantia<span class="sub">LOC-2026-0142 · seguro-fiança</span></td><td>Apólice 8842-1</td><td>12/03/2026</td><td>122 KB</td><td><span class="badge badge--success">Vigente</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                      <tr><td class="strong">Laudo de vistoria de entrada<span class="sub">AL-1420 · 48 itens</span></td><td>VS-2026-0412</td><td>18/03/2026</td><td>2,4 MB</td><td><span class="badge badge--success">Assinado</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                      <tr><td class="strong">Demonstrativo de repasse<span class="sub">RP-2026-0098 · outubro</span></td><td>AL-1420</td><td>11/10/2026</td><td>82 KB</td><td><span class="badge badge--success">Liquidado</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                      <tr><td class="strong">Comprovante de TED<span class="sub">RP-2026-0098 · Itaú</span></td><td>Conta •• 4421</td><td>11/10/2026</td><td>62 KB</td><td><span class="badge badge--success">Verificado</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                      <tr><td class="strong">Apólice de seguro-fiança<span class="sub">Carteira · 3 imóveis</span></td><td>8842-1</td><td>01/03/2026</td><td>318 KB</td><td><span class="badge badge--success">Vigente</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                      <tr><td class="strong">Laudo de vistoria periódica<span class="sub">SR-0871 · aguardando sua assinatura</span></td><td>VS-2026-0482</td><td>23/10/2026</td><td>1,8 MB</td><td><span class="badge badge--warning">Assinar</span></td><td><svg class="icon icon--sm"><use href="#i-edit"/></svg></td></tr>
+                      <tr><td class="strong">Informe anual de rendimentos<span class="sub">Carteira · exercício 2025</span></td><td>3 imóveis</td><td>31/01/2026</td><td>1,1 MB</td><td><span class="badge badge--neutral">Disponível</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                    </tbody>
+                  </table>
+                  <div class="pt-card__foot"><span>Mostrando 8 de 24 · ordenado por data</span><div class="pages"><span class="is-active">1</span><span>2</span><span>3</span></div></div>
+                </section>
+              </div>
+
+              <aside class="pt-stack">
+                <section class="pt-card" style="border-color:var(--brass)">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Assinatura pendente</div><div class="pt-card__sub">VS-2026-0482 · SR-0871</div></div><span class="badge badge--warning">até 25/10</span></div>
+                  <div class="pt-card__body">
+                    <p style="font-size:10px;color:var(--ink-2);line-height:1.6">O laudo da vistoria periódica foi emitido em 23/10 e precisa da sua assinatura digital. Sem ela, o documento fica marcado como pendente e o inquilino não recebe a via final.</p>
+                    <div class="row between" style="margin-top:11px"><span class="meta" style="font-size:9px">48 itens · 12 fotos</span><button class="btn btn--primary" style="height:30px;font-size:9px">Revisar e assinar</button></div>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Como guardamos</div><div class="pt-card__sub">Versão, acesso e retenção</div></div><span class="badge badge--neutral">5 anos</span></div>
+                  <div class="pt-card__body" style="display:grid;gap:9px">
+                    <div class="pt-list__item" style="padding:0;border:0"><span class="pt-list__icon pt-list__icon--ok"><svg class="icon icon--sm"><use href="#i-lock"/></svg></span><div><b>Acesso por vínculo</b><span>Só quem é parte do contrato vê o arquivo.</span></div></div>
+                    <div class="pt-list__item" style="padding:0;border:0"><span class="pt-list__icon pt-list__icon--ok"><svg class="icon icon--sm"><use href="#i-layers"/></svg></span><div><b>Versão vigente em destaque</b><span>Versões anteriores ficam no histórico, sem sumir.</span></div></div>
+                    <div class="pt-list__item" style="padding:0;border:0"><span class="pt-list__icon pt-list__icon--ok"><svg class="icon icon--sm"><use href="#i-shield"/></svg></span><div><b>Trilha de download</b><span>Quem baixou, quando e de qual IP.</span></div></div>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-help"><svg class="icon icon--lg"><use href="#i-message"/></svg><div><b>Documento faltando?</b><span>Peça à gestora sem abrir chamado.</span></div><button class="btn btn--quiet">Pedir via</button></div>
+                </section>
+              </aside>
+            </div></div>
+<footer class="pt__footer">
+  <span class="sig"><span class="dot"></span> Dados atualizados em 23/10/2026 às 09h14 · Sessão protegida</span>
+  <span>Documentos e valores vinculados ao contrato vigente</span>
+</footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption">
+        <p><b style="color:var(--deep-ink);font-weight:550">A biblioteca é indexada pelo contrato, não por pasta de e-mail.</b> O status diz se o documento está vigente, assinado, liquidado ou pendente. A assinatura em falta tem prazo e efeito explícito.</p>
+        <span class="caption-index">04.7 · 07 / 10</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="p10">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">08 · Solicitações do proprietário</p>
+        <h2 class="board__title" id="p10">Autorizar sem precisar ligar para entender.</h2>
+        <p class="board__desc">O proprietário vê o mesmo chamado do inquilino, com orçamento, garantia, prazo e efeito no repasse. A decisão fica registrada com data, valor e responsável.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="1410">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Portal · proprietário</b> · solicitação</span><span>1440 × 1410 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen pt pt--request pt--owner-request">
+          <header class="pt__header">
+            <div class="pt__header-inner">
+              <a class="pt__brand" href="#"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Portal do cliente</small></div></a>
+              <nav class="pt__nav" aria-label="Navegação do portal">
+                <a href="#">Visão geral</a><a href="#">Meus imóveis</a><a href="#">Financeiro</a><a href="#">Documentos</a><a href="#" class="is-active">Solicitações</a>
+              </nav>
+              <div class="pt__header-tools">
+                <button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button>
+                <div class="pt__user"><span class="avatar">HD</span><div><b>Helena Duarte</b><span>Proprietária</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+              </div>
+            </div>
+          </header>
+          <div class="pt__subbar">
+            <div class="pt__subinner">
+              <div class="pt__crumbs">Solicitações <span class="sep">/</span> <b>SOL-2026-0184</b></div>
+              <div class="pt__context"><span>Imóvel</span><b>AL-1420 · Vila Samaha</b><span style="color:var(--line-strong)">|</span><span>Aberta em 20/10/2026</span><span style="color:var(--line-strong)">|</span><span>Orçamento R$ 480,00</span></div>
+            </div>
+          </div>
+
+          <div class="pt__wrap">
+            <div class="pt__hero">
+              <div>
+                <div class="pt-request-title"><h3 class="was-h1" style="font-size:34px">Infiltração na parede da sala.</h3><span class="badge badge--warning">Aguardando você</span></div>
+                <div class="pt-request-meta"><span><svg class="icon icon--sm"><use href="#i-wrench"/></svg>Alvenaria</span><i></i><span>Prioridade média</span><i></i><span>Protocolo SOL-2026-0184</span><i></i><span>Resposta até hoje, 18h</span></div>
+              </div>
+              <div class="pt__hero-side"><button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-message"/></svg>Abrir chat</button><button class="btn btn--quiet" type="button" aria-label="Mais opções do chamado"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-more"/></svg></button></div>
+            </div>
+
+            <div class="pt-request">
+              <div class="pt-stack">
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">O que está acontecendo</div><div class="pt-card__sub">Relato enviado por Rafael Nogueira em 20/10/2026 às 09h14</div></div><span class="badge badge--neutral">2 fotos</span></div>
+                  <div class="pt-card__body">
+                    <p class="pt-desc">Há uma mancha de umidade crescente na parede da sala, abaixo da janela. A pintura está descascando e o rodapé começou a estufar. Não há gotejamento visível; a origem provável é a fachada. O restante do apartamento está seco.</p>
+                    <div class="pt-photo-grid">
+                      <img src="assets/img/detail.jpg" alt="Parede da sala com mancha de umidade junto à janela" width="304" height="208">
+                      <img src="assets/img/property-01.jpg" alt="Vista geral da sala do apartamento AL-1420" width="304" height="208">
+                      <span class="more">+ 1 foto<br>vídeo 12s</span>
+                    </div>
+                    <div class="row between" style="margin-top:11px"><span style="font-size:8.5px;color:var(--ink-3)">Diagnóstico feito em 22/10/2026 · Marcos Prado</span><a class="pt-link" href="#">Ver laudo</a></div>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Orçamento e autorização</div><div class="pt-card__sub">A Iterlex negocia, você decide e o custo entra no repasse</div></div><span class="badge badge--warning">Aguardando</span></div>
+                  <div class="pt-card__body">
+                    <div class="pt-quote">
+                      <div class="pt-quote__row"><span>Impermeabilização e reboco</span><b>R$ 180,00</b></div>
+                      <div class="pt-quote__row"><span>Mão de obra · alvenaria</span><b>R$ 220,00</b></div>
+                      <div class="pt-quote__row"><span>Deslocamento</span><b>R$ 80,00</b></div>
+                      <div class="pt-quote__total"><span>Total do orçamento</span><b>R$ 480,00</b></div>
+                    </div>
+                    <div class="row between" style="margin-top:10px;align-items:flex-start;gap:16px">
+                      <div class="pt-quote-tag"><svg class="icon icon--sm"><use href="#i-clock"/></svg>Enviado por Marina Costa em 22/10/2026 às 10h30</div>
+                      <span style="font-size:8.5px;color:var(--ink-3);text-align:right">Garantia de 90 dias.<br>Desconto no repasse de novembro.</span>
+                    </div>
+                    <div class="row gap-2" style="margin-top:11px">
+                      <button class="btn btn--primary" type="button" style="flex:1"><svg class="icon icon--sm"><use href="#i-check-circle"/></svg>Autorizar R$ 480,00</button>
+                      <button class="btn btn--quiet" type="button">Pedir ajuste</button>
+                    </div>
+                    <div class="pt-sla" style="margin-top:11px"><svg class="icon icon--sm"><use href="#i-shield"/></svg><span><b>Você aprova o valor, não o fornecedor.</b> A Iterlex contrata, acompanha a execução e anexa nota e garantia ao chamado.</span></div>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Conversa</div><div class="pt-card__sub">Visível para você, para o inquilino e para a equipe da Iterlex</div></div><a class="pt-link" href="#">Ver histórico</a></div>
+                  <div>
+                    <div class="pt-msg"><span class="avatar">RN</span><div class="pt-msg__body"><div class="pt-msg__head"><b>Rafael Nogueira</b><span>20/10 · 09h14</span></div><p>Bom dia. A parede da sala começou a manchar perto da janela e a pintura está descascando. Envio as fotos. Consigo receber o técnico pela manhã.</p><span class="pt-msg__attach"><svg class="icon icon--sm"><use href="#i-paperclip"/></svg>2 fotos · 1 vídeo</span></div></div>
+                    <div class="pt-msg pt-msg--agent"><span class="avatar">MC</span><div class="pt-msg__body"><div class="pt-msg__head"><b>Marina Costa</b><span>22/10 · 10h30 · Iterlex</span></div><p>Helena, o diagnóstico confirmou infiltração na fachada. O orçamento ficou em R$ 480,00, com garantia de 90 dias e desconto no repasse de novembro. Precisamos da sua autorização para agendar.</p></div></div>
+                    <div class="pt-msg"><span class="avatar">HD</span><div class="pt-msg__body"><div class="pt-msg__head"><b>Helena Duarte</b><span>22/10 · 10h48</span></div><p>O prazo de execução está claro. Vou autorizar hoje e quero o comprovante anexado aqui quando terminar.</p></div></div>
+                    <div class="pt-msg pt-msg--agent"><span class="avatar">MC</span><div class="pt-msg__body"><div class="pt-msg__head"><b>Marina Costa</b><span>22/10 · 10h52 · Iterlex</span></div><p>Combinado. Assim que você autorizar, agendo a execução para 27/10 e aviso o Rafael. O comprovante e a garantia entram neste mesmo chamado.</p></div></div>
+                  </div>
+                  <div class="pt-reply"><span class="avatar">HD</span><input class="input" placeholder="Responder à equipe..." aria-label="Mensagem"><button class="btn btn--primary btn--icon" aria-label="Enviar"><svg class="icon icon--sm"><use href="#i-send"/></svg></button></div>
+                </section>
+              </div>
+
+              <aside class="pt-stack">
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Acompanhamento</div><div class="pt-card__sub">Estado atual e próximos passos</div></div></div>
+                  <div class="pt-timeline">
+                    <div class="pt-tl pt-tl--done"><span class="pt-tl__date">20 out<br>09h14</span><span class="pt-tl__rail"><span class="pt-tl__dot"></span></span><div><b>Solicitação aberta</b><p>Rafael Nogueira · alvenaria</p></div></div>
+                    <div class="pt-tl pt-tl--done"><span class="pt-tl__date">20 out<br>11h02</span><span class="pt-tl__rail"><span class="pt-tl__dot"></span></span><div><b>Triagem concluída</b><p>Marina Costa · fornecedor acionado</p></div></div>
+                    <div class="pt-tl pt-tl--done"><span class="pt-tl__date">22 out<br>09h40</span><span class="pt-tl__rail"><span class="pt-tl__dot"></span></span><div><b>Diagnóstico concluído</b><p>Marcos Prado · infiltração na fachada</p></div></div>
+                    <div class="pt-tl pt-tl--current"><span class="pt-tl__date">22 out<br>10h30</span><span class="pt-tl__rail"><span class="pt-tl__dot"></span></span><div><b>Orçamento aguardando você</b><p>R$ 480,00 · resposta até 18h</p></div><time>hoje</time></div>
+                    <div class="pt-tl pt-tl--future"><span class="pt-tl__date">27 out</span><span class="pt-tl__rail"><span class="pt-tl__dot"></span></span><div><b>Execução e conclusão</b><p>Nota, garantia e fotos anexadas</p></div></div>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Quem está cuidando</div><div class="pt-card__sub">Equipe responsável por este chamado</div></div></div>
+                  <div class="pt-card__body" style="padding-top:5px;padding-bottom:5px">
+                    <div class="pt-assignee"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora responsável · Iterlex</span></div><button class="btn btn--quiet">Mensagem</button></div>
+                    <div class="pt-assignee"><span class="avatar avatar--brass">MP</span><div><b>Marcos Prado</b><span>Técnico · Prado Engenharia</span></div><button class="btn btn--quiet">Perfil</button></div>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Execução prevista</div><div class="pt-card__sub">27 de outubro · após a autorização</div></div><span class="badge badge--neutral">A agendar</span></div>
+                  <div class="pt-card__body">
+                    <div class="pt-sla-row"><span>Janela</span><b>9h00 – 11h00</b></div>
+                    <div class="pt-sla-row"><span>Acesso</span><b>Portaria + Rafael</b></div>
+                    <div class="pt-sla-row"><span>Serviço</span><b>Impermeabilização</b></div>
+                    <div class="pt-sla-row"><span>Duração</span><b>2 dias úteis</b></div>
+                    <div class="row gap-2" style="margin-top:10px"><button class="btn btn--quiet" style="height:28px;font-size:9px;flex:1"><svg class="icon icon--sm"><use href="#i-calendar"/></svg>Ver no calendário</button><button class="btn btn--quiet" type="button" aria-label="Editar execução" style="height:28px;font-size:9px"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-edit"/></svg></button></div>
+                  </div>
+                </section>
+
+                <div class="pt-note"><svg class="icon icon--sm"><use href="#i-lock"/></svg><p><b>Decisão registrada.</b> A autorização guarda valor, data, responsável e versão do orçamento. Se o escopo mudar, uma nova aprovação é pedida antes da execução.</p></div>
+              </aside>
+            </div>
+          </div>
+
+          <footer class="pt__footer">
+            <span class="sig"><span class="dot"></span> Solicitação atualizada em 22/10/2026 às 10h52</span>
+            <span>Dúvida sobre o orçamento? <a href="#" style="color:var(--accent);font-weight:550">Falar com a Iterlex</a></span>
+          </footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption">
+        <p><b style="color:var(--deep-ink);font-weight:550">A decisão do proprietário.</b> O orçamento chega com foto, escopo, garantia e efeito no repasse. Autorizar é um clique; entender o que se está autorizando não deveria exigir uma ligação.</p>
+        <span class="caption-index">04.8 · 08 / 10</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="p8">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">09 · Pagamentos do inquilino</p>
+        <h2 class="board__title" id="p8">Pagar é o começo. Constar é o resto.</h2>
+        <p class="board__desc">O histórico separa o que o banco confirmou do que foi apenas enviado. Valor parcial não quita cobrança, e a confirmação tem prazo declarado.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="1470">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Portal · inquilino · pagamentos</b></span><span>1440 × 1470 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen pt pt--payments">
+<header class="pt__header">
+  <div class="pt__header-inner">
+    <a class="pt__brand" href="#"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Portal do cliente</small></div></a>
+    <nav class="pt__nav" aria-label="Navegação do portal"><a href="#">Minha casa</a><a href="#" class="is-active">Pagamentos</a><a href="#">Solicitações</a><a href="#">Documentos</a></nav>
+    <div class="pt__header-tools">
+      <button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button>
+      <button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button>
+      <div class="pt__user"><span class="avatar">RN</span><div><b>Rafael Nogueira</b><span>Inquilino</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+    </div>
+  </div>
+</header>
+<div class="pt__subbar">
+  <div class="pt__subinner">
+    <div class="pt__crumbs">Pagamentos <span class="sep">/</span> <b>Histórico</b></div>
+    <div class="pt__context"><span>Imóvel</span><b>AL-1420 · Vila Samaha</b><span style="color:var(--line-strong)">|</span><span>Contrato LOC-2026-0142</span></div>
+  </div>
+</div>
+<div class="pt__wrap">
+            <div class="pt__hero">
+              <div>
+                <div class="pt-kicker"><span class="rule"></span><p class="eyebrow">Portal do inquilino · pagamentos</p></div>
+                <h3 class="was-h1">Pagar é o começo. Constar é o resto.</h3>
+                <p>Novembro está em aberto. O histórico mostra o que o banco confirmou, o que está em análise e o que ainda não venceu.</p>
+              </div>
+              <div class="pt__hero-side"><button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-message"/></svg>Falar com a Iterlex</button></div>
+            </div>
+
+            <section class="pt-card">
+              <div class="pt-card__head"><div><div class="pt-card__title">Aluguel de novembro</div><div class="pt-card__sub">Emitido em 22/10/2026 · cobrança CB-2026-1182</div></div><span class="badge badge--warning">Aguardando pagamento</span></div>
+              <div class="pt-pay">
+                <div class="pt-pay__main">
+                  <span class="pt-pay__label">Valor a pagar</span>
+                  <div class="pt-pay__amount">R$ 2.400,00</div>
+                  <div class="pt-pay__meta"><span>Vence em <b>10/11/2026</b></span><span>Competência <b>11/2026</b></span><span>Sem multa</span></div>
+                  <div class="pt-pay__status"><span class="dot"></span>Ainda não identificamos o pagamento</div>
+                  <div class="pt-pay__actions"><button class="btn btn--primary"><svg class="icon icon--sm"><use href="#i-copy"/></svg>Copiar PIX</button><button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-download"/></svg>Baixar boleto</button></div>
+                  <div class="pt-confirm-note"><svg class="icon icon--sm"><use href="#i-info"/></svg><p><b>Se você acabou de pagar:</b> a confirmação pode levar até 1 dia útil. O comprovante aparece nesta tela assim que o banco confirmar.</p></div>
+                </div>
+                <div class="pt-pay__aside">
+                  <div class="pt-pix">
+                    <div class="pt-pix__qr"><img src="assets/img/qr-demo.svg" alt="QR Code PIX de demonstração, não escaneável" width="96" height="96"></div>
+                    <div class="pt-pix__code"><label>PIX copia e cola</label><code>00020126580014BR.GOV.BCB.PIX0136inter lex-cb-2026-1182...52040000530398654062400.005802BR</code><button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-copy"/></svg>Copiar código</button></div>
+                  </div>
+                  <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:9px"><div class="row between"><span style="font-size:9px;color:var(--ink-3)">Pagamento via PIX</span><span class="badge badge--neutral">Instantâneo</span></div><div class="row between" style="margin-top:6px"><span style="font-size:9px;color:var(--ink-3)">Confirmação</span><span style="font-size:9px;color:var(--ink-2)">até 1 dia útil</span></div></div>
+                </div>
+              </div>
+            </section>
+
+            <div class="pt-grid" style="grid-template-columns:minmax(0,1.5fr) minmax(0,.72fr);margin-top:16px">
+              <div class="pt-stack">
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Histórico de pagamentos</div><div class="pt-card__sub">Últimos 12 meses · valores confirmados pelo banco</div></div><span class="badge badge--success">0 em atraso</span></div>
+                  <div class="pt-card__body" style="padding:0">
+                    <table class="pt-table">
+                      <thead><tr><th>Competência</th><th>Vencimento</th><th class="num">Valor</th><th>Pagamento</th><th>Status</th><th></th></tr></thead>
+                      <tbody>
+                        <tr><td class="strong">Novembro / 2026</td><td>10/11/2026</td><td class="num">R$ 2.400,00</td><td class="sub">ainda não pago</td><td><span class="badge badge--warning">Em aberto</span></td><td><button class="btn btn--quiet" style="height:24px;font-size:8px">Pagar</button></td></tr>
+                        <tr><td class="strong">Outubro / 2026</td><td>10/10/2026</td><td class="num">R$ 2.400,00</td><td class="sub">PIX · 09/10/2026 18h42</td><td><span class="badge badge--success">Confirmado</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                        <tr><td>Setembro / 2026</td><td>10/09/2026</td><td class="num">R$ 2.400,00</td><td class="sub">PIX · 10/09/2026 09h12</td><td><span class="badge badge--success">Confirmado</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                        <tr><td>Agosto / 2026</td><td>10/08/2026</td><td class="num">R$ 2.400,00</td><td class="sub">PIX · 08/08/2026 16h30</td><td><span class="badge badge--success">Confirmado</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                        <tr><td>Julho / 2026</td><td>10/07/2026</td><td class="num">R$ 2.400,00</td><td class="sub">Boleto · 10/07/2026</td><td><span class="badge badge--success">Confirmado</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                        <tr><td>Junho / 2026</td><td>10/06/2026</td><td class="num">R$ 2.400,00</td><td class="sub">PIX · 10/06/2026 10h05</td><td><span class="badge badge--success">Confirmado</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                        <tr><td>Maio / 2026</td><td>10/05/2026</td><td class="num">R$ 2.400,00</td><td class="sub">PIX · 09/05/2026 14h18</td><td><span class="badge badge--success">Confirmado</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                        <tr><td>Abril / 2026</td><td>10/04/2026</td><td class="num">R$ 2.400,00</td><td class="sub">PIX · 10/04/2026 08h55</td><td><span class="badge badge--success">Confirmado</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="pt-card__foot"><span>Mostrando 8 de 12 competências</span><div class="pages"><span class="is-active">1</span><span>2</span></div></div>
+                </section>
+
+                <div class="pt-grid pt-grid--2">
+                  <section class="pt-card">
+                    <div class="pt-card__head"><div><div class="pt-card__title">Como a confirmação funciona</div><div class="pt-card__sub">O status não depende do comprovante que você envia</div></div></div>
+                    <div class="pt-card__body" style="padding:0">
+                      <div class="pt-steps" style="border:0;grid-template-columns:1fr">
+                        <div class="pt-step pt-step--done"><span class="pt-step__num">1</span><div><b>Cobrança emitida</b><span>PIX e boleto com o valor do contrato.</span></div></div>
+                        <div class="pt-step"><span class="pt-step__num">2</span><div><b>Pagamento enviado</b><span>O banco ou o gateway registra a tentativa.</span></div></div>
+                        <div class="pt-step"><span class="pt-step__num">3</span><div><b>Crédito confirmado</b><span>Webhook válido ou conciliação bancária. Aí sim: pago.</span></div></div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="pt-card">
+                    <div class="pt-card__head"><div><div class="pt-card__title">Comprovantes recentes</div><div class="pt-card__sub">Recibos emitidos após confirmação</div></div><a class="pt-link" href="#">Ver todos</a></div>
+                    <div class="pt-card__body" style="padding-top:4px;padding-bottom:4px">
+                      <div class="pt-doc"><svg class="icon"><use href="#i-file"/></svg><div><b>Recibo de outubro</b><span>PDF · 44 KB · 10/10/2026</span></div><svg class="icon icon--sm"><use href="#i-download"/></svg></div>
+                      <div class="pt-doc"><svg class="icon"><use href="#i-file"/></svg><div><b>Recibo de setembro</b><span>PDF · 44 KB · 10/09/2026</span></div><svg class="icon icon--sm"><use href="#i-download"/></svg></div>
+                      <div class="pt-doc"><svg class="icon"><use href="#i-file"/></svg><div><b>Recibo de agosto</b><span>PDF · 44 KB · 10/08/2026</span></div><svg class="icon icon--sm"><use href="#i-download"/></svg></div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+
+              <aside class="pt-stack">
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Seu contrato</div><div class="pt-card__sub">LOC-2026-0142 · ativo</div></div><a class="pt-link" href="#">Abrir</a></div>
+                  <div class="pt-contract" style="padding:0 13px 12px">
+                    <div><span>Aluguel</span><b>R$ 2.400</b></div>
+                    <div><span>Vencimento</span><b>Todo dia 10</b></div>
+                    <div><span>Garantia</span><b>Seguro-fiança</b></div>
+                    <div><span>Reajuste</span><b>IGP-M · nov/2027</b></div>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Formas de pagamento</div><div class="pt-card__sub">Sem taxa para você</div></div></div>
+                  <div class="pt-card__body" style="display:grid;gap:8px">
+                    <div class="pt-list__item" style="padding:0;border:0"><span class="pt-list__icon pt-list__icon--ok"><svg class="icon icon--sm"><use href="#i-sparkle"/></svg></span><div><b>PIX</b><span>Confirmação em até 1 dia útil</span></div><span class="badge badge--success">Preferido</span></div>
+                    <div class="pt-list__item" style="padding:0;border:0"><span class="pt-list__icon"><svg class="icon icon--sm"><use href="#i-receipt"/></svg></span><div><b>Boleto</b><span>Vence no mesmo dia, até 22h</span></div></div>
+                    <div class="pt-list__item" style="padding:0;border:0"><span class="pt-list__icon"><svg class="icon icon--sm"><use href="#i-card"/></svg></span><div><b>Cartão</b><span>Disponível para cobranças futuras</span></div></div>
+                  </div>
+                </section>
+
+                <div class="pt-retention"><b><svg class="icon icon--sm"><use href="#i-info"/></svg>Pagamento parcial não quita a cobrança</b><p>Se o valor depositado for menor, a diferença continua em aberto e a conciliação registra divergência. Nada é baixado por aproximação.</p></div>
+
+                <section class="pt-card">
+                  <div class="pt-help"><svg class="icon icon--lg"><use href="#i-message"/></svg><div><b>Problema com o pagamento?</b><span>Marina responde de segunda a sexta.</span></div><button class="btn btn--quiet">Abrir conversa</button></div>
+                </section>
+              </aside>
+            </div></div>
+<footer class="pt__footer">
+  <span class="sig"><span class="dot"></span> Dados atualizados em 23/10/2026 às 09h14 · Sessão protegida</span>
+  <span>Documentos e valores vinculados ao contrato vigente</span>
+</footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption">
+        <p><b style="color:var(--deep-ink);font-weight:550">O histórico separa o que foi pago do que apenas foi enviado.</b> Cada linha carrega data, meio e comprovante. O status “confirmado” só aparece com webhook válido ou crédito localizado no extrato.</p>
+        <span class="caption-index">04.8 · 09 / 10</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="p9">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">10 · Documentos do inquilino</p>
+        <h2 class="board__title" id="p9">O que é seu, assinado e guardado.</h2>
+        <p class="board__desc">Contrato, recibos, laudos e garantia no mesmo lugar. O documento acompanha o vínculo, e o acesso continua disponível depois do fim do contrato.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="1200">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Portal · inquilino · documentos</b></span><span>1440 × 1200 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen pt pt--tenant-docs">
+<header class="pt__header">
+  <div class="pt__header-inner">
+    <a class="pt__brand" href="#"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Portal do cliente</small></div></a>
+    <nav class="pt__nav" aria-label="Navegação do portal"><a href="#">Minha casa</a><a href="#">Pagamentos</a><a href="#">Solicitações</a><a href="#" class="is-active">Documentos</a></nav>
+    <div class="pt__header-tools">
+      <button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button>
+      <button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button>
+      <div class="pt__user"><span class="avatar">RN</span><div><b>Rafael Nogueira</b><span>Inquilino</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+    </div>
+  </div>
+</header>
+<div class="pt__subbar">
+  <div class="pt__subinner">
+    <div class="pt__crumbs">Documentos <span class="sep">/</span> <b>Meus arquivos</b></div>
+    <div class="pt__context"><span>Imóvel</span><b>AL-1420 · Vila Samaha</b><span style="color:var(--line-strong)">|</span><span>11 arquivos</span></div>
+  </div>
+</div>
+<div class="pt__wrap">
+            <div class="pt__hero">
+              <div>
+                <div class="pt-kicker"><span class="rule"></span><p class="eyebrow">Portal do inquilino · documentos</p></div>
+                <h3 class="was-h1">O que é seu, assinado e guardado.</h3>
+                <p>Contrato, recibos, laudos e a apólice da garantia. Cada arquivo informa a versão vigente e o que ainda depende da sua assinatura.</p>
+              </div>
+              <div class="pt__hero-side">
+                <button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-search"/></svg>Buscar</button>
+                <button class="btn btn--primary"><svg class="icon icon--sm"><use href="#i-download"/></svg>Baixar pasta</button>
+              </div>
+            </div>
+
+            <div class="pt-metrics">
+              <div class="pt-metric">
+                <span class="pt-metric__label"><svg class="icon icon--sm"><use href="#i-file"/></svg>Documentos</span>
+                <div class="pt-metric__value">11</div>
+                <div class="pt-metric__sub">contrato, recibos e laudos</div>
+              </div>
+              <div class="pt-metric">
+                <span class="pt-metric__label"><svg class="icon icon--sm"><use href="#i-check-circle"/></svg>Assinados</span>
+                <div class="pt-metric__value">10</div>
+                <div class="pt-metric__sub">com trilha de assinatura</div>
+              </div>
+              <div class="pt-metric">
+                <span class="pt-metric__label"><svg class="icon icon--sm"><use href="#i-edit"/></svg>Pendente</span>
+                <div class="pt-metric__value">1</div>
+                <div class="pt-metric__sub"><span style="color:var(--warning)">laudo periódico · até 25/10</span></div>
+              </div>
+            </div>
+
+            <div class="pt-grid pt-grid--main" style="margin-top:16px">
+              <div class="pt-stack">
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Seus documentos</div><div class="pt-card__sub">Locação AL-1420 · contrato LOC-2026-0142</div></div><span class="badge badge--neutral">11 arquivos</span></div>
+                  <div class="toolbar">
+                    <div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Nome ou competência" aria-label="Buscar documento"></div>
+                    <select class="select" aria-label="Tipo"><option>Todos os tipos</option><option>Contrato</option><option>Recibo</option><option>Vistoria</option><option>Garantia</option></select>
+                    <div class="toolbar__spacer"></div>
+                    <span class="badge badge--neutral">ordenado por data</span>
+                  </div>
+                  <table class="pt-table">
+                    <thead><tr><th>Documento</th><th>Referência</th><th>Data</th><th>Tamanho</th><th>Status</th><th></th></tr></thead>
+                    <tbody>
+                      <tr><td class="strong">Contrato de locação<span class="sub">LOC-2026-0142 · AL-1420</span></td><td>3 partes assinadas</td><td>12/03/2026</td><td>486 KB</td><td><span class="badge badge--success">Vigente</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                      <tr><td class="strong">Laudo de vistoria de entrada<span class="sub">48 itens · 12 fotos</span></td><td>VS-2026-0412</td><td>18/03/2026</td><td>2,4 MB</td><td><span class="badge badge--success">Assinado</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                      <tr><td class="strong">Laudo de vistoria periódica<span class="sub">AL-1420 · emitido ontem</span></td><td>VS-2026-0482</td><td>22/10/2026</td><td>1,8 MB</td><td><span class="badge badge--warning">Assinar</span></td><td><svg class="icon icon--sm"><use href="#i-edit"/></svg></td></tr>
+                      <tr><td class="strong">Recibo de aluguel · outubro<span class="sub">R$ 2.400,00 · PIX confirmado</span></td><td>CB-2026-1178</td><td>10/10/2026</td><td>44 KB</td><td><span class="badge badge--success">Pago</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                      <tr><td class="strong">Recibo de aluguel · setembro<span class="sub">R$ 2.400,00 · PIX confirmado</span></td><td>CB-2026-1104</td><td>10/09/2026</td><td>44 KB</td><td><span class="badge badge--success">Pago</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                      <tr><td class="strong">Recibo de aluguel · agosto<span class="sub">R$ 2.400,00 · PIX confirmado</span></td><td>CB-2026-1032</td><td>10/08/2026</td><td>44 KB</td><td><span class="badge badge--success">Pago</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                      <tr><td class="strong">Apólice de seguro-fiança<span class="sub">Garantia do contrato · Porto Seguro</span></td><td>8842-1</td><td>01/03/2026</td><td>318 KB</td><td><span class="badge badge--success">Vigente</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                      <tr><td class="strong">Normas do condomínio<span class="sub">Edifício Barão · Vila Samaha</span></td><td>Versão 2026</td><td>12/03/2026</td><td>210 KB</td><td><span class="badge badge--neutral">Informativo</span></td><td><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                    </tbody>
+                  </table>
+                  <div class="pt-card__foot"><span>Mostrando 8 de 11 · retenção de 5 anos após o fim do contrato</span><div class="pages"><span class="is-active">1</span><span>2</span></div></div>
+                </section>
+              </div>
+
+              <aside class="pt-stack">
+                <section class="pt-card" style="border-color:var(--brass)">
+                  <div class="pt-card__head"><div><div class="pt-card__title">Assine o laudo periódico</div><div class="pt-card__sub">VS-2026-0482 · AL-1420</div></div><span class="badge badge--warning">até 25/10</span></div>
+                  <div class="pt-card__body">
+                    <p style="font-size:10px;color:var(--ink-2);line-height:1.6">A vistoria de rotina foi feita em 22/10. Confira as 12 fotos e os 48 itens antes de assinar. A via final só é liberada depois da sua assinatura.</p>
+                    <div class="row between" style="margin-top:11px"><span class="meta" style="font-size:9px">Sem apontamentos</span><button class="btn btn--primary" style="height:30px;font-size:9px">Revisar e assinar</button></div>
+                  </div>
+                </section>
+
+                <section class="pt-card">
+                  <div class="pt-card__head"><div><div class="pt-card__title">O que você recebe</div><div class="pt-card__sub">Sem precisar pedir</div></div></div>
+                  <div class="pt-card__body" style="display:grid;gap:9px">
+                    <div class="pt-list__item" style="padding:0;border:0"><span class="pt-list__icon pt-list__icon--ok"><svg class="icon icon--sm"><use href="#i-receipt"/></svg></span><div><b>Recibo a cada pagamento</b><span>Emitido só depois da confirmação bancária.</span></div></div>
+                    <div class="pt-list__item" style="padding:0;border:0"><span class="pt-list__icon pt-list__icon--ok"><svg class="icon icon--sm"><use href="#i-camera"/></svg></span><div><b>Laudo com fotos e hora</b><span>Entrada, saída e vistorias periódicas.</span></div></div>
+                    <div class="pt-list__item" style="padding:0;border:0"><span class="pt-list__icon pt-list__icon--ok"><svg class="icon icon--sm"><use href="#i-lock"/></svg></span><div><b>Acesso mesmo após a saída</b><span>O histórico fica disponível pelo prazo legal.</span></div></div>
+                  </div>
+                </section>
+
+                <div class="pt-source"><svg class="icon icon--lg"><use href="#i-shield"/></svg><div><b>Documento sigiloso não vira link solto</b><p>Arquivos com dado sensível exigem sessão ativa e vínculo com o contrato. O download fica registrado na trilha.</p></div></div>
+
+                <section class="pt-card">
+                  <div class="pt-help"><svg class="icon icon--lg"><use href="#i-message"/></svg><div><b>Não achou um documento?</b><span>Fale com a gestora do seu contrato.</span></div><button class="btn btn--quiet">Abrir conversa</button></div>
+                </section>
+              </aside>
+            </div></div>
+<footer class="pt__footer">
+  <span class="sig"><span class="dot"></span> Dados atualizados em 23/10/2026 às 09h14 · Sessão protegida</span>
+  <span>Documentos e valores vinculados ao contrato vigente</span>
+</footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption">
+        <p><b style="color:var(--deep-ink);font-weight:550">O documento acompanha o vínculo, não a pessoa.</b> O inquilino vê contrato, recibos, laudos e garantia. A assinatura pendente aparece com prazo, e o acesso continua disponível depois do fim do contrato.</p>
+        <span class="caption-index">04.9 · 10 / 10</span>
+      </figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer class="review-footer">
+  <span>iMoview · Portal do cliente · Conceito sujeito a aprovação</span>
+  <div style="display:flex;gap:24px;flex-wrap:wrap">
+    <a href="03-locacao-financeiro.html"><svg class="icon icon--sm" style="transform:rotate(180deg)"><use href="#i-arrow-right"/></svg><span><span class="dir">Frente anterior</span>03 · Locação e financeiro</span></a>
+    <a href="05-app.html"><span><span class="dir">Próxima frente</span>05 · App e PWA</span><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
+  </div>
+</footer>
+
+<script src="assets/icons.js"></script>
+<script src="assets/canvas.js"></script>
+<script src="assets/tenant-core.js"></script>
+<script src="assets/tenant.js"></script>
+</body>
+</html>

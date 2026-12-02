@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="02/12/2026 12:19 (Brasília), GitHub Pages, commit 2941d8d">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("present") === "1") document.documentElement.classList.add("is-presenting");
+  if (params.get("embed") === "1") document.documentElement.classList.add("tenant-embed");
+})();
+</script>
+
+<link rel="icon" href="assets/favicon.svg?v=20261201" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=20261201" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="favicon.ico?v=20261201">
+<link rel="apple-touch-icon" href="assets/favicon-180.png?v=20261201">
+<title>05 · App e PWA — iMoview</title>
+<meta name="description" content="Canvas da frente 05: aplicativo e PWA Iterlex em telas móveis.">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/canvas.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/tenant.css">
+<link rel="stylesheet" href="assets/mobile.css">
+<style>
+  .frame--phone .frame__caption { min-height: 54px; }
+  .phone .m-sub { max-width: 34ch; }
+</style>
+<script>
+(function () {
+  var icon = document.createElement("link");
+  icon.rel = "icon";
+  icon.type = "image/svg+xml";
+  icon.href = "assets/favicon.svg?v=" + Date.now();
+  document.head.appendChild(icon);
+})();
+</script>
+</head>
+<body class="review-body">
+<header class="reviewbar">
+  <div class="reviewbar__inner">
+    <a class="reviewbar__brand" href="index.html">
+      <span class="reviewbar__wordmark">iMoview</span>
+      <span class="reviewbar__sub">Design review · Fase 0</span>
+    </a>
+    <nav class="reviewbar__nav" aria-label="Frentes do ecossistema">
+      <a href="index.html"><span class="idx">00</span> Visão geral</a>
+      <a href="01-site.html"><span class="idx">01</span> Site</a>
+      <a href="02-gestao.html"><span class="idx">02</span> Gestão</a>
+      <a href="03-locacao-financeiro.html"><span class="idx">03</span> Locação · Financeiro</a>
+      <a href="04-portal.html"><span class="idx">04</span> Portal</a>
+      <a href="05-app.html" aria-current="page"><span class="idx">05</span> App · PWA</a>
+      <a href="06-crm.html"><span class="idx">06</span> CRM</a>
+      <a href="07-arquitetura.html"><span class="idx">07</span> Arquitetura</a>
+    </nav>
+    <div class="reviewbar__status"><span class="dot"></span> Em aprovação</div>
+  </div>
+</header>
+
+<main class="review-main">
+  <header class="front-head">
+    <div class="front-head__index">05</div>
+    <div>
+      <p class="eyebrow eyebrow--on-dark" style="color:var(--brass-soft)">Frente 05 · Aplicativo e PWA</p>
+      <h1 class="front-head__title">A mesma plataforma no bolso. Nenhuma regra paralela.</h1>
+      <p class="front-head__lede">O app não é um resumo do sistema: é a mesma API, os mesmos vínculos e os mesmos estados financeiros em uma superfície desenhada para o toque. Instalável, resiliente a conexão ruim e honesto sobre o que ainda não foi confirmado.</p>
+    </div>
+    <div class="front-head__meta">
+      <span class="stamp"><span class="dot"></span> Conceito · 6 telas</span>
+      <dl><dt>Superfície</dt><dd>Android · iOS · PWA</dd></dl>
+      <dl><dt>Base</dt><dd>Mesma API do portal</dd></dl>
+      <dl><dt>Diferença</dt><dd>Toque e offline</dd></dl>
+    </div>
+  </header>
+
+  <section class="board" aria-labelledby="a1">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">01 · Início, repasses e pagamento</p>
+        <h2 class="board__title" id="a1">O que importa agora, ao alcance do polegar.</h2>
+        <p class="board__desc">A primeira dobra responde à pergunta do dia: “o que eu preciso fazer?”. Pagamento em aberto, próximo repasse e solicitações em andamento — sem menus intermediários e sem esconder o estado real.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <div class="frames frames--phones">
+      <figure class="frame frame--phone" data-frame-w="390" data-frame-h="844">
+        <div class="frame__bar"><span><span class="frame__dot"></span><b>Início</b> · inquilino</span><span>390 × 844</span></div>
+        <div class="frame__viewport">
+          <div class="phone">
+            <div class="statusbar"><span>9:41</span><span class="statusbar__right"><span class="sb-signal"><i></i><i></i><i></i><i></i></span><span class="sb-5g">5G</span><span class="sb-battery"></span></span></div>
+            <header class="appbar">
+              <a class="appbar__brand" href="#"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Portal do cliente</small></div></a>
+              <div class="appbar__actions"><button class="icon-btn" aria-label="Notificações"><svg class="icon icon--sm"><use href="#i-bell"/></svg><span class="notif"></span></button><span class="avatar">RN</span></div>
+            </header>
+            <div class="phone__body">
+              <div class="row between"><p class="m-eyebrow">Inquilino · AL-1420</p><div class="m-context"><span class="dot" style="background:var(--positive)"></span><b>Contrato ativo</b></div></div>
+              <h3 class="m-h1 was-h1">Boa tarde, Rafael.</h3>
+              <p class="m-sub">Seu aluguel de novembro já está disponível. Vence em 10/11.</p>
+
+              <div class="m-feature" style="margin-top:12px">
+                <div class="m-feature__top"><span class="m-feature__label">Aluguel de novembro</span><span class="m-pill m-pill--brass" style="background:transparent;color:var(--brass-soft)">Aguardando</span></div>
+                <div class="m-feature__value">R$ 12.500<small>,00</small></div>
+                <div class="m-feature__meta"><span>Vence <b>10/11/2026</b></span><button class="btn btn--on-dark">Pagar agora <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></button></div>
+              </div>
+
+              <div class="m-actions" style="margin-top:12px">
+                <a class="m-action" href="#"><svg class="icon"><use href="#i-copy"/></svg><span>Pagar PIX</span></a>
+                <a class="m-action" href="#"><svg class="icon"><use href="#i-wrench"/></svg><span>Reparo</span></a>
+                <a class="m-action" href="#"><svg class="icon"><use href="#i-file"/></svg><span>Documentos</span></a>
+                <a class="m-action" href="#"><svg class="icon"><use href="#i-message"/></svg><span>Ajuda</span></a>
+              </div>
+
+              <div class="m-section-head"><h4 class="was-h2">Sua casa</h4><a href="#">Ver imóvel <svg class="icon icon--sm"><use href="#i-chevron-right"/></svg></a></div>
+              <div class="m-card">
+                <div class="m-property">
+                  <img src="assets/img/property-01.jpg" alt="Sala do apartamento AL-1420" width="144" height="112">
+                  <div class="m-property__body"><b>AL-1420 · Jardins</b><span>Rua Oscar Freire, 1.240 · 84 m²</span><div class="m-property__meta"><span>2 quartos</span><span>·</span><span>1 vaga</span></div></div>
+                </div>
+                <div class="m-card__foot"><span>Contrato LOC-2026-0142</span><span style="color:var(--positive);font-weight:600">Em dia</span></div>
+              </div>
+
+              <div class="m-section-head"><h4 class="was-h2">Em andamento</h4><a href="#">Ver todas <svg class="icon icon--sm"><use href="#i-chevron-right"/></svg></a></div>
+              <div class="m-card">
+                <div class="m-row">
+                  <span class="m-row__icon m-row__icon--warn"><svg class="icon icon--sm"><use href="#i-wrench"/></svg></span>
+                  <div><b>Infiltração na parede da sala</b><span>Visita em 24/10 · 9h–11h</span></div>
+                  <span class="m-pill m-pill--warn">Agendada</span>
+                </div>
+                <div class="m-row">
+                  <span class="m-row__icon m-row__icon--ok"><svg class="icon icon--sm"><use href="#i-check"/></svg></span>
+                  <div><b>Vistoria de entrada</b><span>Laudo disponível · 20/10</span></div>
+                  <svg class="icon icon--sm" style="color:var(--ink-3)"><use href="#i-chevron-right"/></svg>
+                </div>
+              </div>
+
+              <div class="m-section-head m-section-head--tight"><h4 class="was-h2">Próximos vencimentos</h4><a href="#">Calendário <svg class="icon icon--sm"><use href="#i-chevron-right"/></svg></a></div>
+              <div class="m-card">
+                <div class="m-row m-row--tight">
+                  <span class="m-row__icon"><svg class="icon icon--sm"><use href="#i-calendar"/></svg></span>
+                  <div><b>Aluguel de dezembro</b><span>Vence em 10/12/2026</span></div>
+                  <div class="m-row__side"><b style="font-size:9px">R$ 12.500</b><span style="font-size:7px">Previsto</span></div>
+                </div>
+                <div class="m-row m-row--tight">
+                  <span class="m-row__icon"><svg class="icon icon--sm"><use href="#i-calendar"/></svg></span>
+                  <div><b>Aluguel de janeiro</b><span>Vence em 10/01/2027</span></div>
+                  <div class="m-row__side"><b style="font-size:9px">R$ 12.500</b><span style="font-size:7px">Previsto</span></div>
+                </div>
+              </div>
+            </div>
+            <nav class="m-tabbar" aria-label="Navegação principal">
+              <a class="m-tab is-active" href="#"><svg class="icon"><use href="#i-home"/></svg>Início</a>
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Financeiro</a>
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-wrench"/></svg>Solicitações<span class="m-tab__badge"></span></a>
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-file"/></svg>Documentos</a>
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-user"/></svg>Perfil</a>
+            </nav>
+          </div>
+        </div>
+        <figcaption class="frame__caption"><p>Próxima obrigação, atalhos e o estado da casa na primeira dobra.</p><span class="caption-index">01 / 06</span></figcaption>
+      </figure>
+
+      <figure class="frame frame--phone" data-frame-w="390" data-frame-h="844">
+        <div class="frame__bar"><span><span class="frame__dot"></span><b>Repasses</b> · proprietária</span><span>390 × 844</span></div>
+        <div class="frame__viewport">
+          <div class="phone">
+            <div class="statusbar"><span>9:41</span><span class="statusbar__right"><span class="sb-signal"><i></i><i></i><i></i><i></i></span><span class="sb-5g">5G</span><span class="sb-battery"></span></span></div>
+            <header class="appbar">
+              <button class="appbar__back" aria-label="Voltar"><svg class="icon icon--sm"><use href="#i-chevron-left"/></svg></button>
+              <div><div class="appbar__title">Repasses</div><span class="appbar__sub">Helena Duarte · proprietária</span></div>
+              <div class="appbar__actions"><button class="icon-btn" aria-label="Baixar extrato"><svg class="icon icon--sm"><use href="#i-download"/></svg></button></div>
+            </header>
+            <div class="phone__body">
+              <p class="m-eyebrow">Financeiro · outubro 2026</p>
+              <h3 class="m-h1 was-h1">Seus repasses.</h3>
+              <p class="m-sub">Cada crédito abaixo foi confirmado pelo banco. Nada é antecipado por envio ao gateway.</p>
+
+              <div class="m-card" style="margin-top:12px">
+                <div style="display:grid;grid-template-columns:repeat(3,1fr)">
+                  <div style="padding:9px 10px;border-right:1px solid var(--line)"><span class="m-eyebrow" style="font-size:7px">No ano</span><b style="display:block;font-family:var(--font-display);font-size:17px;font-weight:430;margin-top:3px">R$ 128,4k</b></div>
+                  <div style="padding:9px 10px;border-right:1px solid var(--line)"><span class="m-eyebrow" style="font-size:7px">Em outubro</span><b style="display:block;font-family:var(--font-display);font-size:17px;font-weight:430;margin-top:3px">R$ 21.062</b></div>
+                  <div style="padding:9px 10px"><span class="m-eyebrow" style="font-size:7px">A receber</span><b style="display:block;font-family:var(--font-display);font-size:17px;font-weight:430;margin-top:3px">R$ 11.380</b></div>
+                </div>
+              </div>
+
+              <div class="m-feature" style="margin-top:10px">
+                <div class="m-feature__top"><span class="m-feature__label">Próximo repasse · AL-1420</span><span class="m-pill m-pill--ok" style="background:rgba(224,235,227,.12);color:#b8ddc4">Confirmado</span></div>
+                <div class="m-feature__value">R$ 11.380<small>,00</small></div>
+                <div class="m-feature__meta"><span>Crédito em <b>10/11</b></span><span>Itaú •• 4421</span></div>
+                <div class="m-feature__rows">
+                  <div class="m-feature__row"><span>Aluguel confirmado</span><b>R$ 12.500,00</b></div>
+                  <div class="m-feature__row"><span>Taxa + seguro</span><b>− R$ 1.120,00</b></div>
+                </div>
+              </div>
+
+              <div class="m-section-head"><h4 class="was-h2">Histórico</h4><a href="#">Extratos <svg class="icon icon--sm"><use href="#i-chevron-right"/></svg></a></div>
+              <div class="m-card">
+                <div class="m-row"><span class="m-row__icon m-row__icon--ok"><svg class="icon icon--sm"><use href="#i-check"/></svg></span><div><b>Outubro · AL-1420</b><span>Creditado 11/10 · TED</span></div><div class="m-row__side"><b style="font-size:9px">R$ 11.380</b><span style="font-size:7px;color:var(--positive)">Liquidado</span></div></div>
+                <div class="m-row"><span class="m-row__icon m-row__icon--ok"><svg class="icon icon--sm"><use href="#i-check"/></svg></span><div><b>Outubro · VM-0871</b><span>Creditado 11/10 · TED</span></div><div class="m-row__side"><b style="font-size:9px">R$ 5.690</b><span style="font-size:7px;color:var(--positive)">Liquidado</span></div></div>
+                <div class="m-row"><span class="m-row__icon m-row__icon--ok"><svg class="icon icon--sm"><use href="#i-check"/></svg></span><div><b>Setembro · AL-1420</b><span>Creditado 10/09 · TED</span></div><div class="m-row__side"><b style="font-size:9px">R$ 11.380</b><span style="font-size:7px;color:var(--positive)">Liquidado</span></div></div>
+              </div>
+
+              <div class="m-note" style="margin-top:10px"><svg class="icon icon--sm"><use href="#i-shield"/></svg><p><b>Conciliação antes do repasse.</b> O comprovante bancário acompanha cada crédito.</p></div>
+
+              <div class="m-section-head m-section-head--tight"><h4 class="was-h2">Próximos repasses</h4><a href="#">Calendário <svg class="icon icon--sm"><use href="#i-chevron-right"/></svg></a></div>
+              <div class="m-card">
+                <div class="m-row m-row--tight"><span class="m-row__icon"><svg class="icon icon--sm"><use href="#i-calendar"/></svg></span><div><b>Dezembro · AL-1420</b><span>Previsto para 10/12</span></div><div class="m-row__side"><b style="font-size:9px">R$ 11.380</b><span style="font-size:7px">Previsto</span></div></div>
+                <div class="m-row m-row--tight"><span class="m-row__icon"><svg class="icon icon--sm"><use href="#i-calendar"/></svg></span><div><b>Dezembro · VM-0871</b><span>Previsto para 10/12</span></div><div class="m-row__side"><b style="font-size:9px">R$ 5.690</b><span style="font-size:7px">Previsto</span></div></div>
+              </div>
+            </div>
+            <nav class="m-tabbar" aria-label="Navegação principal">
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-home"/></svg>Início</a>
+              <a class="m-tab is-active" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Financeiro</a>
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-wrench"/></svg>Solicitações</a>
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-file"/></svg>Documentos</a>
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-user"/></svg>Perfil</a>
+            </nav>
+          </div>
+        </div>
+        <figcaption class="frame__caption"><p>Repasses com status, origem e comprovante; uma leitura de proprietária.</p><span class="caption-index">02 / 06</span></figcaption>
+      </figure>
+
+      <figure class="frame frame--phone" data-frame-w="390" data-frame-h="844">
+        <div class="frame__bar"><span><span class="frame__dot"></span><b>Pagamento</b> · PIX e boleto</span><span>390 × 844</span></div>
+        <div class="frame__viewport">
+          <div class="phone"><h3 class="sr-only">Pagamento · PIX e boleto390 × 844</h3>
+            <div class="statusbar"><span>9:41</span><span class="statusbar__right"><span class="sb-signal"><i></i><i></i><i></i><i></i></span><span class="sb-5g">5G</span><span class="sb-battery"></span></span></div>
+            <header class="appbar">
+              <button class="appbar__back" aria-label="Voltar"><svg class="icon icon--sm"><use href="#i-chevron-left"/></svg></button>
+              <div><div class="appbar__title">Pagar aluguel</div><span class="appbar__sub">CB-2026-1182 · novembro</span></div>
+              <div class="appbar__actions"><button class="icon-btn" aria-label="Ajuda"><svg class="icon icon--sm"><use href="#i-info"/></svg></button></div>
+            </header>
+            <div class="phone__body">
+              <span class="m-eyebrow">Valor a pagar</span>
+              <div class="m-amount" style="margin-top:4px">R$ 12.500<small>,00</small></div>
+              <div class="m-paybox__meta"><span>Vence <b>10/11/2026</b></span><span>·</span><span>Sem multa</span></div>
+              <div class="m-statusline m-statusline--warn" style="margin-top:7px"><span class="dot"></span>Aguardando pagamento</div>
+
+              <div class="segmented" style="margin-top:12px;width:100%"><button aria-pressed="true" style="flex:1">PIX</button><button aria-pressed="false" style="flex:1">Boleto</button></div>
+
+              <div class="m-pix" style="margin-top:9px">
+                <div class="m-pix__qr"><img src="assets/img/qr-demo.svg" alt="QR Code PIX de demonstração" width="116" height="116"></div>
+                <div class="m-pix__code"><label>PIX copia e cola</label><code>00020126580014BR.GOV.BCB.PIX...540612500.00</code><button class="m-btn m-btn--sm"><svg class="icon icon--sm"><use href="#i-copy"/></svg>Copiar código</button></div>
+              </div>
+
+              <div class="m-note m-note--warn" style="margin-top:10px"><svg class="icon icon--sm"><use href="#i-info"/></svg><p><b>Enviado não é pago.</b> A confirmação pode levar até 1 dia útil. O aluguel só aparece como pago após o retorno do banco.</p></div>
+
+              <div class="m-section-head"><h4 class="was-h2">Como funciona</h4></div>
+              <div class="m-card">
+                <div class="m-steps">
+                  <div class="m-step m-step--on"><b>1. Emitida</b><span>Cobrança e PIX gerados.</span></div>
+                  <div class="m-step"><b>2. Enviada</b><span>Você paga; o banco registra.</span></div>
+                  <div class="m-step"><b>3. Confirmada</b><span>Crédito conciliado. Pago.</span></div>
+                </div>
+              </div>
+
+              <div class="m-card" style="margin-top:10px">
+                <div class="m-row"><span class="m-row__icon"><svg class="icon icon--sm"><use href="#i-home"/></svg></span><div><b>AL-1420 · Jardins</b><span>Contrato LOC-2026-0142</span></div><svg class="icon icon--sm" style="color:var(--ink-3)"><use href="#i-chevron-right"/></svg></div>
+              </div>
+
+              <div class="m-note" style="margin-top:10px"><svg class="icon icon--sm"><use href="#i-shield"/></svg><p><b>Ambiente do banco.</b> A Iterlex não armazena dados bancários. O comprovante é emitido após a conciliação.</p></div>
+            </div>
+            <div class="m-bottom-bar"><button class="m-btn" style="flex:.8"><svg class="icon icon--sm"><use href="#i-download"/></svg>Boleto</button><button class="m-btn m-btn--primary" style="flex:1.2"><svg class="icon icon--sm"><use href="#i-copy"/></svg>Copiar PIX</button></div>
+          </div>
+        </div>
+        <figcaption class="frame__caption"><p>Checkout curto, dois meios e um estado financeiro que não mente.</p><span class="caption-index">03 / 06</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="board" aria-labelledby="a2">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">02 · Serviço, documentos e resiliência</p>
+        <h2 class="board__title" id="a2">O app continua útil quando a rede não colabora.</h2>
+        <p class="board__desc">Solicitações com foto e orçamento, documentos que permanecem legíveis offline, instalação do PWA e uma fila explícita de ações pendentes. A conexão pode cair; o estado não some.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <div class="frames frames--phones">
+      <figure class="frame frame--phone" data-frame-w="390" data-frame-h="844">
+        <div class="frame__bar"><span><span class="frame__dot"></span><b>Solicitação</b> · acompanhamento</span><span>390 × 844</span></div>
+        <div class="frame__viewport">
+          <div class="phone">
+            <div class="statusbar"><span>9:41</span><span class="statusbar__right"><span class="sb-signal"><i></i><i></i><i></i><i></i></span><span class="sb-5g">5G</span><span class="sb-battery"></span></span></div>
+            <header class="appbar">
+              <button class="appbar__back" aria-label="Voltar"><svg class="icon icon--sm"><use href="#i-chevron-left"/></svg></button>
+              <div><div class="appbar__title">Solicitação</div><span class="appbar__sub">SOL-2026-0184</span></div>
+              <div class="appbar__actions"><button class="icon-btn" aria-label="Conversar"><svg class="icon icon--sm"><use href="#i-message"/></svg></button></div>
+            </header>
+            <div class="phone__body">
+              <div class="row between"><p class="m-eyebrow">Alvenaria · prioridade média</p><span class="m-pill m-pill--warn">Agendada</span></div>
+              <h3 class="m-h1 was-h1" style="font-size:24px">Infiltração na parede.</h3>
+              <p class="m-sub">Aberto em 20/10 · visita confirmada para 24/10.</p>
+              <img class="m-photo" style="margin-top:10px;height:104px" src="assets/img/detail.jpg" alt="Parede da sala com mancha de umidade junto à janela" width="358" height="208">
+              <div class="m-photo-row" style="margin-top:5px"><img src="assets/img/property-01.jpg" alt="Vista geral da sala do apartamento" width="128" height="96"><div class="m-card" style="flex:1;display:grid;place-items:center"><span style="font-size:8px;color:var(--ink-3)">+ 1 foto · vídeo 12s</span></div></div>
+
+              <div class="m-card" style="margin-top:10px">
+                <div class="m-card__head"><div><div class="m-card__title">Orçamento aprovado</div><div class="m-card__sub">Você aprovou em 21/10 · 18h42</div></div><span class="m-pill m-pill--ok">R$ 480</span></div>
+                <div class="m-card__body" style="padding:8px 12px">
+                  <div class="row between" style="font-size:8px;color:var(--ink-3);padding:2px 0"><span>Impermeabilização e reboco</span><b style="color:var(--ink);font-weight:550">R$ 180</b></div>
+                  <div class="row between" style="font-size:8px;color:var(--ink-3);padding:2px 0"><span>Mão de obra · alvenaria</span><b style="color:var(--ink);font-weight:550">R$ 220</b></div>
+                  <div class="row between" style="font-size:8px;color:var(--ink-3);padding:2px 0"><span>Deslocamento</span><b style="color:var(--ink);font-weight:550">R$ 80</b></div>
+                  <div class="row between" style="font-size:8px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:4px;padding-top:6px"><span>Garantia de 90 dias</span><span style="color:var(--positive);font-weight:600">Sem custo para você</span></div>
+                </div>
+              </div>
+
+              <div class="m-section-head"><h4 class="was-h2">Acompanhamento</h4><a href="#">Ver conversa</a></div>
+              <div class="m-card">
+                <div class="m-timeline">
+                  <div class="m-tl m-tl--done"><span class="m-tl__date">20 out<br>09h14</span><span class="m-tl__rail"><span class="m-tl__dot"></span></span><div><b>Solicitação aberta</b><p>Fotos e descrição enviadas</p></div></div>
+                  <div class="m-tl m-tl--done"><span class="m-tl__date">20 out<br>11h02</span><span class="m-tl__rail"><span class="m-tl__dot"></span></span><div><b>Triagem concluída</b><p>Marina Costa · fornecedor acionado</p></div></div>
+                  <div class="m-tl m-tl--done"><span class="m-tl__date">21 out<br>18h42</span><span class="m-tl__rail"><span class="m-tl__dot"></span></span><div><b>Orçamento aprovado</b><p>R$ 480,00 · sem cobrança de você</p></div></div>
+                  <div class="m-tl m-tl--current"><span class="m-tl__date">24 out<br>09h00</span><span class="m-tl__rail"><span class="m-tl__dot"></span></span><div><b>Visita técnica</b><p>Marcos Prado · Prado Engenharia</p></div></div>
+                  <div class="m-tl m-tl--future"><span class="m-tl__date">—</span><span class="m-tl__rail"><span class="m-tl__dot"></span></span><div><b>Conclusão</b><p>Comprovante e garantia anexados</p></div></div>
+                </div>
+              </div>
+            </div>
+            <nav class="m-tabbar" aria-label="Navegação principal">
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-home"/></svg>Início</a>
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Financeiro</a>
+              <a class="m-tab is-active" href="#"><svg class="icon"><use href="#i-wrench"/></svg>Solicitações</a>
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-file"/></svg>Documentos</a>
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-user"/></svg>Perfil</a>
+            </nav>
+          </div>
+        </div>
+        <figcaption class="frame__caption"><p>Chamado, orçamento e visita no mesmo fio; o técnico certo, na janela certa.</p><span class="caption-index">04 / 06</span></figcaption>
+      </figure>
+
+      <figure class="frame frame--phone" data-frame-w="390" data-frame-h="844">
+        <div class="frame__bar"><span><span class="frame__dot"></span><b>Documentos</b> · offline</span><span>390 × 844</span></div>
+        <div class="frame__viewport">
+          <div class="phone">
+            <div class="statusbar"><span>9:41</span><span class="statusbar__right"><span class="sb-signal"><i></i><i></i><i></i><i></i></span><span class="sb-5g">5G</span><span class="sb-battery"></span></span></div>
+            <header class="appbar">
+              <button class="appbar__back" aria-label="Voltar"><svg class="icon icon--sm"><use href="#i-chevron-left"/></svg></button>
+              <div><div class="appbar__title">Documentos</div><span class="appbar__sub">Pasta do imóvel AL-1420</span></div>
+              <div class="appbar__actions"><button class="icon-btn" aria-label="Enviar documento"><svg class="icon icon--sm"><use href="#i-camera"/></svg></button></div>
+            </header>
+            <div class="phone__body">
+              <p class="m-eyebrow">Arquivos do contrato</p>
+              <h3 class="m-h1 was-h1">Sua pasta.</h3>
+              <p class="m-sub">Contratos, recibos e laudos do seu imóvel. Dois arquivos ficam disponíveis sem internet.</p>
+
+              <div class="segmented" style="margin-top:11px;width:100%"><button aria-pressed="true" style="flex:1">Todos</button><button aria-pressed="false" style="flex:1">Contrato</button><button aria-pressed="false" style="flex:1">Recibos</button></div>
+
+              <div class="m-card" style="margin-top:9px">
+                <div class="m-row"><span class="m-row__icon"><svg class="icon icon--sm"><use href="#i-file"/></svg></span><div><b>Contrato LOC-2026-0142</b><span>PDF · 2,4 MB · 22/10/2026</span></div><div class="m-row__side"><span class="m-pill m-pill--ok">Assinado</span><span style="display:flex;align-items:center;gap:3px;font-size:6.5px;color:var(--positive);margin-top:3px"><svg class="icon" style="width:9px;height:9px"><use href="#i-download"/></svg>offline</span></div></div>
+                <div class="m-row"><span class="m-row__icon"><svg class="icon icon--sm"><use href="#i-receipt"/></svg></span><div><b>Recibo de outubro</b><span>PDF · 44 KB · 11/10/2026</span></div><div class="m-row__side"><span class="m-pill m-pill--ok">Pago</span><span style="display:flex;align-items:center;gap:3px;font-size:6.5px;color:var(--positive);margin-top:3px"><svg class="icon" style="width:9px;height:9px"><use href="#i-download"/></svg>offline</span></div></div>
+                <div class="m-row"><span class="m-row__icon"><svg class="icon icon--sm"><use href="#i-file"/></svg></span><div><b>Laudo de vistoria de entrada</b><span>PDF · 2,4 MB · 20/10/2026</span></div><svg class="icon icon--sm" style="color:var(--ink-3)"><use href="#i-chevron-right"/></svg></div>
+                <div class="m-row"><span class="m-row__icon"><svg class="icon icon--sm"><use href="#i-shield"/></svg></span><div><b>Apólice de seguro-fiança</b><span>PDF · 340 KB · vigente até 2028</span></div><svg class="icon icon--sm" style="color:var(--ink-3)"><use href="#i-chevron-right"/></svg></div>
+                <div class="m-row"><span class="m-row__icon"><svg class="icon icon--sm"><use href="#i-file"/></svg></span><div><b>Guia do inquilino</b><span>PDF · 780 KB · atualizado 2026</span></div><svg class="icon icon--sm" style="color:var(--ink-3)"><use href="#i-chevron-right"/></svg></div>
+              </div>
+
+              <div class="m-card" style="margin-top:10px">
+                <div class="m-card__body" style="display:flex;align-items:center;gap:10px;padding:10px 12px">
+                  <span class="m-row__icon"><svg class="icon"><use href="#i-upload"/></svg></span>
+                  <div style="flex:1"><b style="font-size:9px;display:block">Enviar um documento</b><span style="font-size:8px;color:var(--ink-3)">Anexe comprovantes ou laudos ao seu contrato.</span></div>
+                  <button class="m-btn m-btn--sm">Escolher</button>
+                </div>
+              </div>
+
+              <div class="m-card" style="margin-top:8px">
+                <div class="m-row"><span class="m-row__icon"><svg class="icon icon--sm"><use href="#i-receipt"/></svg></span><div><b>Segunda via de recibo</b><span>Emitir para qualquer mês do contrato</span></div><svg class="icon icon--sm" style="color:var(--ink-3)"><use href="#i-chevron-right"/></svg></div>
+                <div class="m-row"><span class="m-row__icon"><svg class="icon icon--sm"><use href="#i-link"/></svg></span><div><b>Compartilhar pasta</b><span>Link temporário com validade de 24h</span></div><svg class="icon icon--sm" style="color:var(--ink-3)"><use href="#i-chevron-right"/></svg></div>
+              </div>
+
+              <div class="m-note" style="margin-top:10px"><svg class="icon icon--sm"><use href="#i-lock"/></svg><p><b>Arquivos protegidos.</b> Downloads offline ficam no armazenamento seguro do aparelho e exigem sua biometria.</p></div>
+            </div>
+            <nav class="m-tabbar" aria-label="Navegação principal">
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-home"/></svg>Início</a>
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Financeiro</a>
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-wrench"/></svg>Solicitações</a>
+              <a class="m-tab is-active" href="#"><svg class="icon"><use href="#i-file"/></svg>Documentos</a>
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-user"/></svg>Perfil</a>
+            </nav>
+          </div>
+        </div>
+        <figcaption class="frame__caption"><p>Contrato e recibo legíveis sem rede; o selo offline é explícito, não presumido.</p><span class="caption-index">05 / 06</span></figcaption>
+      </figure>
+
+      <figure class="frame frame--phone" data-frame-w="390" data-frame-h="844">
+        <div class="frame__bar"><span><span class="frame__dot"></span><b>PWA</b> · instalação e fila offline</span><span>390 × 844</span></div>
+        <div class="frame__viewport">
+          <div class="phone"><h3 class="sr-only">PWA · instalação e fila offline390 × 844</h3>
+            <div class="statusbar"><span>9:41</span><span class="statusbar__right"><span class="sb-signal"><i></i><i></i><i></i><i></i></span><span class="sb-5g">4G</span><span class="sb-battery"></span></span></div>
+            <header class="appbar">
+              <button class="appbar__back" aria-label="Voltar"><svg class="icon icon--sm"><use href="#i-chevron-left"/></svg></button>
+              <div><div class="appbar__title">App e privacidade</div><span class="appbar__sub">Iterlex PWA · versão 2.4</span></div>
+              <div class="appbar__actions"><button class="icon-btn" aria-label="Ajuda"><svg class="icon icon--sm"><use href="#i-info"/></svg></button></div>
+            </header>
+            <div class="phone__body">
+              <div class="m-banner"><svg class="icon icon--sm"><use href="#i-alert"/></svg><span><b>Você está offline.</b> 2 ações aguardam conexão. O conteúdo baixado continua disponível.</span></div>
+
+              <div class="m-install" style="margin-top:10px">
+                <span class="m-install__mark">I</span>
+                <div style="flex:1"><b>Iterlex no seu celular</b><p>Instalação rápida, ícone na tela inicial e acesso offline aos documentos do contrato.</p><button class="m-btn">Adicionar à tela de início</button></div>
+              </div>
+
+              <div class="m-section-head"><h4 class="was-h2">Fila de sincronização</h4><span style="font-size:8px;color:var(--ink-3)">2 pendentes</span></div>
+              <div class="m-card">
+                <div class="m-row"><span class="m-row__icon m-row__icon--warn"><svg class="icon icon--sm"><use href="#i-refresh"/></svg></span><div><b>Rascunho de solicitação</b><span>Reparo · cozinha · criado 09h38</span></div><span class="m-pill m-pill--warn">Aguardando</span></div>
+                <div class="m-row"><span class="m-row__icon m-row__icon--warn"><svg class="icon icon--sm"><use href="#i-refresh"/></svg></span><div><b>Leitura de documento</b><span>Contrato · marcado às 09h41</span></div><span class="m-pill m-pill--warn">Aguardando</span></div>
+              </div>
+
+              <div class="m-section-head"><h4 class="was-h2">Preferências</h4></div>
+              <div class="m-card">
+                <div class="m-settings">
+                  <div class="m-setting"><svg class="icon icon--sm"><use href="#i-lock"/></svg><div><b>Biometria</b><span>Exigir para abrir documentos</span></div><span class="m-switch m-setting__side"></span></div>
+                  <div class="m-setting"><svg class="icon icon--sm"><use href="#i-bell"/></svg><div><b>Notificações</b><span>Vencimentos e atualizações do chamado</span></div><span class="m-switch m-setting__side"></span></div>
+                  <div class="m-setting"><svg class="icon icon--sm"><use href="#i-download"/></svg><div><b>Conteúdo offline</b><span>12,4 MB · contrato e recibos</span></div><svg class="icon icon--sm m-setting__side" style="color:var(--ink-3)"><use href="#i-chevron-right"/></svg></div>
+                  <div class="m-setting"><svg class="icon icon--sm"><use href="#i-clock"/></svg><div><b>Sessão</b><span>Expira em 12 horas neste aparelho</span></div><span class="m-pill m-pill--ok">Segura</span></div>
+                </div>
+              </div>
+
+              <div class="m-note" style="margin-top:10px"><svg class="icon icon--sm"><use href="#i-shield"/></svg><p><b>Offline com escopo.</b> Só ficam no aparelho os arquivos do seu vínculo. Ao sair, o cache é apagado e a sessão é revogada.</p></div>
+            </div>
+            <nav class="m-tabbar" aria-label="Navegação principal">
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-home"/></svg>Início</a>
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Financeiro</a>
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-wrench"/></svg>Solicitações</a>
+              <a class="m-tab" href="#"><svg class="icon"><use href="#i-file"/></svg>Documentos</a>
+              <a class="m-tab is-active" href="#"><svg class="icon"><use href="#i-user"/></svg>Perfil</a>
+            </nav>
+          </div>
+        </div>
+        <figcaption class="frame__caption"><p>Instalação, fila offline e privacidade no mesmo lugar; o app não finge que salvou.</p><span class="caption-index">06 / 06</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="notes" aria-label="Decisões da frente 05">
+    <div class="note"><span class="note__mark">01</span><div><h3>Um cliente, uma API</h3><p>App e PWA consomem os mesmos contratos do portal. Nenhuma regra de cobrança ou permissão é duplicada no dispositivo.</p></div></div>
+    <div class="note"><span class="note__mark">02</span><div><h3>Offline com escopo</h3><p>O cache é explícito, limitado ao vínculo e apagado no logout. A fila offline mostra o que ainda não foi enviado.</p></div></div>
+    <div class="note"><span class="note__mark">03</span><div><h3>Toque não é atalho</h3><p>A densidade muda, a hierarquia permanece. O estado financeiro crítico continua visível na primeira dobra.</p></div></div>
+  </section>
+</main>
+
+<footer class="review-footer">
+  <span>iMoview · App e PWA · Conceito sujeito a aprovação</span>
+  <div style="display:flex;gap:24px;flex-wrap:wrap">
+    <a href="04-portal.html"><svg class="icon icon--sm" style="transform:rotate(180deg)"><use href="#i-arrow-right"/></svg><span><span class="dir">Frente anterior</span>04 · Portal do cliente</span></a>
+    <a href="06-crm.html"><span><span class="dir">Próxima frente</span>06 · CRM e marketing</span><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
+  </div>
+</footer>
+
+<script src="assets/icons.js"></script>
+<script src="assets/canvas.js"></script>
+<script src="assets/tenant-core.js"></script>
+<script src="assets/tenant.js"></script>
+</body>
+</html>

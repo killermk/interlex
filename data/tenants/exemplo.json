@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "slug": "exemplo",
+  "vertical": "imobiliaria",
+  "status": "published",
+  "updatedAt": "2026-11-28T01:23:35Z",
+  "brand": {
+    "name": "Soares Imóveis",
+    "legalName": "Soares Imóveis Ltda.",
+    "tagline": "Curadoria de imóveis em Taubaté",
+    "monogram": "SI",
+    "accent": "#8a6a3f",
+    "creci": "",
+    "cnpj": "",
+    "founded": "2012",
+    "about": "Uma imobiliária de bairro com operação digital, curadoria de imóveis e administração de locação em Taubaté."
+  },
+  "contact": {
+    "phone": "(12) 3633-0000",
+    "whatsapp": "551236330000",
+    "email": "contato@soaresimoveis.com.br",
+    "instagram": "@soaresimoveis",
+    "hours": "Seg a sáb · 9h às 18h"
+  },
+  "address": {
+    "zip": "12030-000",
+    "street": "Rua das Acácias",
+    "number": "120",
+    "complement": "",
+    "district": "Jardim das Nações",
+    "city": "Taubaté",
+    "state": "SP",
+    "reference": "Jardim das Nações",
+    "lat": -23.0264,
+    "lng": -45.5553,
+    "zoom": 15
+  },
+  "coverage": {
+    "radius": "Taubaté e Vale do Paraíba",
+    "neighborhoods": [
+      {
+        "name": "Jardim das Nações",
+        "note": "Ruas arborizadas e casas amplas",
+        "highlight": true
+      },
+      {
+        "name": "Centro",
+        "note": "Apartamentos e sobrados",
+        "highlight": true
+      },
+      {
+        "name": "Independência",
+        "note": "Casas com quintal",
+        "highlight": false
+      },
+      {
+        "name": "Jardim das Bandeiras",
+        "note": "Condomínios e lazer",
+        "highlight": false
+      }
+    ]
+  },
+  "properties": [
+    {
+      "id": "p1",
+      "title": "Casa ampla com jardim e piscina",
+      "type": "Casa",
+      "purpose": "Venda",
+      "neighborhood": "Jardim das Nações",
+      "street": "Rua das Acácias, 110",
+      "price": "R$ 1.250.000",
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "parking": 3,
+      "area": "320 m²",
+      "image": "assets/img/property-06.jpg",
+      "badge": "Exclusividade",
+      "featured": true,
+      "description": "Casa de 320 m² em rua sem saída na Vila Samaha, com jardim privativo, churrasqueira e três vagas."
+    },
+    {
+      "id": "p2",
+      "title": "Apartamento com varanda e vista livre",
+      "type": "Apartamento",
+      "purpose": "Venda",
+      "neighborhood": "Centro",
+      "street": "Rua dos Ipês, 120",
+      "price": "R$ 620.000",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "parking": 2,
+      "area": "96 m²",
+      "image": "assets/img/property-01.jpg",
+      "badge": "Novo",
+      "featured": true,
+      "description": "Apartamento de 96 m² com varanda, três quartos e vista para a basílica."
+    },
+    {
+      "id": "p3",
+      "title": "Casa com quintal e churrasqueira",
+      "type": "Casa",
+      "purpose": "Aluguel",
+      "neighborhood": "Independência",
+      "street": "Rua das Palmeiras, 130",
+      "price": "R$ 3.200",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "parking": 2,
+      "area": "132 m²",
+      "image": "assets/img/property-02.jpg",
+      "badge": "Para alugar",
+      "featured": true,
+      "description": "Casa de 132 m² com quintal, varanda e churrasqueira, pronta para morar."
+    },
+    {
+      "id": "p4",
+      "title": "Sobrado reformado no Centro",
+      "type": "Sobrado",
+      "purpose": "Venda",
+      "neighborhood": "Jardim das Bandeiras",
+      "street": "Rua do Sol, 140",
+      "price": "R$ 750.000",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "parking": 1,
+      "area": "140 m²",
+      "image": "assets/img/property-03.jpg",
+      "badge": "Curadoria",
+      "featured": false,
+      "description": "Sobrado de 140 m² reformado, com projeto aprovado e sem pendências."
+    },
+    {
+      "id": "p5",
+      "title": "Apartamento prático perto da rodovia",
+      "type": "Apartamento",
+      "purpose": "Venda",
+      "neighborhood": "Jardim das Nações",
+      "street": "Rua das Acácias, 150",
+      "price": "R$ 410.000",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "parking": 1,
+      "area": "68 m²",
+      "image": "assets/img/property-04.jpg",
+      "badge": "Novo",
+      "featured": false,
+      "description": "Apartamento de 68 m² com portaria, pronto para morar e perto da Dutra."
+    },
+    {
+      "id": "p6",
+      "title": "Apartamento com lazer completo",
+      "type": "Apartamento",
+      "purpose": "Aluguel",
+      "neighborhood": "Centro",
+      "street": "Rua dos Ipês, 160",
+      "price": "R$ 2.800",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "parking": 1,
+      "area": "84 m²",
+      "image": "assets/img/property-05.jpg",
+      "badge": "Novo",
+      "featured": false,
+      "description": "Apartamento de 84 m² com varanda, lazer e condomínio com portaria."
+    }
+  ],
+  "team": [
+    {
+      "name": "Helena Duarte",
+      "role": "Proprietária",
+      "creci": "CRECI-SP 00000-J",
+      "initials": "HD"
+    },
+    {
+      "name": "Rafael Nogueira",
+      "role": "Locação",
+      "creci": "CRECI-SP 00000-J",
+      "initials": "RN"
+    }
+  ],
+  "stats": [
+    {
+      "value": "128",
+      "label": "imóveis na carteira"
+    },
+    {
+      "value": "142",
+      "label": "contratos administrados"
+    },
+    {
+      "value": "1984",
+      "label": "origem do registro local"
+    }
+  ],
+  "content": {
+    "heroTitle": "O imóvel certo começa por quem conhece o bairro.",
+    "heroText": "Curadoria de imóveis, administração de locação e uma relação que continua depois da assinatura.",
+    "locationHeadline": "No Jardim das Nações, perto do comércio e das escolas.",
+    "about": "Taubaté combina bairros residenciais estáveis, comércio de rua e acesso rápido à Dutra.",
+    "differentials": [
+      "Curadoria de bairro",
+      "Documentação verificada",
+      "Atendimento próximo"
+    ],
+    "testimonials": []
+  },
+  "seo": {
+    "title": "Soares Imóveis — Curadoria de imóveis em Taubaté",
+    "description": "Imóveis para comprar e alugar em Taubaté, com curadoria de bairro e documentação verificada."
+  },
+  "demo": {
+    "badge": true
+  }
+}

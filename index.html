@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="02/12/2026 12:19 (Brasília), GitHub Pages, commit 2941d8d">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/favicon.svg?v=20261201" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=20261201" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="favicon.ico?v=20261201">
+<link rel="apple-touch-icon" href="assets/favicon-180.png?v=20261201">
+<title>iMoview - Design review · Fase 0</title>
+<meta name="description" content="Dossiê visual e arquitetural do ecossistema imobiliário iMoview.">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/canvas.css">
+<link rel="stylesheet" href="assets/motion.css">
+<style>
+  .cover {
+    position: relative;
+    padding: var(--s-8) 0 var(--s-7);
+    border-bottom: 1px solid var(--deep-line);
+  }
+  .cover__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s-4);
+    color: var(--deep-muted);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding-bottom: var(--s-5);
+  }
+  .cover__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.55fr);
+    gap: var(--s-8);
+    align-items: end;
+    padding: var(--s-4) 0 var(--s-7);
+  }
+  .cover__word {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(6rem, 14vw, 12.5rem);
+    font-weight: 340;
+    line-height: 0.78;
+    letter-spacing: -0.055em;
+    color: var(--deep-ink);
+    margin-left: -0.055em;
+  }
+  .cover__tagline {
+    display: block;
+    margin-top: var(--s-5);
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.2vw, 3rem);
+    font-weight: 360;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--deep-ink);
+    max-width: 18ch;
+  }
+  .cover__tagline em {
+    color: var(--brass-soft);
+    font-style: italic;
+  }
+  .cover__aside {
+    padding-bottom: 10px;
+    display: grid;
+    gap: var(--s-5);
+  }
+  .cover__aside > p {
+    color: var(--deep-muted);
+    font-size: var(--text-base);
+    line-height: 1.65;
+    max-width: 36ch;
+  }
+  .dossier { display: grid; gap: 0; border-top: 1px solid var(--deep-line); }
+  .dossier div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--deep-line);
+  }
+  .dossier dt {
+    font-size: var(--text-2xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--deep-muted);
+  }
+  .dossier dd {
+    font-size: var(--text-xs);
+    color: var(--deep-ink);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .cover__wl { display: grid; gap: 10px; }
+  .cover__wl .eyebrow { color: var(--brass-soft); font-size: var(--text-2xs); }
+  .cover__wl > p:not(.eyebrow) {
+    margin: 0;
+    max-width: 36ch;
+    color: var(--deep-muted);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+  }
+  .cover__wl-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cover__visual {
+    position: relative;
+    height: 340px;
+    overflow: hidden;
+    border: 1px solid var(--deep-line);
+    border-radius: 2px;
+  }
+  .cover__visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.72) contrast(1.04) brightness(0.82);
+  }
+  .cover__visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(18, 36, 30, 0.72) 0%, rgba(18, 36, 30, 0.12) 55%, rgba(18, 36, 30, 0.42) 100%);
+  }
+  .cover__caption {
+    position: absolute;
+    z-index: 2;
+    left: var(--s-6);
+    bottom: var(--s-6);
+    right: var(--s-6);
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--s-6);
+  }
+  .cover__caption p {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.5rem);
+    font-weight: 380;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fffdf8;
+    max-width: 22ch;
+  }
+  .cover__caption span {
+    font-size: var(--text-2xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 253, 248, 0.72);
+    text-align: right;
+    max-width: 24ch;
+    line-height: 1.5;
+  }
+
+  /* Índice das frentes */
+  .index-section { padding-top: var(--s-8); }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-5);
+    padding-bottom: var(--s-4);
+    border-bottom: 1px solid var(--deep-line);
+  }
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 360;
+    letter-spacing: -0.03em;
+    color: var(--deep-ink);
+    line-height: 1;
+  }
+  .section-head p {
+    font-size: var(--text-xs);
+    color: var(--deep-muted);
+    max-width: 38ch;
+    text-align: right;
+  }
+  .front-list { border-bottom: 1px solid var(--deep-line); }
+  .front-row {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1.1fr) minmax(0, 1.6fr) 160px 130px 26px;
+    gap: var(--s-4);
+    align-items: center;
+    padding: var(--s-5) 0;
+    border-top: 1px solid var(--deep-line);
+    color: var(--deep-ink);
+    transition: background var(--dur) var(--ease), padding var(--dur) var(--ease);
+  }
+  .front-row:first-child { border-top: 0; }
+  .front-row:hover { background: rgba(240, 236, 225, 0.035); padding-left: var(--s-3); padding-right: var(--s-3); }
+  .front-row__num {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--brass-soft);
+    font-variant-numeric: lining-nums;
+  }
+  .front-row__title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .front-row__desc { font-size: var(--text-sm); color: var(--deep-muted); line-height: 1.55; max-width: 52ch; }
+  .front-row__tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-size: var(--text-2xs);
+    letter-spacing: 0.05em;
+    color: var(--deep-muted);
+    border: 1px solid var(--deep-line);
+    padding: 4px 6px;
+    border-radius: 2px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .front-row__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: var(--text-2xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brass-soft);
+  }
+  .front-row__status .dot { background: var(--brass); }
+  .front-row__arrow { color: var(--deep-muted); justify-self: end; transition: transform var(--dur) var(--ease), color var(--dur) var(--ease); }
+  .front-row:hover .front-row__arrow { color: var(--brass-soft); transform: translate(3px, -3px); }
+
+  /* Faixa de arquitetura */
+  .system {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--s-8);
+    padding: var(--s-8) 0;
+    border-bottom: 1px solid var(--deep-line);
+  }
+  .system h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-weight: 360;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    margin-top: var(--s-3);
+    max-width: 15ch;
+  }
+  .system__principles { display: grid; gap: 0; border-top: 1px solid var(--deep-line); }
+  .principle {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: var(--s-4);
+    padding: var(--s-4) 0;
+    border-bottom: 1px solid var(--deep-line);
+  }
+  .principle__num { font-family: var(--font-display); color: var(--brass-soft); font-size: var(--text-base); line-height: 1.5; }
+  .principle h3 { font-size: var(--text-sm); font-weight: 600; color: var(--deep-ink); margin-bottom: 3px; }
+  .principle p { font-size: var(--text-xs); color: var(--deep-muted); line-height: 1.55; max-width: 55ch; }
+
+  .approval {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.8fr);
+    gap: var(--s-8);
+    padding: var(--s-8) 0;
+    align-items: start;
+  }
+  .approval h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-weight: 360;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    max-width: 16ch;
+    margin-top: var(--s-3);
+  }
+  .approval p { color: var(--deep-muted); font-size: var(--text-base); line-height: 1.65; max-width: 52ch; margin-top: var(--s-4); }
+  /* Aceite por frente */
+  .accept { border-top: 1px solid var(--deep-line); }
+  .accept__top { display: grid; gap: 10px; padding: 18px 0 20px; }
+  .accept__count {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    color: var(--deep-muted);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .accept__count b {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--brass-soft);
+  }
+  .accept__meter {
+    height: 3px;
+    border-radius: 2px;
+    background: var(--deep-line);
+    overflow: hidden;
+  }
+  .accept__meter span {
+    display: block;
+    height: 100%;
+    width: var(--accept-fill, 0%);
+    background: var(--brass);
+    transition: width 240ms var(--ease);
+  }
+  .accept__how { color: var(--deep-muted); font-size: var(--text-xs); line-height: 1.5; }
+
+  .accept__item {
+    margin: 0;
+    padding: 16px 0 18px;
+    border: 0;
+    border-bottom: 1px solid var(--deep-line);
+    min-width: 0;
+  }
+  .accept__item legend { display: block; width: 100%; padding: 0; margin: 0 0 10px; }
+  .accept__num {
+    font-family: var(--font-display);
+    font-size: var(--text-xs);
+    color: var(--brass-soft);
+    letter-spacing: 0.06em;
+    margin-right: 8px;
+  }
+  .accept__name { color: var(--deep-ink); font-size: var(--text-sm); font-weight: 550; }
+
+  .accept__opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .accept__opt { position: relative; display: block; }
+  .accept__opt input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 1;
+  }
+  .accept__opt span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0 8px;
+    border: 1px solid var(--deep-line);
+    border-radius: 2px;
+    color: var(--deep-ink);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+  }
+  .accept__opt:hover span { border-color: var(--brass); }
+  .accept__opt input:checked + span {
+    background: var(--brass);
+    border-color: var(--brass);
+    font-weight: 600;
+  }
+  .accept__opt input:focus-visible + span { outline: 2px solid var(--brass-soft); outline-offset: 2px; }
+
+  .accept__note {
+    display: grid;
+    gap: 5px;
+    margin-top: 12px;
+    padding-left: 12px;
+    border-left: 2px solid var(--brass);
+  }
+  .accept__note[hidden] { display: none; }
+  .accept__note-label { color: var(--deep-ink); font-size: var(--text-xs); font-weight: 600; }
+  .accept__note-hint { color: var(--deep-muted); font-size: var(--text-2xs); }
+  .accept__textarea {
+    width: 100%;
+    min-height: 66px;
+    padding: 9px 10px;
+    background: var(--deep-2);
+    border: 1px solid var(--deep-line);
+    border-radius: 2px;
+    color: var(--deep-ink);
+    font-family: var(--font-text);
+    font-size: var(--text-xs);
+    line-height: 1.55;
+    resize: vertical;
+  }
+  .accept__textarea::placeholder { color: var(--deep-muted); }
+  .accept__textarea:hover { border-color: var(--deep-muted); }
+  .accept__textarea:focus { border-color: var(--brass); outline: none; box-shadow: 0 0 0 1px var(--brass); }
+  .accept__textarea:focus-visible { outline: 2px solid var(--brass-soft); outline-offset: 1px; }
+  .accept__textarea[aria-invalid="true"] { border-color: #f3b9ab; }
+
+  .accept__error { color: #f3b9ab; font-size: var(--text-2xs); line-height: 1.5; }
+  .accept__error[hidden] { display: none; }
+
+  .accept__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 16px;
+  }
+  .accept__status { color: var(--deep-muted); font-size: var(--text-2xs); line-height: 1.5; max-width: 32ch; }
+  .accept__actions { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+  .accept__clear {
+    color: var(--deep-muted);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+  .accept__clear:hover { color: var(--deep-ink); border-color: var(--brass); }
+  .accept__clear:focus-visible { outline: 2px solid var(--brass-soft); outline-offset: 3px; }
+  .accept .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+  .accept-key {
+    display: grid;
+    margin-top: var(--s-6);
+    border-top: 1px solid var(--deep-line);
+    max-width: 44ch;
+  }
+  .accept-key > div {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: var(--s-3);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--deep-line);
+  }
+  .accept-key dt {
+    color: var(--brass-soft);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .accept-key dd { color: var(--deep-muted); font-size: var(--text-xs); line-height: 1.5; }
+
+  @media (min-width: 801px) {
+    .approval > div:first-child { position: sticky; top: 88px; }
+  }
+
+  @media (max-width: 620px) {
+    .accept__opt span { min-height: 44px; }
+    .accept__foot { align-items: stretch; }
+    .accept__status { max-width: none; }
+    .accept__actions { margin-left: 0; justify-content: space-between; }
+    .accept__actions .btn { flex: 1; justify-content: center; }
+  }
+
+  @media (forced-colors: active) {
+    .accept__opt { display: flex; align-items: center; gap: 6px; }
+    .accept__opt input { position: static; width: 14px; height: 14px; opacity: 1; pointer-events: auto; }
+    .accept__opt span {
+      border: 0;
+      min-height: 0;
+      padding: 0;
+      justify-content: flex-start;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .accept__opt input:checked + span { background: transparent; font-weight: 600; }
+    .accept__meter span { background: CanvasText; }
+  }
+
+  @media (max-width: 1100px) {
+    .cover__main { grid-template-columns: 1fr; gap: var(--s-6); }
+    .cover__aside { grid-template-columns: 1fr 1fr; align-items: start; }
+    .front-row { grid-template-columns: 56px 1fr 130px 24px; }
+    .front-row__desc { grid-column: 2 / 4; }
+    .front-row__tags { display: none; }
+    .front-row__status { grid-column: 3; grid-row: 1; justify-self: end; }
+    .front-row__arrow { grid-column: 4; grid-row: 1; }
+  }
+  @media (max-width: 800px) {
+    .cover__top { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .cover__main { padding-top: 0; }
+    .cover__aside { grid-template-columns: 1fr; }
+    .cover__visual { height: 260px; }
+    .cover__caption { flex-direction: column; align-items: flex-start; gap: var(--s-2); }
+    .cover__caption span { text-align: left; }
+    .section-head { flex-direction: column; align-items: flex-start; gap: var(--s-2); }
+    .section-head p { text-align: left; }
+    .front-row { grid-template-columns: 48px 1fr 24px; gap: var(--s-3); }
+    .front-row__desc { grid-column: 2 / 4; }
+    .front-row__status { display: none; }
+    .system, .approval { grid-template-columns: 1fr; gap: var(--s-5); }
+  }
+
+  /* Piso de legibilidade do shell: nada abaixo de 12px */
+  :root { --text-2xs: 0.75rem; --text-xs: 0.75rem; }
+</style>
+<script>
+(function () {
+  var icon = document.createElement("link");
+  icon.rel = "icon";
+  icon.type = "image/svg+xml";
+  icon.href = "assets/favicon.svg?v=" + Date.now();
+  document.head.appendChild(icon);
+})();
+</script>
+</head>
+<body class="review-body">
+<header class="reviewbar">
+  <div class="reviewbar__inner">
+    <a class="reviewbar__brand" href="index.html">
+      <span class="reviewbar__wordmark">iMoview</span>
+      <span class="reviewbar__sub">Design review · Fase 0</span>
+    </a>
+    <nav class="reviewbar__nav" aria-label="Frentes do ecossistema">
+      <a href="index.html" aria-current="page"><span class="idx">00</span> Visão geral</a>
+      <a href="01-site.html"><span class="idx">01</span> Site</a>
+      <a href="02-gestao.html"><span class="idx">02</span> Gestão</a>
+      <a href="03-locacao-financeiro.html"><span class="idx">03</span> Locação · Financeiro</a>
+      <a href="04-portal.html"><span class="idx">04</span> Portal</a>
+      <a href="05-app.html"><span class="idx">05</span> App · PWA</a>
+      <a href="06-crm.html"><span class="idx">06</span> CRM</a>
+      <a href="07-arquitetura.html"><span class="idx">07</span> Arquitetura</a>
+    </nav>
+    <div class="reviewbar__status"><span class="dot"></span> Em aprovação</div>
+  </div>
+</header>
+
+<main class="review-main">
+  <section class="cover">
+    <div class="cover__top">
+      <span>Dossiê de produto · 1ª edição</span>
+      <span>São Paulo · Outubro de 2026</span>
+      <span>Versão 0.1</span>
+    </div>
+    <div class="cover__main">
+      <div>
+        <h1 style="margin:0">
+          <span class="cover__word">iMoview</span>
+          <span class="cover__tagline">Um ecossistema imobiliário que se comporta como uma <em>instituição</em>.</span>
+        </h1>
+      </div>
+      <aside class="cover__aside">
+        <p>Site, gestão, locação, financeiro, portal do cliente, aplicativo e CRM sobre a mesma fonte de verdade. Modulares na contratação, indivisíveis na integridade.</p>
+        <dl class="dossier">
+          <div><dt>Escopo desta revisão</dt><dd>7 frentes visuais</dd></div>
+          <div><dt>Piloto</dt><dd><a href="demo.html?tenant=iterlex" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Iterlex Imóveis</a></dd></div>
+          <div><dt>Horizonte do MVP</dt><dd>~12 semanas</dd></div>
+          <div><dt>Estado</dt><dd>Aguardando aceite</dd></div>
+        </dl>
+        <div class="cover__wl">
+          <p class="eyebrow">Demonstração white-label</p>
+          <p>A mesma base com o nome, o endereço e os imóveis de outro cliente.</p>
+          <div class="cover__wl-actions">
+            <a class="btn btn--on-dark btn--sm" href="demo.html?tenant=iterlex">Ver piloto Iterlex <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="btn btn--on-dark btn--sm" href="demo.html?tenant=exemplo">Ver cliente exemplo</a>
+            <a class="btn btn--on-dark btn--sm" href="studio.html">Abrir Studio</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="cover__visual">
+      <img src="assets/img/hero.jpg" alt="Residência contemporânea com fachada de vidro e concreto" width="1800" height="1200">
+      <div class="cover__caption">
+        <p>A casa é o produto. A confiança é o sistema.</p>
+        <span>Base de revisão: direção visual e arquitetura de informação.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="index-section" aria-labelledby="frentes">
+    <div class="section-head">
+      <h2 id="frentes">Sete frentes, uma plataforma</h2>
+      <p>Cada frente é um canvas navegável. A aprovação é feita por frente, antes de qualquer implementação de interface.</p>
+    </div>
+    <div class="front-list">
+      <a class="front-row" href="01-site.html">
+        <span class="front-row__num">01</span>
+        <span class="front-row__title">Site imobiliário</span>
+        <span class="front-row__desc">Catálogo editorial, busca e captação de interessados conectados ao cadastro único de imóveis.</span>
+        <span class="front-row__tags"><span class="tag">Site</span><span class="tag">SEO</span><span class="tag">Leads</span></span>
+        <span class="front-row__status"><span class="dot"></span> Conceito</span>
+        <span class="front-row__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+      </a>
+      <a class="front-row" href="02-gestao.html">
+        <span class="front-row__num">02</span>
+        <span class="front-row__title">Gestão administrativa</span>
+        <span class="front-row__desc">A operação inteira em uma mesa de trabalho sóbria, com permissões e rastreabilidade visíveis.</span>
+        <span class="front-row__tags"><span class="tag">Operação</span><span class="tag">Permissões</span><span class="tag">Auditoria</span></span>
+        <span class="front-row__status"><span class="dot"></span> Conceito</span>
+        <span class="front-row__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+      </a>
+      <a class="front-row" href="03-locacao-financeiro.html">
+        <span class="front-row__num">03</span>
+        <span class="front-row__title">Locação e financeiro</span>
+        <span class="front-row__desc">Contratos, cobranças, repasses e conciliação com estados financeiros confirmados, nunca presumidos.</span>
+        <span class="front-row__tags"><span class="tag">Contratos</span><span class="tag">Cobranças</span><span class="tag">Repasses</span></span>
+        <span class="front-row__status"><span class="dot"></span> Conceito</span>
+        <span class="front-row__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+      </a>
+      <a class="front-row" href="04-portal.html">
+        <span class="front-row__num">04</span>
+        <span class="front-row__title">Portal do cliente</span>
+        <span class="front-row__desc">Proprietários e inquilinos veem apenas o que lhes pertence — com vínculos explícitos, não suposições.</span>
+        <span class="front-row__tags"><span class="tag">Proprietário</span><span class="tag">Inquilino</span><span class="tag">Atendimento</span></span>
+        <span class="front-row__status"><span class="dot"></span> Conceito</span>
+        <span class="front-row__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+      </a>
+      <a class="front-row" href="05-app.html">
+        <span class="front-row__num">05</span>
+        <span class="front-row__title">Aplicativo e PWA</span>
+        <span class="front-row__desc">A mesma plataforma no bolso, com as mesmas regras de autorização e nenhuma lógica paralela.</span>
+        <span class="front-row__tags"><span class="tag">PWA</span><span class="tag">Mobile</span><span class="tag">Offline</span></span>
+        <span class="front-row__status"><span class="dot"></span> Conceito</span>
+        <span class="front-row__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+      </a>
+      <a class="front-row" href="06-crm.html">
+        <span class="front-row__num">06</span>
+        <span class="front-row__title">CRM e marketing</span>
+        <span class="front-row__desc">Do primeiro contato à proposta assinada, com origem, histórico e próximos passos sempre visíveis.</span>
+        <span class="front-row__tags"><span class="tag">Pipeline</span><span class="tag">Visitas</span><span class="tag">Campanhas</span></span>
+        <span class="front-row__status"><span class="dot"></span> Conceito</span>
+        <span class="front-row__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+      </a>
+      <a class="front-row" href="07-arquitetura.html">
+        <span class="front-row__num">07</span>
+        <span class="front-row__title">Arquitetura do ecossistema</span>
+        <span class="front-row__desc">Multi-imobiliária, módulos contratáveis, isolamento por desenho e integrações por contrato.</span>
+        <span class="front-row__tags"><span class="tag">Multi-tenant</span><span class="tag">Módulos</span><span class="tag">Dados</span></span>
+        <span class="front-row__status"><span class="dot"></span> Conceito</span>
+        <span class="front-row__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="system" aria-labelledby="sistema">
+    <div>
+      <p class="eyebrow" style="color:var(--brass-soft)">A tese do produto</p>
+      <h2 id="sistema">Personalização sem fragmentação.</h2>
+      <p class="lede" style="color:var(--deep-muted);margin-top:var(--s-4)">A marca muda. O módulo contratado muda. A fonte de verdade, as permissões e as regras de negócio permanecem as mesmas. É isso que permite vender o ecossistema por partes sem reconstruí-lo a cada cliente.</p>
+    </div>
+    <div class="system__principles">
+      <div class="principle"><span class="principle__num">01</span><div><h3>Um cadastro, todas as frentes</h3><p>O imóvel publicado no site é o mesmo que gera contrato, cobrança e repasse. Sem ilhas.</p></div></div>
+      <div class="principle"><span class="principle__num">02</span><div><h3>Permissão no servidor</h3><p>Toda consulta nasce com organização e vínculo. URLs e IDs manipulados não atravessam fronteiras.</p></div></div>
+      <div class="principle"><span class="principle__num">03</span><div><h3>Financeiro com estado confirmado</h3><p>Solicitar pagamento não é receber. O caixa só reconhece o que a integração confirma.</p></div></div>
+      <div class="principle"><span class="principle__num">04</span><div><h3>Rastro, não ruído</h3><p>A auditoria registra o que importa: quem, quando, sobre o quê e com qual resultado.</p></div></div>
+    </div>
+  </section>
+
+  <section class="approval" aria-labelledby="aprovacao">
+    <div>
+      <p class="eyebrow" style="color:var(--brass-soft)">Próximo passo</p>
+      <h2 id="aprovacao">O que precisa do seu aceite.</h2>
+      <p>Esta fase entrega direção, arquitetura e interfaces conceituais. O código de produto começa depois do aceite — com escopo, stack e prioridades fechados. Nenhuma tela aqui é funcional; todas são referência de desenho.</p>
+      <a class="btn btn--on-dark" href="01-site.html" style="margin-top:var(--s-5)">Começar pela frente 01 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <dl class="accept-key">
+        <div><dt>Aceito</dt><dd>A frente está aprovada como está.</dd></div>
+        <div><dt>Com ajuste</dt><dd>A frente é aprovada depois do ajuste descrito.</dd></div>
+        <div><dt>Não aceito</dt><dd>A frente volta para revisão antes de qualquer código.</dd></div>
+      </dl>
+    </div>
+    <form class="accept" data-acceptance aria-label="Aceite do dossiê" novalidate>
+      <div class="accept__top">
+        <p class="accept__count"><b data-accept-done>0</b><span>de 8 pontos de aceite</span></p>
+        <div class="accept__meter" role="progressbar" aria-label="Pontos respondidos" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" data-accept-meter><span></span></div>
+        <p class="accept__how">Uma resposta para cada ponto. Ajustes e recusas pedem uma descrição do que precisa mudar.</p>
+      </div>
+
+      <fieldset class="accept__item" data-acceptance-item data-front="00">
+        <legend><span class="accept__num">00</span><span class="accept__name">Direção visual, tokens e tipografia</span></legend>
+        <div class="accept__opts">
+          <label class="accept__opt"><input type="radio" name="aceite-00" value="aceito"><span>Aceito</span></label>
+          <label class="accept__opt"><input type="radio" name="aceite-00" value="ajuste"><span>Com ajuste</span></label>
+          <label class="accept__opt"><input type="radio" name="aceite-00" value="recusado"><span>Não aceito</span></label>
+        </div>
+        <div class="accept__note" data-note hidden>
+          <label class="accept__note-label" for="nota-00">O que precisa ser ajustado</label>
+          <p class="accept__note-hint" id="nota-00-hint">Obrigatório para ajustes e recusas.</p>
+          <textarea class="accept__textarea" id="nota-00" name="nota-00" rows="3" data-note-field aria-describedby="nota-00-hint" placeholder="Descreva em uma frase o que precisa mudar."></textarea>
+          <p class="accept__error" id="nota-00-error" data-note-error hidden>Descreva o ajuste antes de baixar o resumo.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="accept__item" data-acceptance-item data-front="01">
+        <legend><span class="accept__num">01</span><span class="accept__name">Hierarquia e fluxos do site</span></legend>
+        <div class="accept__opts">
+          <label class="accept__opt"><input type="radio" name="aceite-01" value="aceito"><span>Aceito</span></label>
+          <label class="accept__opt"><input type="radio" name="aceite-01" value="ajuste"><span>Com ajuste</span></label>
+          <label class="accept__opt"><input type="radio" name="aceite-01" value="recusado"><span>Não aceito</span></label>
+        </div>
+        <div class="accept__note" data-note hidden>
+          <label class="accept__note-label" for="nota-01">O que precisa ser ajustado</label>
+          <p class="accept__note-hint" id="nota-01-hint">Obrigatório para ajustes e recusas.</p>
+          <textarea class="accept__textarea" id="nota-01" name="nota-01" rows="3" data-note-field aria-describedby="nota-01-hint" placeholder="Descreva em uma frase o que precisa mudar."></textarea>
+          <p class="accept__error" id="nota-01-error" data-note-error hidden>Descreva o ajuste antes de baixar o resumo.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="accept__item" data-acceptance-item data-front="02">
+        <legend><span class="accept__num">02</span><span class="accept__name">Mesa operacional e permissões</span></legend>
+        <div class="accept__opts">
+          <label class="accept__opt"><input type="radio" name="aceite-02" value="aceito"><span>Aceito</span></label>
+          <label class="accept__opt"><input type="radio" name="aceite-02" value="ajuste"><span>Com ajuste</span></label>
+          <label class="accept__opt"><input type="radio" name="aceite-02" value="recusado"><span>Não aceito</span></label>
+        </div>
+        <div class="accept__note" data-note hidden>
+          <label class="accept__note-label" for="nota-02">O que precisa ser ajustado</label>
+          <p class="accept__note-hint" id="nota-02-hint">Obrigatório para ajustes e recusas.</p>
+          <textarea class="accept__textarea" id="nota-02" name="nota-02" rows="3" data-note-field aria-describedby="nota-02-hint" placeholder="Descreva em uma frase o que precisa mudar."></textarea>
+          <p class="accept__error" id="nota-02-error" data-note-error hidden>Descreva o ajuste antes de baixar o resumo.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="accept__item" data-acceptance-item data-front="03">
+        <legend><span class="accept__num">03</span><span class="accept__name">Estados financeiros e repasses</span></legend>
+        <div class="accept__opts">
+          <label class="accept__opt"><input type="radio" name="aceite-03" value="aceito"><span>Aceito</span></label>
+          <label class="accept__opt"><input type="radio" name="aceite-03" value="ajuste"><span>Com ajuste</span></label>
+          <label class="accept__opt"><input type="radio" name="aceite-03" value="recusado"><span>Não aceito</span></label>
+        </div>
+        <div class="accept__note" data-note hidden>
+          <label class="accept__note-label" for="nota-03">O que precisa ser ajustado</label>
+          <p class="accept__note-hint" id="nota-03-hint">Obrigatório para ajustes e recusas.</p>
+          <textarea class="accept__textarea" id="nota-03" name="nota-03" rows="3" data-note-field aria-describedby="nota-03-hint" placeholder="Descreva em uma frase o que precisa mudar."></textarea>
+          <p class="accept__error" id="nota-03-error" data-note-error hidden>Descreva o ajuste antes de baixar o resumo.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="accept__item" data-acceptance-item data-front="04">
+        <legend><span class="accept__num">04</span><span class="accept__name">Portal do proprietário e inquilino</span></legend>
+        <div class="accept__opts">
+          <label class="accept__opt"><input type="radio" name="aceite-04" value="aceito"><span>Aceito</span></label>
+          <label class="accept__opt"><input type="radio" name="aceite-04" value="ajuste"><span>Com ajuste</span></label>
+          <label class="accept__opt"><input type="radio" name="aceite-04" value="recusado"><span>Não aceito</span></label>
+        </div>
+        <div class="accept__note" data-note hidden>
+          <label class="accept__note-label" for="nota-04">O que precisa ser ajustado</label>
+          <p class="accept__note-hint" id="nota-04-hint">Obrigatório para ajustes e recusas.</p>
+          <textarea class="accept__textarea" id="nota-04" name="nota-04" rows="3" data-note-field aria-describedby="nota-04-hint" placeholder="Descreva em uma frase o que precisa mudar."></textarea>
+          <p class="accept__error" id="nota-04-error" data-note-error hidden>Descreva o ajuste antes de baixar o resumo.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="accept__item" data-acceptance-item data-front="05">
+        <legend><span class="accept__num">05</span><span class="accept__name">PWA e experiência móvel</span></legend>
+        <div class="accept__opts">
+          <label class="accept__opt"><input type="radio" name="aceite-05" value="aceito"><span>Aceito</span></label>
+          <label class="accept__opt"><input type="radio" name="aceite-05" value="ajuste"><span>Com ajuste</span></label>
+          <label class="accept__opt"><input type="radio" name="aceite-05" value="recusado"><span>Não aceito</span></label>
+        </div>
+        <div class="accept__note" data-note hidden>
+          <label class="accept__note-label" for="nota-05">O que precisa ser ajustado</label>
+          <p class="accept__note-hint" id="nota-05-hint">Obrigatório para ajustes e recusas.</p>
+          <textarea class="accept__textarea" id="nota-05" name="nota-05" rows="3" data-note-field aria-describedby="nota-05-hint" placeholder="Descreva em uma frase o que precisa mudar."></textarea>
+          <p class="accept__error" id="nota-05-error" data-note-error hidden>Descreva o ajuste antes de baixar o resumo.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="accept__item" data-acceptance-item data-front="06">
+        <legend><span class="accept__num">06</span><span class="accept__name">Pipeline e jornada comercial</span></legend>
+        <div class="accept__opts">
+          <label class="accept__opt"><input type="radio" name="aceite-06" value="aceito"><span>Aceito</span></label>
+          <label class="accept__opt"><input type="radio" name="aceite-06" value="ajuste"><span>Com ajuste</span></label>
+          <label class="accept__opt"><input type="radio" name="aceite-06" value="recusado"><span>Não aceito</span></label>
+        </div>
+        <div class="accept__note" data-note hidden>
+          <label class="accept__note-label" for="nota-06">O que precisa ser ajustado</label>
+          <p class="accept__note-hint" id="nota-06-hint">Obrigatório para ajustes e recusas.</p>
+          <textarea class="accept__textarea" id="nota-06" name="nota-06" rows="3" data-note-field aria-describedby="nota-06-hint" placeholder="Descreva em uma frase o que precisa mudar."></textarea>
+          <p class="accept__error" id="nota-06-error" data-note-error hidden>Descreva o ajuste antes de baixar o resumo.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="accept__item" data-acceptance-item data-front="07">
+        <legend><span class="accept__num">07</span><span class="accept__name">Arquitetura e pacotes comerciais</span></legend>
+        <div class="accept__opts">
+          <label class="accept__opt"><input type="radio" name="aceite-07" value="aceito"><span>Aceito</span></label>
+          <label class="accept__opt"><input type="radio" name="aceite-07" value="ajuste"><span>Com ajuste</span></label>
+          <label class="accept__opt"><input type="radio" name="aceite-07" value="recusado"><span>Não aceito</span></label>
+        </div>
+        <div class="accept__note" data-note hidden>
+          <label class="accept__note-label" for="nota-07">O que precisa ser ajustado</label>
+          <p class="accept__note-hint" id="nota-07-hint">Obrigatório para ajustes e recusas.</p>
+          <textarea class="accept__textarea" id="nota-07" name="nota-07" rows="3" data-note-field aria-describedby="nota-07-hint" placeholder="Descreva em uma frase o que precisa mudar."></textarea>
+          <p class="accept__error" id="nota-07-error" data-note-error hidden>Descreva o ajuste antes de baixar o resumo.</p>
+        </div>
+      </fieldset>
+
+      <div class="accept__foot">
+        <p class="accept__status" role="status" data-accept-status>As respostas ficam salvas neste navegador.</p>
+        <div class="accept__actions">
+          <button type="button" class="accept__clear" data-accept-reset>Limpar respostas</button>
+          <button type="button" class="btn btn--on-dark btn--sm" data-accept-download disabled>Baixar resumo <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-arrow-down"/></svg></button>
+        </div>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="review-footer">
+  <span>iMoview · Heritage Ledger · Documento conceitual sujeito a aprovação</span>
+  <a href="01-site.html"><span><span class="dir">Próxima frente</span>01 · Site imobiliário</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+</footer>
+
+<script src="assets/icons.js"></script>
+<script src="assets/canvas.js"></script>
+</body>
+</html>

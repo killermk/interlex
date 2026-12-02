@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="02/12/2026 12:19 (Brasília), GitHub Pages, commit 2941d8d">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("present") === "1") document.documentElement.classList.add("is-presenting");
+  if (params.get("embed") === "1") document.documentElement.classList.add("tenant-embed");
+})();
+</script>
+
+<link rel="icon" href="assets/favicon.svg?v=20261201" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=20261201" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="favicon.ico?v=20261201">
+<link rel="apple-touch-icon" href="assets/favicon-180.png?v=20261201">
+<title>06 · CRM e marketing — iMoview</title>
+<meta name="description" content="Canvas da frente 06: pipeline comercial, lead 360, agenda de visitas e campanhas da Iterlex.">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/canvas.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/tenant.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  /* ---------- Pipeline ---------- */
+  .crm-metrics { margin-bottom: 10px; }
+  .crm-metrics .metric { padding: 10px 13px 9px; }
+  .crm-metrics .metric__value { font-size: 23px; margin-top: 6px; }
+  .crm-metrics .metric__bottom { margin-top: 5px; font-size: 9px; }
+  .crm-metrics .metric__bar { margin-top: 7px; }
+  .pipeline-bar { display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: var(--surface); border: 1px solid var(--line); border-bottom: 0; }
+  .ptabs { display: flex; align-items: center; gap: 2px; }
+  .ptab { height: 28px; padding: 0 9px; display: inline-flex; align-items: center; gap: 5px; font-size: 10px; color: var(--ink-3); border: 1px solid transparent; }
+  .ptab b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+  .ptab.is-active { background: var(--surface-sunken); border-color: var(--line); color: var(--ink); }
+  .ptab.is-active b { color: var(--ink); }
+  .pipeline-bar__spacer { flex: 1; }
+  .pipeline-bar .btn { height: 28px; font-size: 9.5px; }
+  .pipeline-bar .select { width: auto; height: 28px; font-size: 9.5px; background-color: var(--base); padding-right: 26px; }
+  .kanban { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; padding: 8px; background: var(--surface-sunken); border: 1px solid var(--line); height: 452px; }
+  .kcol { background: var(--base); border: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; }
+  .kcol__head { padding: 8px 9px 7px; border-top: 2px solid var(--stage, var(--line-strong)); border-bottom: 1px solid var(--line); display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .kcol__name { font-size: 9.5px; font-weight: 650; letter-spacing: .01em; }
+  .kcol__meta { display: block; font-size: 7.5px; color: var(--ink-3); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .kcol__count { font-family: var(--font-display); font-size: 18px; font-weight: 430; line-height: 1; color: var(--stage, var(--ink)); }
+  .kcol__body { padding: 6px; display: grid; gap: 5px; align-content: start; flex: 1; min-height: 0; }
+  .kcol__foot { border-top: 1px solid var(--line); padding: 6px 9px; font-size: 8px; color: var(--ink-3); display: flex; justify-content: space-between; align-items: center; }
+  .kcol__foot a { color: var(--accent); font-weight: 550; }
+  .kcard { background: var(--surface); border: 1px solid var(--line); padding: 7px 8px 6px; display: grid; gap: 4px; position: relative; }
+  .kcard--risk { border-left: 1px solid var(--warning); }
+  .kcard__top { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+  .kcard__source { font-size: 7px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kcard__score { width: 22px; height: 15px; display: grid; place-items: center; font-size: 7.5px; font-weight: 650; border: 1px solid var(--line); color: var(--ink-2); flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+  .kcard__score--hot { background: var(--brass-soft); color: var(--brass); border-color: color-mix(in srgb, var(--brass) 20%, transparent); }
+  .kcard__name { font-size: 10.5px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+  .kcard__interest { font-size: 8px; color: var(--ink-3); line-height: 1.35; min-height: 21px; }
+  .kcard__value { font-size: 9px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .kcard__value small { font-weight: 400; color: var(--ink-3); font-size: 8px; }
+  .kcard__foot { display: flex; align-items: center; gap: 5px; padding-top: 4px; border-top: 1px solid var(--line); min-width: 0; }
+  .kcard__foot .avatar { width: 17px; height: 17px; font-size: 6.5px; }
+  .kcard__next { font-size: 7px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kcard__next--warn { color: var(--warning); }
+  .kcard__next--ok { color: var(--positive); }
+  .kcard__time { margin-left: auto; font-size: 7px; color: var(--ink-3); white-space: nowrap; }
+
+  /* ---------- Lead 360 ---------- */
+  .lead-head { display: flex; align-items: center; gap: 13px; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .lead-head .avatar { width: 47px; height: 47px; font-size: 15px; }
+  .lead-head__id { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .lead-head__id .was-h1 { font-family: var(--font-display); font-size: 27px; font-weight: 420; letter-spacing: -.025em; line-height: 1; }
+  .lead-head__meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 9px; color: var(--ink-3); margin-top: 5px; }
+  .lead-head__meta .dot { background: var(--line-strong); }
+  .lead-head__actions { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+  .lead-head__actions .btn { height: 31px; font-size: 10px; }
+  .lead-grid { display: grid; grid-template-columns: 274px minmax(0, 1fr) 292px; gap: 11px; align-items: start; }
+  .lead-stack { display: grid; gap: 11px; }
+  .crm-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 2px; }
+  .crm-panel__head { padding: 9px 12px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .crm-panel__title { font-size: 10.5px; font-weight: 650; }
+  .crm-panel__sub { font-size: 8.5px; color: var(--ink-3); margin-top: 1px; }
+  .crm-panel__body { padding: 11px 12px; }
+  .field-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 9px; }
+  .field-row:last-child { border-bottom: 0; }
+  .field-row dt { color: var(--ink-3); flex: 0 0 78px; }
+  .field-row dd { text-align: right; color: var(--ink-2); line-height: 1.4; }
+  .field-row dd b { color: var(--ink); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { font-size: 8px; color: var(--ink-2); border: 1px solid var(--line); background: var(--base); padding: 3px 5px; line-height: 1; }
+  .consent { display: flex; gap: 8px; align-items: flex-start; }
+  .consent .icon { color: var(--positive); margin-top: 1px; }
+  .consent b { display: block; font-size: 9.5px; font-weight: 600; }
+  .consent p { font-size: 8px; color: var(--ink-3); line-height: 1.45; margin-top: 2px; }
+  .consent__link { display: inline-flex; align-items: center; gap: 3px; font-size: 8px; color: var(--accent); margin-top: 5px; font-weight: 550; }
+  .crm-tabs { display: flex; gap: 15px; padding: 0 12px; border-bottom: 1px solid var(--line); }
+  .crm-tabs span { padding: 9px 0 8px; font-size: 9.5px; color: var(--ink-3); position: relative; display: inline-flex; align-items: center; gap: 4px; }
+  .crm-tabs span.is-active { color: var(--ink); font-weight: 600; }
+  .crm-tabs span.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1.5px; background: var(--brass); }
+  .crm-tabs b { font-size: 7.5px; min-width: 14px; height: 14px; display: inline-grid; place-items: center; background: var(--surface-sunken); border: 1px solid var(--line); font-weight: 600; }
+  .activity { display: grid; }
+  .act { display: grid; grid-template-columns: 54px 22px minmax(0, 1fr) auto; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); align-items: start; }
+  .act:last-child { border-bottom: 0; }
+  .act__date { font-size: 7.5px; color: var(--ink-3); text-align: right; line-height: 1.4; padding-top: 1px; font-variant-numeric: tabular-nums; }
+  .act__icon { width: 22px; height: 22px; display: grid; place-items: center; background: var(--surface-sunken); color: var(--ink-2); }
+  .act__icon--brass { background: var(--brass-soft); color: var(--brass); }
+  .act__icon--ok { background: var(--positive-soft); color: var(--positive); }
+  .act b { display: block; font-size: 9px; font-weight: 600; line-height: 1.3; }
+  .act p { font-size: 8.5px; color: var(--ink-3); line-height: 1.45; margin-top: 2px; }
+  .act__tag { font-size: 7px; color: var(--ink-3); border: 1px solid var(--line); padding: 2px 4px; white-space: nowrap; }
+  .note-box { margin: 8px 12px 11px; border: 1px solid var(--line); background: var(--base); display: flex; align-items: center; gap: 8px; padding: 7px 9px; }
+  .note-box input { flex: 1; border: 0; background: transparent; font-size: 9px; color: var(--ink); outline: 0; }
+  .note-box input::placeholder { color: var(--ink-3); }
+  .note-box .btn { height: 25px; font-size: 8px; }
+  .lead-props { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px 12px 11px; }
+  .lead-prop { border: 1px solid var(--line); background: var(--base); min-width: 0; }
+  .lead-prop img { width: 100%; height: 74px; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
+  .lead-prop__body { padding: 7px 8px; }
+  .lead-prop__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+  .lead-prop b { display: block; font-family: var(--font-display); font-size: 12px; font-weight: 450; line-height: 1.15; }
+  .lead-prop span { display: block; font-size: 7.5px; color: var(--ink-3); margin-top: 2px; }
+  .lead-prop__price { font-size: 8.5px; font-weight: 600; margin-top: 5px; font-variant-numeric: tabular-nums; }
+  .match { font-size: 7px; font-weight: 650; padding: 2px 4px; background: var(--positive-soft); color: var(--positive); white-space: nowrap; }
+  .next-action { background: var(--deep); color: var(--deep-ink); padding: 12px 13px; }
+  .next-action .eyebrow { font-size: 7.5px; color: var(--brass-soft); }
+  .next-action__when { font-family: var(--font-display); font-size: 22px; font-weight: 380; letter-spacing: -.02em; margin-top: 4px; line-height: 1.05; }
+  .next-action__when small { font-family: var(--font-text); font-size: 8.5px; color: var(--deep-muted); letter-spacing: .02em; display: block; margin-top: 2px; }
+  .next-action__title { font-size: 10px; font-weight: 600; margin-top: 8px; }
+  .next-action__addr { font-size: 8.5px; color: var(--deep-muted); line-height: 1.4; margin-top: 2px; }
+  .next-action__status { display: flex; align-items: center; gap: 5px; font-size: 8px; color: var(--positive); margin-top: 8px; }
+  .next-action__actions { display: flex; gap: 5px; margin-top: 9px; }
+  .next-action__actions .btn { height: 27px; font-size: 8px; }
+  .tasks { padding: 3px 12px 7px; }
+  .task { display: flex; align-items: flex-start; gap: 7px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .task:last-child { border-bottom: 0; }
+  .task__box { width: 12px; height: 12px; border: 1px solid var(--line-strong); flex: 0 0 auto; margin-top: 1px; display: grid; place-items: center; }
+  .task__box--done { background: var(--accent); border-color: var(--accent); }
+  .task__box--done::after { content: ""; width: 5px; height: 2.5px; border-left: 1.2px solid var(--accent-ink); border-bottom: 1.2px solid var(--accent-ink); transform: rotate(-45deg) translateY(-1px); }
+  .task b { display: block; font-size: 8.5px; font-weight: 550; line-height: 1.3; }
+  .task span { display: block; font-size: 7.5px; color: var(--ink-3); margin-top: 1px; }
+  .task--done b { color: var(--ink-3); text-decoration: line-through; }
+  .risk { border: 1px solid color-mix(in srgb, var(--warning) 22%, transparent); background: var(--warning-soft); padding: 9px 11px; display: flex; gap: 8px; align-items: flex-start; }
+  .risk .icon { color: var(--warning); margin-top: 1px; }
+  .risk b { font-size: 9px; display: block; color: var(--warning); }
+  .risk p { font-size: 8px; color: var(--warning); line-height: 1.45; margin-top: 2px; }
+
+  /* ---------- Agenda ---------- */
+  .agenda-bar { display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: var(--surface); border: 1px solid var(--line); border-bottom: 0; }
+  .agenda-bar__nav { display: flex; align-items: center; border: 1px solid var(--line); height: 28px; }
+  .agenda-bar__nav span { padding: 0 8px; font-size: 9.5px; font-weight: 600; }
+  .agenda-bar__nav i { width: 26px; height: 26px; display: grid; place-items: center; border-left: 1px solid var(--line); font-style: normal; color: var(--ink-2); }
+  .agenda-bar .btn { height: 28px; font-size: 9.5px; }
+  .agenda-bar .select { width: auto; height: 28px; font-size: 9.5px; background-color: var(--base); padding-right: 26px; }
+  .agenda-bar__legend { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 8px; color: var(--ink-3); }
+  .agenda-bar__legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .agenda-bar__legend i { width: 6px; height: 6px; background: var(--positive); }
+  .agenda-bar__legend i.w { background: var(--warning); }
+  .agenda-bar__legend i.n { background: var(--ink-3); }
+  .agenda-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 11px; align-items: start; }
+  .cal { background: var(--surface); border: 1px solid var(--line); }
+  .cal__head { display: grid; grid-template-columns: 52px repeat(6, minmax(0, 1fr)); height: 38px; border-bottom: 1px solid var(--line); }
+  .cal__head div { display: flex; align-items: center; justify-content: center; gap: 5px; border-left: 1px solid var(--line); font-size: 8px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .cal__head div:first-child { border-left: 0; }
+  .cal__head b { font-size: 11px; color: var(--ink); font-weight: 600; letter-spacing: 0; text-transform: none; }
+  .cal__head .today { color: var(--accent); background: var(--surface-sunken); }
+  .cal__head .today b { color: var(--accent); }
+  .cal__body { position: relative; display: grid; grid-template-columns: 52px repeat(6, minmax(0, 1fr)); height: 580px; }
+  .cal__times { display: grid; grid-template-rows: repeat(10, 1fr); }
+  .cal__times span { font-size: 7.5px; color: var(--ink-3); text-align: right; padding: 3px 7px 0 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .cal__day { position: relative; border-left: 1px solid var(--line); }
+  .cal__day--today { background: color-mix(in srgb, var(--brass-soft) 18%, transparent); }
+  .cal__day .slot { height: 58px; border-top: 1px solid var(--line); }
+  .cal__day .slot:first-child { border-top: 0; }
+  .visit { position: absolute; left: 3px; right: 3px; background: var(--surface-sunken); border: 1px solid var(--line); border-left: 1px solid var(--positive); padding: 3px 5px; overflow: hidden; z-index: 2; }
+  .visit--pending { border-left-color: var(--warning); background: var(--warning-soft); }
+  .visit--done { border-left-color: var(--ink-3); opacity: .62; }
+  .visit--mine { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .visit b { display: block; font-size: 7.5px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .visit span { display: block; font-size: 6.5px; color: var(--ink-3); line-height: 1.25; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .visit time { font-size: 6.5px; color: var(--ink-2); font-weight: 600; letter-spacing: .03em; }
+  .nowline { position: absolute; left: 52px; right: 0; border-top: 1px solid var(--brass); z-index: 3; pointer-events: none; }
+  .nowline span { position: absolute; right: 4px; top: -8px; font-size: 6.5px; background: var(--brass); color: #fffdf6; padding: 2px 4px; font-weight: 600; }
+  .agenda-side { display: grid; gap: 10px; }
+  .route { background: var(--deep); color: var(--deep-ink); padding: 11px 12px; }
+  .route .eyebrow { font-size: 7.5px; color: var(--brass-soft); }
+  .route .was-h3 { font-family: var(--font-display); font-size: 17px; font-weight: 400; margin-top: 3px; letter-spacing: -.01em; }
+  .route__meta { display: flex; gap: 10px; font-size: 7.5px; color: var(--deep-muted); margin-top: 4px; }
+  .route__stops { margin-top: 8px; border-top: 1px solid var(--deep-line); }
+  .route__stop { display: flex; align-items: flex-start; gap: 7px; padding: 5px 0; border-bottom: 1px solid var(--deep-line); }
+  .route__stop time { font-size: 7.5px; color: var(--brass-soft); width: 28px; flex: 0 0 28px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+  .route__stop b { display: block; font-size: 8.5px; font-weight: 550; line-height: 1.3; }
+  .route__stop span { display: block; font-size: 7px; color: var(--deep-muted); margin-top: 1px; }
+  .route__foot { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+  .route__foot span { font-size: 7.5px; color: var(--deep-muted); }
+  .route__foot .btn { height: 26px; font-size: 8px; }
+  .confirm { padding: 2px 12px 6px; }
+  .confirm__item { display: flex; align-items: center; gap: 7px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .confirm__item:last-child { border-bottom: 0; }
+  .confirm__item b { display: block; font-size: 8.5px; font-weight: 600; }
+  .confirm__item span { display: block; font-size: 7.5px; color: var(--ink-3); margin-top: 1px; }
+  .confirm__item .btn { margin-left: auto; height: 24px; font-size: 7.5px; flex: 0 0 auto; }
+  .load { padding: 7px 12px 10px; }
+  .load__item { display: flex; align-items: center; gap: 7px; padding: 4px 0; }
+  .load__item .avatar { width: 20px; height: 20px; font-size: 7px; }
+  .load__item b { font-size: 8px; font-weight: 550; width: 52px; }
+  .load__bar { flex: 1; height: 4px; background: var(--surface-sunken); position: relative; }
+  .load__bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+  .load__item span { font-size: 7.5px; color: var(--ink-3); width: 12px; text-align: right; }
+
+  /* ---------- Campanhas ---------- */
+  .camp-metrics { margin-bottom: 10px; }
+  .camp-metrics .metric { padding: 10px 13px 9px; }
+  .camp-metrics .metric__value { font-size: 23px; margin-top: 6px; }
+  .camp-metrics .metric__bottom { margin-top: 5px; font-size: 9px; }
+  .camp-grid { display: grid; grid-template-columns: minmax(0, 1.62fr) 322px; gap: 11px; align-items: start; }
+  .camp-table td { padding: 7px 9px; font-size: 9px; }
+  .camp-table th { padding: 7px 9px; font-size: 7px; }
+  .camp-table .camp-name b { display: block; font-size: 9.5px; font-weight: 600; line-height: 1.25; }
+  .camp-table .camp-name span { display: block; font-size: 7.5px; color: var(--ink-3); margin-top: 1px; }
+  .camp-table .spend { min-width: 62px; }
+  .camp-table .spend b { font-size: 9px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .spend__bar { height: 3px; background: var(--surface-sunken); margin-top: 3px; position: relative; }
+  .spend__bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+  .spend__bar i.warn { background: var(--warning); }
+  .camp-total { display: flex; align-items: center; gap: 14px; padding: 8px 10px; border-top: 1px solid var(--line); font-size: 8px; color: var(--ink-3); }
+  .camp-total b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .funnel { padding: 10px 12px 11px; display: grid; gap: 6px; }
+  .funnel__row { display: grid; grid-template-columns: 64px 1fr 34px; gap: 7px; align-items: center; font-size: 8px; }
+  .funnel__row span { color: var(--ink-3); }
+  .funnel__track { height: 13px; background: var(--surface-sunken); position: relative; }
+  .funnel__track i { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+  .funnel__row:nth-child(4) .funnel__track i { background: var(--brass); }
+  .funnel__row:nth-child(5) .funnel__track i { background: var(--brass); }
+  .funnel__row b { text-align: right; font-size: 8.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .funnel__conv { display: flex; justify-content: space-between; padding: 6px 0 0; border-top: 1px solid var(--line); font-size: 7.5px; color: var(--ink-3); margin-top: 2px; }
+  .sources { padding: 9px 12px 11px; display: grid; gap: 5px; }
+  .source { display: grid; grid-template-columns: 76px 1fr 28px; gap: 7px; align-items: center; font-size: 8px; }
+  .source span { color: var(--ink-2); }
+  .source__track { height: 4px; background: var(--surface-sunken); position: relative; }
+  .source__track i { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+  .source__track i.b { background: var(--brass); }
+  .source b { text-align: right; font-size: 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .camp-bottom { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 11px; margin-top: 11px; }
+  .rule { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); }
+  .rule__mark { width: 28px; height: 28px; border: 1px solid var(--brass); display: grid; place-items: center; color: var(--brass); font-size: 9px; font-weight: 600; letter-spacing: .04em; }
+  .rule b { font-size: 10px; font-weight: 650; }
+  .rule p { font-size: 8.5px; color: var(--ink-3); line-height: 1.5; margin-top: 2px; }
+  .rule__tags { display: flex; gap: 4px; margin-top: 6px; }
+  .budget { padding: 9px 11px; }
+  .budget__top { display: flex; justify-content: space-between; gap: 8px; font-size: 8px; color: var(--ink-3); }
+  .budget__top b { color: var(--warning); }
+  .budget__bar { height: 5px; background: var(--surface-sunken); margin: 5px 0; position: relative; }
+  .budget__bar i { position: absolute; inset: 0 auto 0 0; background: var(--warning); }
+  .budget p { font-size: 8px; color: var(--ink-3); line-height: 1.45; }
+
+  /* alertas do pipeline + faixa do lead */
+  .pipeline-alerts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 10px; background: var(--surface); border: 1px solid var(--line); }
+  .palert { display: flex; align-items: center; gap: 9px; padding: 10px 13px; border-left: 1px solid var(--line); }
+  .palert:first-child { border-left: 0; }
+  .palert .icon { color: var(--warning); flex: 0 0 auto; }
+  .palert b { display: block; font-size: 9.5px; font-weight: 600; }
+  .palert span { display: block; font-size: 8px; color: var(--ink-3); margin-top: 1px; }
+  .palert a { margin-left: auto; font-size: 8px; color: var(--accent); font-weight: 550; white-space: nowrap; }
+  .lead-summary { display: grid; grid-template-columns: 1.5fr .85fr .85fr; margin-top: 11px; background: var(--surface); border: 1px solid var(--line); }
+  .lead-summary > div { padding: 10px 13px; border-left: 1px solid var(--line); }
+  .lead-summary > div:first-child { border-left: 0; }
+  .lead-summary .eyebrow { font-size: 7.5px; color: var(--brass); }
+  .lead-summary p { font-size: 8.5px; color: var(--ink-2); line-height: 1.5; margin-top: 3px; }
+  .lead-summary span { display: block; font-size: 7.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .lead-summary b { display: block; font-size: 9.5px; font-weight: 600; line-height: 1.35; margin-top: 4px; }
+
+  /* ajustes gerais */
+  .crm-screen .app__content { padding: 18px 24px 20px; }
+  .crm-screen .page-head { padding-bottom: 12px; margin-bottom: 13px; }
+  .crm-screen .page-head .was-h1 { font-size: 25px; }
+  .crm-screen .page-head .eyebrow { font-size: 8px; }
+  .crm-screen .page-head .sub { font-size: 10px; }
+  .crm-screen .page-head__actions .btn { height: 30px; font-size: 9.5px; }
+  .crm-screen .page-head__actions .select { width: auto; height: 30px; font-size: 9.5px; }
+</style>
+<script>
+(function () {
+  var icon = document.createElement("link");
+  icon.rel = "icon";
+  icon.type = "image/svg+xml";
+  icon.href = "assets/favicon.svg?v=" + Date.now();
+  document.head.appendChild(icon);
+})();
+</script>
+</head>
+<body class="review-body">
+<header class="reviewbar">
+  <div class="reviewbar__inner">
+    <a class="reviewbar__brand" href="index.html">
+      <span class="reviewbar__wordmark">iMoview</span>
+      <span class="reviewbar__sub">Design review · Fase 0</span>
+    </a>
+    <nav class="reviewbar__nav" aria-label="Frentes do ecossistema">
+      <a href="index.html"><span class="idx">00</span> Visão geral</a>
+      <a href="01-site.html"><span class="idx">01</span> Site</a>
+      <a href="02-gestao.html"><span class="idx">02</span> Gestão</a>
+      <a href="03-locacao-financeiro.html"><span class="idx">03</span> Locação · Financeiro</a>
+      <a href="04-portal.html"><span class="idx">04</span> Portal</a>
+      <a href="05-app.html"><span class="idx">05</span> App · PWA</a>
+      <a href="06-crm.html" aria-current="page"><span class="idx">06</span> CRM</a>
+      <a href="07-arquitetura.html"><span class="idx">07</span> Arquitetura</a>
+    </nav>
+    <div class="reviewbar__status"><span class="dot"></span> Em aprovação</div>
+  </div>
+</header>
+
+<main class="review-main">
+  <header class="front-head">
+    <div class="front-head__index">06</div>
+    <div>
+      <p class="eyebrow eyebrow--on-dark" style="color:var(--brass-soft)">Frente 06 · CRM e marketing</p>
+      <h1 class="front-head__title">Nenhum contato sem dono, contexto ou próximo passo.</h1>
+      <p class="front-head__lede">O CRM não é um quadro de cartões coloridos: é a memória comercial da imobiliária. Origem, consentimento, visita, proposta e contrato vivem no mesmo registro — e cada avanço de etapa deixa rastro.</p>
+    </div>
+    <div class="front-head__meta">
+      <span class="stamp"><span class="dot"></span> Conceito · 4 telas</span>
+      <dl><dt>Superfície</dt><dd>Operação comercial</dd></dl>
+      <dl><dt>Densidade</dt><dd>1440 · mesa</dd></dl>
+      <dl><dt>Foco</dt><dd>Origem + próximo passo</dd></dl>
+    </div>
+  </header>
+
+  <section class="board" aria-labelledby="c1">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">01 · Pipeline comercial</p>
+        <h2 class="board__title" id="c1">O funil é uma fila de decisões, não um gráfico.</h2>
+        <p class="board__desc">Cada cartão mostra origem, temperatura, valor e o próximo compromisso. O que está parado aparece; o que está em risco ganha borda e prazo. A etapa só avança com fato registrado — visita feita, proposta enviada, contrato assinado.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="900">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Pipeline</b> · mesa comercial</span><span>1440 × 900 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen app crm-screen">
+          <aside class="app__rail">
+            <div class="rail__brand"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Gestão</small></div></div>
+            <div class="rail__org">
+              <span class="rail__org__avatar">IT</span>
+              <div><b>Iterlex Imóveis</b><span>Unidade Aparecida · matriz</span></div>
+              <svg class="icon icon--sm"><use href="#i-chevron-down"/></svg>
+            </div>
+            <nav class="rail__nav" aria-label="Navegação principal">
+              <div class="rail__label">Visão geral</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-grid"/></svg>Painel</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-calendar"/></svg>Minha agenda<span class="count">4</span></a>
+              <div class="rail__label">Operação</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-building"/></svg>Imóveis<span class="count">128</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-users"/></svg>Pessoas</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-file"/></svg>Contratos<span class="count">142</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-check-circle"/></svg>Vistorias<span class="count">6</span></a>
+              <div class="rail__label">Financeiro</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-receipt"/></svg>Cobranças</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Repasses<span class="count">14</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-refresh"/></svg>Conciliação</a>
+              <div class="rail__label">Relacionamento</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-message"/></svg>Atendimento<span class="count">7</span></a>
+              <a class="rail__link is-active" href="#"><svg class="icon"><use href="#i-target"/></svg>CRM<span class="count">36</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-megaphone"/></svg>Campanhas</a>
+              <div class="rail__label">Sistema</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-chart"/></svg>Relatórios</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-shield"/></svg>Equipe e permissões</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-database"/></svg>Auditoria</a>
+            </nav>
+            <div class="rail__foot">
+              <span class="avatar">MC</span>
+              <div><b>Marina Costa</b><span>Gestora · Aparecida</span></div>
+              <svg class="icon icon--sm"><use href="#i-logout"/></svg>
+            </div>
+          </aside>
+
+          <div class="app__body">
+            <header class="app__topbar">
+              <div class="crumbs">Relacionamento <span>/</span> <b>CRM · Pipeline</b></div>
+              <div class="topbar__search">
+                <div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar lead, telefone ou imóvel" aria-label="Busca no CRM"><kbd>⌘K</kbd></div>
+              </div>
+              <div class="topbar__actions">
+                <button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button>
+                <span class="topbar__divider"></span>
+                <button class="btn btn--quiet" type="button" style="height:30px;font-size:9.5px"><svg class="icon icon--sm"><use href="#i-upload"/></svg>Importar</button>
+                <button class="btn btn--primary" type="button" style="height:30px;font-size:9.5px"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Novo lead</button>
+                <div class="topbar__user"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+              </div>
+            </header>
+
+            <div class="app__content">
+              <div class="page-head">
+                <div>
+                  <p class="eyebrow">CRM · Pipeline comercial</p>
+                  <h3 class="was-h1">Cada contato tem um próximo passo.</h3>
+                  <p class="sub">36 leads ativos · R$ 16,0 mi em negociação · atualizado há 2 min</p>
+                </div>
+                <div class="page-head__actions">
+                  <select class="select" aria-label="Unidade"><option>Unidade Aparecida</option><option>Unidade Itaguaçu</option></select>
+                  <button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-filter"/></svg>Filtros</button>
+                </div>
+              </div>
+
+              <div class="grid-4 crm-metrics">
+                <div class="metric"><div class="metric__top"><span class="metric__label">Leads ativos</span><svg class="icon icon--sm metric__icon"><use href="#i-users"/></svg></div><div class="metric__value">36</div><div class="metric__bottom"><span class="metric__delta metric__delta--up">+8</span><span>nesta semana</span></div><div class="metric__bar" style="--p:68%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Visitas na semana</span><svg class="icon icon--sm metric__icon"><use href="#i-calendar"/></svg></div><div class="metric__value">14</div><div class="metric__bottom"><span class="metric__delta metric__delta--up">4 hoje</span><span>· 3 a confirmar</span></div><div class="metric__bar" style="--p:78%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Propostas abertas</span><svg class="icon icon--sm metric__icon"><use href="#i-file"/></svg></div><div class="metric__value">5 <small>· R$ 1,6 mi</small></div><div class="metric__bottom"><span>2 aguardam resposta</span></div><div class="metric__bar metric__bar--warn" style="--p:44%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Ciclo médio</span><svg class="icon icon--sm metric__icon"><use href="#i-clock"/></svg></div><div class="metric__value">23 <small>dias</small></div><div class="metric__bottom"><span class="metric__delta metric__delta--up">−3 dias</span><span>vs. setembro</span></div><div class="metric__bar" style="--p:58%"></div></div>
+              </div>
+
+              <div class="pipeline-bar">
+                <div class="ptabs">
+                  <span class="ptab is-active">Todos <b>36</b></span>
+                  <span class="ptab">Meus <b>12</b></span>
+                  <span class="ptab">Sem contato 48h <b>3</b></span>
+                  <span class="ptab">Visitas hoje <b>4</b></span>
+                </div>
+                <div class="pipeline-bar__spacer"></div>
+                <select class="select" aria-label="Origem"><option>Todas as origens</option><option>Portal ZAP</option><option>Meta Ads</option><option>Indicação</option></select>
+                <select class="select" aria-label="Corretor"><option>Todos os corretores</option><option>Camila Torres</option><option>Lucas Mendes</option><option>Ana Prado</option></select>
+                <div class="view-toggle" role="group" aria-label="Visualização"><span class="is-active" aria-label="Ver em grade"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-grid"/></svg></span><span aria-label="Ver em lista"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-list"/></svg></span></div>
+              </div>
+
+              <div class="kanban">
+                <div class="kcol" style="--stage:var(--ink-3)">
+                  <div class="kcol__head"><div><div class="kcol__name">Novo</div><span class="kcol__meta">12 leads · R$ 5,4 mi</span></div><span class="kcol__count">12</span></div>
+                  <div class="kcol__body">
+                    <article class="kcard">
+                      <div class="kcard__top"><span class="kcard__source">Instagram · Meta</span><span class="kcard__score">68</span></div>
+                      <div class="kcard__name">Marina e Paulo</div>
+                      <div class="kcard__interest">Cobertura Itaguaçu · 3Q · 2 vagas</div>
+                      <div class="kcard__value">R$ 780 mil</div>
+                      <div class="kcard__foot"><span class="avatar">CT</span><span class="kcard__next">Primeiro contato</span><span class="kcard__time">2h</span></div>
+                    </article>
+                    <article class="kcard">
+                      <div class="kcard__top"><span class="kcard__source">Site · formulário</span><span class="kcard__score">62</span></div>
+                      <div class="kcard__name">Rafael e Luiza</div>
+                      <div class="kcard__interest">Apto Vila Mariana · 2Q · 1 vaga</div>
+                      <div class="kcard__value">R$ 465 mil</div>
+                      <div class="kcard__foot"><span class="avatar">LM</span><span class="kcard__next">Ligar hoje</span><span class="kcard__time">ontem</span></div>
+                    </article>
+                    <article class="kcard kcard--risk">
+                      <div class="kcard__top"><span class="kcard__source">Portal · ZAP</span><span class="kcard__score">57</span></div>
+                      <div class="kcard__name">Bruno Sato</div>
+                      <div class="kcard__interest">Studio Ponte Alta · 1Q · mobiliado</div>
+                      <div class="kcard__value">R$ 298 mil</div>
+                      <div class="kcard__foot"><span class="avatar">AP</span><span class="kcard__next kcard__next--warn">Sem contato há 51h</span></div>
+                    </article>
+                  </div>
+                  <div class="kcol__foot"><span>+ R$ 3,9 mi</span><a href="#">Ver 9 <svg class="icon" style="width:9px;height:9px"><use href="#i-chevron-right"/></svg></a></div>
+                </div>
+
+                <div class="kcol" style="--stage:var(--accent)">
+                  <div class="kcol__head"><div><div class="kcol__name">Qualificado</div><span class="kcol__meta">9 leads · R$ 3,9 mi</span></div><span class="kcol__count">9</span></div>
+                  <div class="kcol__body">
+                    <article class="kcard">
+                      <div class="kcard__top"><span class="kcard__source">Google · search</span><span class="kcard__score">74</span></div>
+                      <div class="kcard__name">Eduardo Kim</div>
+                      <div class="kcard__interest">Apto Ponte Alta · 2Q · venda</div>
+                      <div class="kcard__value">R$ 780 mil</div>
+                      <div class="kcard__foot"><span class="avatar">AP</span><span class="kcard__next kcard__next--ok">Ligar hoje · 16h</span></div>
+                    </article>
+                    <article class="kcard">
+                      <div class="kcard__top"><span class="kcard__source">Indicação · cliente</span><span class="kcard__score kcard__score--hot">88</span></div>
+                      <div class="kcard__name">Grupo Meridiano</div>
+                      <div class="kcard__interest">Sala Ponte Alta · 280 m² · laje</div>
+                      <div class="kcard__value">R$ 1,2 mi</div>
+                      <div class="kcard__foot"><span class="avatar">CT</span><span class="kcard__next">Proposta de compra</span><span class="kcard__time">hoje</span></div>
+                    </article>
+                    <article class="kcard kcard--risk">
+                      <div class="kcard__top"><span class="kcard__source">Portal · VivaReal</span><span class="kcard__score">79</span></div>
+                      <div class="kcard__name">Família Ferraz</div>
+                      <div class="kcard__interest">Casa Alto de Ponte Alta · 4Q</div>
+                      <div class="kcard__value">R$ 980 mil</div>
+                      <div class="kcard__foot"><span class="avatar">LM</span><span class="kcard__next kcard__next--warn">Sem contato há 49h</span></div>
+                    </article>
+                  </div>
+                  <div class="kcol__foot"><span>+ R$ 940 mil</span><a href="#">Ver 6 <svg class="icon" style="width:9px;height:9px"><use href="#i-chevron-right"/></svg></a></div>
+                </div>
+
+                <div class="kcol" style="--stage:var(--brass)">
+                  <div class="kcol__head"><div><div class="kcol__name">Visita</div><span class="kcol__meta">7 leads · R$ 2,8 mi</span></div><span class="kcol__count">7</span></div>
+                  <div class="kcol__body">
+                    <article class="kcard">
+                      <div class="kcard__top"><span class="kcard__source">Portal · ZAP</span><span class="kcard__score kcard__score--hot">86</span></div>
+                      <div class="kcard__name">Beatriz Almeida</div>
+                      <div class="kcard__interest">Apto Vila Samaha · 3Q · 2 vagas</div>
+                      <div class="kcard__value">R$ 545 mil</div>
+                      <div class="kcard__foot"><span class="avatar">CT</span><span class="kcard__next kcard__next--ok">Sáb · 10h confirmada</span></div>
+                    </article>
+                    <article class="kcard">
+                      <div class="kcard__top"><span class="kcard__source">Portal · próprio</span><span class="kcard__score">81</span></div>
+                      <div class="kcard__name">Clara Vasconcelos</div>
+                      <div class="kcard__interest">Studio Centro · 1Q · venda</div>
+                      <div class="kcard__value">R$ 298 mil</div>
+                      <div class="kcard__foot"><span class="avatar">AP</span><span class="kcard__next kcard__next--ok">Hoje · 14h confirmada</span></div>
+                    </article>
+                    <article class="kcard kcard--risk">
+                      <div class="kcard__top"><span class="kcard__source">Meta · Aparecida em foco</span><span class="kcard__score">72</span></div>
+                      <div class="kcard__name">André e Nina</div>
+                      <div class="kcard__interest">Apto Vila Mariana · 3Q · varanda</div>
+                      <div class="kcard__value">R$ 465 mil</div>
+                      <div class="kcard__foot"><span class="avatar">LM</span><span class="kcard__next kcard__next--warn">Aguardando confirmação</span></div>
+                    </article>
+                  </div>
+                  <div class="kcol__foot"><span>+ R$ 1,5 mi</span><a href="#">Ver 4 <svg class="icon" style="width:9px;height:9px"><use href="#i-chevron-right"/></svg></a></div>
+                </div>
+
+                <div class="kcol" style="--stage:var(--warning)">
+                  <div class="kcol__head"><div><div class="kcol__name">Proposta</div><span class="kcol__meta">5 leads · R$ 1,6 mi</span></div><span class="kcol__count">5</span></div>
+                  <div class="kcol__body">
+                    <article class="kcard">
+                      <div class="kcard__top"><span class="kcard__source">Indicação · cliente</span><span class="kcard__score kcard__score--hot">91</span></div>
+                      <div class="kcard__name">Sofia e Tiago</div>
+                      <div class="kcard__interest">Casa Santa Rita · 4Q · 3 vagas</div>
+                      <div class="kcard__value">R$ 780 mil</div>
+                      <div class="kcard__foot"><span class="avatar">LM</span><span class="kcard__next">Proposta enviada ontem</span><span class="kcard__time">18h</span></div>
+                    </article>
+                    <article class="kcard">
+                      <div class="kcard__top"><span class="kcard__source">Portal · ZAP</span><span class="kcard__score">84</span></div>
+                      <div class="kcard__name">Lucas e Renata</div>
+                      <div class="kcard__interest">Apto Vila Samaha · 3Q · reformado</div>
+                      <div class="kcard__value">R$ 545 mil</div>
+                      <div class="kcard__foot"><span class="avatar">CT</span><span class="kcard__next kcard__next--warn">Contraproposta · 545</span></div>
+                    </article>
+                  </div>
+                  <div class="kcol__foot"><span>+ R$ 275 mil</span><a href="#">Ver 3 <svg class="icon" style="width:9px;height:9px"><use href="#i-chevron-right"/></svg></a></div>
+                </div>
+
+                <div class="kcol" style="--stage:var(--positive)">
+                  <div class="kcol__head"><div><div class="kcol__name">Contrato</div><span class="kcol__meta">3 leads · R$ 2,3 mi</span></div><span class="kcol__count">3</span></div>
+                  <div class="kcol__body">
+                    <article class="kcard">
+                      <div class="kcard__top"><span class="kcard__source">Indicação · parceiro</span><span class="kcard__score kcard__score--hot">95</span></div>
+                      <div class="kcard__name">Instituto Aurora</div>
+                      <div class="kcard__interest">Casa comercial no Centro</div>
+                      <div class="kcard__value">R$ 980 mil</div>
+                      <div class="kcard__foot"><span class="avatar">LM</span><span class="kcard__next kcard__next--ok">Assinatura 26/10</span></div>
+                    </article>
+                    <article class="kcard">
+                      <div class="kcard__top"><span class="kcard__source">Portal · próprio</span><span class="kcard__score">89</span></div>
+                      <div class="kcard__name">Paulo e Vera</div>
+                      <div class="kcard__interest">Apto Vila Mariana · 4Q · 2 vagas</div>
+                      <div class="kcard__value">R$ 780 mil</div>
+                      <div class="kcard__foot"><span class="avatar">CT</span><span class="kcard__next kcard__next--ok">Assinatura hoje · 17h</span></div>
+                    </article>
+                  </div>
+                  <div class="kcol__foot"><span>+ R$ 540 mil</span><a href="#">Ver 1 <svg class="icon" style="width:9px;height:9px"><use href="#i-chevron-right"/></svg></a></div>
+                </div>
+
+              </div>
+
+              <div class="pipeline-alerts">
+                <div class="palert"><svg class="icon icon--sm"><use href="#i-alert"/></svg><div><b>3 leads sem contato há 48h</b><span>Novo e Qualificado · risco de esfriar</span></div><a href="#">Ver fila</a></div>
+                <div class="palert"><svg class="icon icon--sm"><use href="#i-clock"/></svg><div><b>1 proposta sem resposta há 36h</b><span>Sofia e Tiago · R$ 780 mil</span></div><a href="#">Cobrar</a></div>
+                <div class="palert"><svg class="icon icon--sm"><use href="#i-calendar"/></svg><div><b>3 visitas para confirmar hoje</b><span>André, Paula e Bruno</span></div><a href="#">Confirmar</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><p>O pipeline mostra o que está parado, não só o que está bonito. Origem, score e próximo compromisso ocupam o mesmo cartão.</p><span class="caption-index">01 / 04</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="c2">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">02 · Lead 360</p>
+        <h2 class="board__title" id="c2">A história inteira antes de fazer a próxima ligação.</h2>
+        <p class="board__desc">Preferências, consentimento, conversas e imóveis enviados no mesmo lugar. O histórico não é um diário: é a base da próxima decisão e da proposta certa.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="900">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Lead 360</b> · Beatriz Almeida</span><span>1440 × 900 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen app crm-screen">
+          <aside class="app__rail">
+            <div class="rail__brand"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Gestão</small></div></div>
+            <div class="rail__org">
+              <span class="rail__org__avatar">IT</span>
+              <div><b>Iterlex Imóveis</b><span>Unidade Aparecida · matriz</span></div>
+              <svg class="icon icon--sm"><use href="#i-chevron-down"/></svg>
+            </div>
+            <nav class="rail__nav" aria-label="Navegação principal">
+              <div class="rail__label">Visão geral</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-grid"/></svg>Painel</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-calendar"/></svg>Minha agenda<span class="count">4</span></a>
+              <div class="rail__label">Operação</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-building"/></svg>Imóveis<span class="count">128</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-users"/></svg>Pessoas</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-file"/></svg>Contratos<span class="count">142</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-check-circle"/></svg>Vistorias<span class="count">6</span></a>
+              <div class="rail__label">Financeiro</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-receipt"/></svg>Cobranças</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Repasses<span class="count">14</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-refresh"/></svg>Conciliação</a>
+              <div class="rail__label">Relacionamento</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-message"/></svg>Atendimento<span class="count">7</span></a>
+              <a class="rail__link is-active" href="#"><svg class="icon"><use href="#i-target"/></svg>CRM<span class="count">36</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-megaphone"/></svg>Campanhas</a>
+              <div class="rail__label">Sistema</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-chart"/></svg>Relatórios</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-shield"/></svg>Equipe e permissões</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-database"/></svg>Auditoria</a>
+            </nav>
+            <div class="rail__foot">
+              <span class="avatar">MC</span>
+              <div><b>Marina Costa</b><span>Gestora · Aparecida</span></div>
+              <svg class="icon icon--sm"><use href="#i-logout"/></svg>
+            </div>
+          </aside>
+
+          <div class="app__body">
+            <header class="app__topbar">
+              <div class="crumbs">CRM <span>/</span> Leads <span>/</span> <b>Beatriz Almeida</b></div>
+              <div class="topbar__search">
+                <div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar neste lead" aria-label="Buscar neste lead"><kbd>⌘K</kbd></div>
+              </div>
+              <div class="topbar__actions">
+                <button class="icon-btn" aria-label="Mais ações"><svg class="icon"><use href="#i-more"/></svg></button>
+                <span class="topbar__divider"></span>
+                <button class="btn btn--quiet" type="button" style="height:30px;font-size:9.5px"><svg class="icon icon--sm"><use href="#i-message"/></svg>WhatsApp</button>
+                <button class="btn btn--primary" type="button" style="height:30px;font-size:9.5px"><svg class="icon icon--sm"><use href="#i-calendar"/></svg>Agendar visita</button>
+              </div>
+            </header>
+
+            <div class="app__content">
+              <div class="lead-head">
+                <span class="avatar">BA</span>
+                <div>
+                  <div class="lead-head__id"><h3 class="was-h1">Beatriz Almeida</h3><span class="badge badge--success">Lead qualificado</span><span class="badge badge--brass">Score 86</span></div>
+                  <div class="lead-head__meta"><span>Desde 1984 · Aparecida</span><span class="dot"></span><span>Compradora</span><span class="dot"></span><span>Em visita desde 22/10</span><span class="dot"></span><span>Camila Torres</span></div>
+                </div>
+                <div class="lead-head__actions">
+                  <button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-phone"/></svg>Ligar</button>
+                  <button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-mail"/></svg>E-mail</button>
+                  <button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-file"/></svg>Criar proposta</button>
+                </div>
+              </div>
+
+              <div class="lead-grid">
+                <div class="lead-stack">
+                  <section class="crm-panel">
+                    <div class="crm-panel__head"><div><div class="crm-panel__title">Perfil comercial</div><div class="crm-panel__sub">LD-2026-0418 · criado em 18/10</div></div><svg class="icon icon--sm" style="color:var(--ink-3)"><use href="#i-edit"/></svg></div>
+                    <div class="crm-panel__body" style="padding-top:5px;padding-bottom:5px">
+                      <dl style="margin:0">
+                        <div class="field-row"><dt>Origem</dt><dd><b>Portal ZAP</b><br>campanha Aparecida em foco</dd></div>
+                        <div class="field-row"><dt>Busca</dt><dd>Apto · 3Q · 2 vagas<br>110–150 m²</dd></div>
+                        <div class="field-row"><dt>Orçamento</dt><dd><b>R$ 450–650 mil</b></dd></div>
+                        <div class="field-row"><dt>Entrada</dt><dd>R$ 180 mil</dd></div>
+                        <div class="field-row"><dt>Pagamento</dt><dd>Financiamento pré-aprovado<br><span style="color:var(--ink-3)">Itaú · vence 30/10</span></dd></div>
+                        <div class="field-row"><dt>Prazo</dt><dd>60 dias</dd></div>
+                        <div class="field-row"><dt>Responsável</dt><dd><span style="display:inline-flex;align-items:center;gap:5px"><span class="avatar" style="width:17px;height:17px;font-size:6.5px">CT</span>Camila Torres</span></dd></div>
+                      </dl>
+                    </div>
+                  </section>
+
+                  <section class="crm-panel">
+                    <div class="crm-panel__head"><div class="crm-panel__title">Preferências</div><span class="badge badge--neutral">4 imóveis</span></div>
+                    <div class="crm-panel__body">
+                      <div class="chips">
+                        <span class="chip">Vila Samaha</span><span class="chip">Vila Samaha</span><span class="chip">varanda</span><span class="chip">pet</span><span class="chip">andar alto</span><span class="chip">reformado</span>
+                      </div>
+                      <p style="font-size:8px;color:var(--ink-3);line-height:1.45;margin-top:7px">Aceita reforma leve se o preço compensar. Não quer térreo nem imóvel sem vaga.</p>
+                    </div>
+                  </section>
+
+                  <section class="crm-panel">
+                    <div class="crm-panel__head"><div class="crm-panel__title">Consentimento e privacidade</div><span class="badge badge--success">Válido</span></div>
+                    <div class="crm-panel__body">
+                      <div class="consent"><svg class="icon icon--sm"><use href="#i-shield"/></svg><div><b>Contato comercial autorizado</b><p>Concedido em 18/10 · 21h40 pelo formulário do site. Finalidade: atendimento e envio de imóveis compatíveis.</p><span class="consent__link">Ver registro <svg class="icon" style="width:9px;height:9px"><use href="#i-arrow-up-right"/></svg></span></div></div>
+                      <div style="border-top:1px solid var(--line);margin-top:8px;padding-top:6px;font-size:7.5px;color:var(--ink-3);line-height:1.45">Retenção de 24 meses após o último contato. Revogação disponível no portal do cliente.</div>
+                    </div>
+                  </section>
+                </div>
+
+
+                <div class="lead-stack">
+                  <section class="crm-panel">
+                    <div class="crm-tabs"><span class="is-active">Atividade</span><span>Conversa <b>6</b></span><span>Propostas <b>1</b></span><span>Documentos <b>3</b></span></div>
+                    <div class="activity">
+                      <div class="act">
+                        <span class="act__date">hoje<br>09h12</span>
+                        <span class="act__icon act__icon--ok"><svg class="icon icon--sm"><use href="#i-message"/></svg></span>
+                        <div><b>Confirmou a visita de sábado</b><p>Pediu o comparativo dos dois apartamentos antes da visita. Respondeu pelo WhatsApp em 3 min.</p></div>
+                        <span class="act__tag">WhatsApp</span>
+                      </div>
+                      <div class="act">
+                        <span class="act__date">ontem<br>16h40</span>
+                        <span class="act__icon"><svg class="icon icon--sm"><use href="#i-eye"/></svg></span>
+                        <div><b>Abriu os 3 imóveis do envio</b><p>Tempo de leitura: 6 min. Voltou duas vezes ao AL-2108.</p></div>
+                        <span class="act__tag">Site</span>
+                      </div>
+                      <div class="act">
+                        <span class="act__date">20 out<br>14h30</span>
+                        <span class="act__icon act__icon--brass"><svg class="icon icon--sm"><use href="#i-phone"/></svg></span>
+                        <div><b>Ligação de qualificação · 8 min</b><p>Orçamento até R$ 650 mil, entrada de R$ 180 mil e crédito pré-aprovado. Prazo de 60 dias.</p></div>
+                        <span class="act__tag">8 min</span>
+                      </div>
+                      <div class="act">
+                        <span class="act__date">19 out<br>10h05</span>
+                        <span class="act__icon"><svg class="icon icon--sm"><use href="#i-mail"/></svg></span>
+                        <div><b>Recebeu a seleção Aparecida</b><p>E-mail com 3 imóveis. Abriu 2 de 3; o terceiro não foi visualizado.</p></div>
+                        <span class="act__tag">E-mail</span>
+                      </div>
+                      <div class="act">
+                        <span class="act__date">18 out<br>21h40</span>
+                        <span class="act__icon"><svg class="icon icon--sm"><use href="#i-globe"/></svg></span>
+                        <div><b>Entrou pelo formulário do site</b><p>Origem registrada: Portal ZAP · campanha Aparecida em foco. Consentimento para contato aceito.</p></div>
+                        <span class="act__tag">Origem</span>
+                      </div>
+                    </div>
+                    <div class="note-box">
+                      <svg class="icon icon--sm" style="color:var(--ink-3)"><use href="#i-edit"/></svg>
+                      <input placeholder="Registrar uma interação ou nota interna..." aria-label="Nota interna">
+                      <button class="btn btn--quiet">Salvar</button>
+                    </div>
+                  </section>
+
+                  <section class="crm-panel">
+                    <div class="crm-panel__head"><div><div class="crm-panel__title">Imóveis enviados</div><div class="crm-panel__sub">Matching por orçamento, região e preferências</div></div><a class="panel__link" href="#">Ver matching <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                    <div class="lead-props">
+                      <article class="lead-prop">
+                        <img src="assets/img/property-01.jpg" alt="Sala da cobertura AL-2108 no Vila Samaha" width="240" height="148">
+                        <div class="lead-prop__body">
+                          <div class="lead-prop__top"><b>AL-2108 · Vila Samaha</b><span class="match">94%</span></div>
+                          <span>3Q · 2 vagas · 142 m² · varanda</span>
+                          <div class="lead-prop__price">R$ 545 mil</div>
+                        </div>
+                      </article>
+                      <article class="lead-prop">
+                        <img src="assets/img/property-04.jpg" alt="Sala do apartamento AL-1740 no Vila Samaha" width="240" height="148">
+                        <div class="lead-prop__body">
+                          <div class="lead-prop__top"><b>AL-1740 · Vila Samaha</b><span class="match">88%</span></div>
+                          <span>3Q · 2 vagas · 128 m² · reformado</span>
+                          <div class="lead-prop__price">R$ 780 mil</div>
+                        </div>
+                      </article>
+                    </div>
+                  </section>
+                </div>
+
+
+                <div class="lead-stack">
+                  <section class="next-action">
+                    <p class="eyebrow">Próxima ação</p>
+                    <div class="next-action__when">10h00<small>Sábado, 24 de outubro</small></div>
+                    <div class="next-action__title">Visita acompanhada</div>
+                    <div class="next-action__addr">AL-2108 · Vila Samaha<br>Rua Monte Carmelo, 210 · casa</div>
+                    <div class="next-action__status"><span class="dot"></span>Confirmada por WhatsApp há 2h</div>
+                    <div class="next-action__actions"><button class="btn btn--on-dark" style="border-color:var(--brass)">Abrir rota</button><button class="btn btn--on-dark">Reagendar</button></div>
+                  </section>
+
+                  <section class="crm-panel">
+                    <div class="crm-panel__head"><div class="crm-panel__title">Tarefas</div><span class="badge badge--warning">1 para hoje</span></div>
+                    <div class="tasks">
+                      <div class="task task--done"><span class="task__box task__box--done"></span><div><b>Confirmar visita</b><span>Concluída hoje · 09h12</span></div></div>
+                      <div class="task"><span class="task__box"></span><div><b>Enviar comparativo AL-2108 / AL-1740</b><span style="color:var(--warning)">Hoje · até 15h</span></div></div>
+                      <div class="task"><span class="task__box"></span><div><b>Pedir carta de pré-aprovação</b><span>Até 25/10</span></div></div>
+                    </div>
+                  </section>
+
+                  <div class="risk"><svg class="icon icon--sm"><use href="#i-alert"/></svg><div><b>Pré-aprovação expira em 30/10</b><p>Se a proposta sair depois disso, o cliente perde a taxa travada. Priorizar visita e proposta nesta semana.</p></div></div>
+
+                  <section class="crm-panel">
+                    <div class="crm-panel__head"><div class="crm-panel__title">Origem e atribuição</div><svg class="icon icon--sm" style="color:var(--ink-3)"><use href="#i-link"/></svg></div>
+                    <div class="crm-panel__body" style="padding-top:5px;padding-bottom:5px">
+                      <dl style="margin:0">
+                        <div class="field-row"><dt>Primeiro toque</dt><dd>Portal ZAP<br><span style="color:var(--ink-3)">18/10 · 21h40</span></dd></div>
+                        <div class="field-row"><dt>Campanha</dt><dd>Aparecida em foco</dd></div>
+                        <div class="field-row"><dt>Último toque</dt><dd>WhatsApp · hoje</dd></div>
+                      </dl>
+                    </div>
+                  </section>
+                </div>
+
+              </div>
+
+              <div class="lead-summary">
+                <div><span class="eyebrow">Leitura para a visita</span><p>Beatriz prioriza luz natural e varanda; aceita reforma leve. O ponto de atenção é o prazo do financiamento, não o preço.</p></div>
+                <div><span>Objeção provável</span><b>Condomínio acima de R$ 480/mês</b></div>
+                <div><span>Próximo passo</span><b>Comparativo até 15h · visita sábado, 10h</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><p>O lead não é um formulário: é uma sequência de decisões. O consentimento e a origem ficam visíveis ao lado do orçamento.</p><span class="caption-index">02 / 04</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="c3">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">03 · Agenda de visitas</p>
+        <h2 class="board__title" id="c3">A semana tem endereço, hora e responsável.</h2>
+        <p class="board__desc">A agenda comercial cruza disponibilidade do cliente, do corretor e do imóvel. Visita pendente não entra na rota; confirmação é um fato registrado, não uma suposição.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="900">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Agenda</b> · 19–24 de outubro</span><span>1440 × 900 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen app crm-screen">
+          <aside class="app__rail">
+            <div class="rail__brand"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Gestão</small></div></div>
+            <div class="rail__org">
+              <span class="rail__org__avatar">IT</span>
+              <div><b>Iterlex Imóveis</b><span>Unidade Aparecida · matriz</span></div>
+              <svg class="icon icon--sm"><use href="#i-chevron-down"/></svg>
+            </div>
+            <nav class="rail__nav" aria-label="Navegação principal">
+              <div class="rail__label">Visão geral</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-grid"/></svg>Painel</a>
+              <a class="rail__link is-active" href="#"><svg class="icon"><use href="#i-calendar"/></svg>Minha agenda<span class="count">4</span></a>
+              <div class="rail__label">Operação</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-building"/></svg>Imóveis<span class="count">128</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-users"/></svg>Pessoas</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-file"/></svg>Contratos<span class="count">142</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-check-circle"/></svg>Vistorias<span class="count">6</span></a>
+              <div class="rail__label">Financeiro</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-receipt"/></svg>Cobranças</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Repasses<span class="count">14</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-refresh"/></svg>Conciliação</a>
+              <div class="rail__label">Relacionamento</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-message"/></svg>Atendimento<span class="count">7</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-target"/></svg>CRM<span class="count">36</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-megaphone"/></svg>Campanhas</a>
+              <div class="rail__label">Sistema</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-chart"/></svg>Relatórios</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-shield"/></svg>Equipe e permissões</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-database"/></svg>Auditoria</a>
+            </nav>
+            <div class="rail__foot">
+              <span class="avatar">MC</span>
+              <div><b>Marina Costa</b><span>Gestora · Aparecida</span></div>
+              <svg class="icon icon--sm"><use href="#i-logout"/></svg>
+            </div>
+          </aside>
+
+          <div class="app__body">
+            <header class="app__topbar">
+              <div class="crumbs">Relacionamento <span>/</span> <b>Agenda comercial</b></div>
+              <div class="topbar__search">
+                <div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar visita, lead ou imóvel" aria-label="Buscar na agenda"><kbd>⌘K</kbd></div>
+              </div>
+              <div class="topbar__actions">
+                <button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button>
+                <span class="topbar__divider"></span>
+                <button class="btn btn--quiet" type="button" style="height:30px;font-size:9.5px"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg>Rota</button>
+                <button class="btn btn--primary" type="button" style="height:30px;font-size:9.5px"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Nova visita</button>
+                <div class="topbar__user"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+              </div>
+            </header>
+
+            <div class="app__content">
+              <div class="page-head">
+                <div>
+                  <p class="eyebrow">CRM · Agenda comercial</p>
+                  <h3 class="was-h1">A semana em campo.</h3>
+                  <p class="sub">14 visitas · 3 confirmações pendentes · 4 corretores · 1 rota sugerida</p>
+                </div>
+                <div class="page-head__actions">
+                  <select class="select" aria-label="Corretor"><option>Todos os corretores</option><option>Camila Torres</option><option>Lucas Mendes</option></select>
+                  <button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-filter"/></svg>Filtros</button>
+                </div>
+              </div>
+
+              <div class="agenda-bar">
+                <div class="agenda-bar__nav"><i>‹</i><span>19–24 de outubro</span><i>›</i></div>
+                <button class="btn btn--quiet">Hoje</button>
+                <div class="agenda-bar__legend"><span><i></i>Confirmada</span><span><i class="w"></i>Pendente</span><span><i class="n"></i>Realizada</span></div>
+              </div>
+
+              <div class="agenda-wrap">
+                <div class="cal">
+                  <div class="cal__head">
+                    <div></div>
+                    <div>Seg <b>19</b></div>
+                    <div>Ter <b>20</b></div>
+                    <div>Qua <b>12</b></div>
+                    <div class="today">Qui <b>22</b></div>
+                    <div>Sex <b>23</b></div>
+                    <div>Sáb <b>24</b></div>
+                  </div>
+                  <div class="cal__body">
+                    <div class="cal__times"><span>9:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span><span>14:00</span><span>15:00</span><span>16:00</span><span>17:00</span><span>18:00</span></div>
+                    <div class="cal__day">
+                      <div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div>
+                      <div class="visit" style="top:58px;height:52px"><time>10:00</time><b>Sofia e Tiago</b><span>Casa · Santa Rita · LM</span></div>
+                      <div class="visit visit--done" style="top:348px;height:48px"><time>15:00</time><b>Eduardo Kim</b><span>Apto · Ponte Alta · AP</span></div>
+                    </div>
+                    <div class="cal__day">
+                      <div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div>
+                      <div class="visit visit--done" style="top:116px;height:48px"><time>11:00</time><b>Grupo Meridiano</b><span>Sala · Ponte Alta · CT</span></div>
+                      <div class="visit visit--done" style="top:435px;height:48px"><time>16:30</time><b>Clara Vasconcelos</b><span>Studio · Centro · AP</span></div>
+                    </div>
+                    <div class="cal__day">
+                      <div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div>
+                      <div class="visit visit--done" style="top:29px;height:48px"><time>9:30</time><b>Família Ferraz</b><span>Casa · Alto de Ponte Alta · LM</span></div>
+                      <div class="visit" style="top:290px;height:48px"><time>14:00</time><b>Lucas e Renata</b><span>Apto · Vila Samaha · CT</span></div>
+                    </div>
+                    <div class="cal__day cal__day--today">
+                      <div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div>
+                      <div class="visit visit--mine" style="top:0;height:52px"><time>9:00</time><b>Clara Vasconcelos</b><span>Studio · Centro · AP</span></div>
+                      <div class="visit visit--mine" style="top:145px;height:52px"><time>11:30</time><b>Grupo Meridiano</b><span>Sala · Ponte Alta · CT</span></div>
+                      <div class="visit visit--pending" style="top:290px;height:52px"><time>14:00</time><b>André e Nina</b><span>Apto · Vila Mariana · LM</span></div>
+                      <div class="visit visit--pending" style="top:435px;height:52px"><time>16:30</time><b>Paula Reis</b><span>Apto · Itaguaçu · CT</span></div>
+                    </div>
+                    <div class="cal__day">
+                      <div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div>
+                      <div class="visit" style="top:58px;height:52px"><time>10:00</time><b>Marina e Paulo</b><span>Cobertura · Itaguaçu · CT</span></div>
+                      <div class="visit" style="top:377px;height:52px"><time>15:30</time><b>Instituto Aurora</b><span>Casa comercial · V. Olímpia · LM</span></div>
+                    </div>
+                    <div class="cal__day">
+                      <div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div>
+                      <div class="visit" style="top:58px;height:52px"><time>10:00</time><b>Beatriz Almeida</b><span>Apto · Vila Samaha · CT</span></div>
+                      <div class="visit visit--pending" style="top:145px;height:52px"><time>11:30</time><b>Bruno Sato</b><span>Studio · Ponte Alta · AP</span></div>
+                    </div>
+                    <div class="nowline" style="top:251px"><span>13:20</span></div>
+                  </div>
+                </div>
+
+                <div class="agenda-side">
+                  <section class="route">
+                    <p class="eyebrow">Rota de hoje · 4 paradas</p>
+                    <h4 class="was-h3">Centro → Ponte Alta → Vila Mariana → Itaguaçu</h4>
+                    <div class="route__meta"><span>Saída 08h20</span><span>18,4 km</span><span>2h10 no trânsito</span></div>
+                    <div class="route__stops">
+                      <div class="route__stop"><time>09:00</time><div><b>Clara Vasconcelos</b><span>Studio Centro · 1Q · venda</span></div></div>
+                      <div class="route__stop"><time>11:30</time><div><b>Grupo Meridiano</b><span>Sala Ponte Alta · 280 m²</span></div></div>
+                      <div class="route__stop"><time>14:00</time><div><b>André e Nina</b><span>Apto Vila Mariana · aguardando</span></div></div>
+                      <div class="route__stop"><time>16:30</time><div><b>Paula Reis</b><span>Apto Itaguaçu · aguardando</span></div></div>
+                    </div>
+                    <div class="route__foot"><span>Só confirmadas entram na rota</span><button class="btn btn--on-dark" style="border-color:var(--brass)">Abrir rota</button></div>
+                  </section>
+
+                  <section class="crm-panel">
+                    <div class="crm-panel__head"><div><div class="crm-panel__title">Confirmações pendentes</div><div class="crm-panel__sub">Enviadas há 18h · sem resposta</div></div><span class="badge badge--warning">3</span></div>
+                    <div class="confirm">
+                      <div class="confirm__item"><div><b>André e Nina · 14h</b><span>Apto Vila Mariana · Lucas Mendes</span></div><button class="btn btn--quiet">Confirmar</button></div>
+                      <div class="confirm__item"><div><b>Paula Reis · 16h30</b><span>Apto Itaguaçu · Camila Torres</span></div><button class="btn btn--quiet">Confirmar</button></div>
+                      <div class="confirm__item"><div><b>Bruno Sato · sáb 11h30</b><span>Studio Ponte Alta · Ana Prado</span></div><button class="btn btn--quiet">Confirmar</button></div>
+                    </div>
+                  </section>
+
+                  <section class="crm-panel">
+                    <div class="crm-panel__head"><div><div class="crm-panel__title">Carga da equipe</div><div class="crm-panel__sub">Visitas na semana</div></div><span class="badge badge--neutral">14</span></div>
+                    <div class="load">
+                      <div class="load__item"><span class="avatar">CT</span><b>Camila</b><div class="load__bar"><i style="width:100%"></i></div><span>5</span></div>
+                      <div class="load__item"><span class="avatar">LM</span><b>Lucas</b><div class="load__bar"><i style="width:80%"></i></div><span>4</span></div>
+                      <div class="load__item"><span class="avatar">AP</span><b>Ana</b><div class="load__bar"><i style="width:60%"></i></div><span>3</span></div>
+                      <div class="load__item"><span class="avatar">BS</span><b>Bruno</b><div class="load__bar"><i style="width:40%"></i></div><span>2</span></div>
+                    </div>
+                  </section>
+
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><p>Quatro visitas hoje, três sem confirmação. A rota só considera as confirmadas — e o corretor vê o custo de cada deslocamento.</p><span class="caption-index">03 / 04</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="c4">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">04 · Campanhas e atribuição</p>
+        <h2 class="board__title" id="c4">De onde vêm os contratos — não apenas os cliques.</h2>
+        <p class="board__desc">Investimento, leads, visitas e contratos na mesma régua. A origem é gravada na qualificação e preservada até o contrato; o último clique não reescreve a história.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="900">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Campanhas</b> · outubro 2026</span><span>1440 × 900 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen app crm-screen">
+          <aside class="app__rail">
+            <div class="rail__brand"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Gestão</small></div></div>
+            <div class="rail__org">
+              <span class="rail__org__avatar">IT</span>
+              <div><b>Iterlex Imóveis</b><span>Unidade Aparecida · matriz</span></div>
+              <svg class="icon icon--sm"><use href="#i-chevron-down"/></svg>
+            </div>
+            <nav class="rail__nav" aria-label="Navegação principal">
+              <div class="rail__label">Visão geral</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-grid"/></svg>Painel</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-calendar"/></svg>Minha agenda<span class="count">4</span></a>
+              <div class="rail__label">Operação</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-building"/></svg>Imóveis<span class="count">128</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-users"/></svg>Pessoas</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-file"/></svg>Contratos<span class="count">142</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-check-circle"/></svg>Vistorias<span class="count">6</span></a>
+              <div class="rail__label">Financeiro</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-receipt"/></svg>Cobranças</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Repasses<span class="count">14</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-refresh"/></svg>Conciliação</a>
+              <div class="rail__label">Relacionamento</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-message"/></svg>Atendimento<span class="count">7</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-target"/></svg>CRM<span class="count">36</span></a>
+              <a class="rail__link is-active" href="#"><svg class="icon"><use href="#i-megaphone"/></svg>Campanhas</a>
+              <div class="rail__label">Sistema</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-chart"/></svg>Relatórios</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-shield"/></svg>Equipe e permissões</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-database"/></svg>Auditoria</a>
+            </nav>
+            <div class="rail__foot">
+              <span class="avatar">MC</span>
+              <div><b>Marina Costa</b><span>Gestora · Aparecida</span></div>
+              <svg class="icon icon--sm"><use href="#i-logout"/></svg>
+            </div>
+          </aside>
+
+          <div class="app__body">
+            <header class="app__topbar">
+              <div class="crumbs">Relacionamento <span>/</span> <b>Marketing · Campanhas</b></div>
+              <div class="topbar__search">
+                <div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar campanha ou origem" aria-label="Buscar campanha"><kbd>⌘K</kbd></div>
+              </div>
+              <div class="topbar__actions">
+                <button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button>
+                <span class="topbar__divider"></span>
+                <button class="btn btn--quiet" type="button" style="height:30px;font-size:9.5px"><svg class="icon icon--sm"><use href="#i-download"/></svg>Exportar</button>
+                <button class="btn btn--primary" type="button" style="height:30px;font-size:9.5px"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Nova campanha</button>
+              </div>
+            </header>
+
+            <div class="app__content">
+              <div class="page-head">
+                <div>
+                  <p class="eyebrow">CRM · Marketing e aquisição</p>
+                  <h3 class="was-h1">De onde vêm os contratos.</h3>
+                  <p class="sub">Outubro de 2026 · atribuição de primeiro toque qualificado · dados até 21/10</p>
+                </div>
+                <div class="page-head__actions">
+                  <select class="select" aria-label="Período"><option>Outubro 2026</option><option>Setembro 2026</option><option>Últimos 90 dias</option></select>
+                  <button class="btn btn--quiet"><svg class="icon icon--sm"><use href="#i-filter"/></svg>Filtros</button>
+                </div>
+              </div>
+
+              <div class="grid-4 camp-metrics">
+                <div class="metric"><div class="metric__top"><span class="metric__label">Mídia investida</span><svg class="icon icon--sm metric__icon"><use href="#i-dollar"/></svg></div><div class="metric__value">R$ 3.100</div><div class="metric__bottom"><span>82% do orçamento</span></div><div class="metric__bar" style="--p:82%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Leads qualificados</span><svg class="icon icon--sm metric__icon"><use href="#i-target"/></svg></div><div class="metric__value">52</div><div class="metric__bottom"><span class="metric__delta metric__delta--up">25,2%</span><span>de 206 contatos</span></div><div class="metric__bar" style="--p:25%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Custo por visita</span><svg class="icon icon--sm metric__icon"><use href="#i-calendar"/></svg></div><div class="metric__value">R$ 91</div><div class="metric__bottom"><span class="metric__delta metric__delta--up">−8%</span><span>meta ≤ R$ 120</span></div><div class="metric__bar" style="--p:76%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Contratos · CAC</span><svg class="icon icon--sm metric__icon"><use href="#i-file"/></svg></div><div class="metric__value">4 <small>· R$ 775</small></div><div class="metric__bottom"><span>CAC de mídia por contrato</span></div><div class="metric__bar" style="--p:66%"></div></div>
+              </div>
+
+              <div class="camp-grid">
+                <section class="panel">
+                  <div class="panel__head"><div><div class="panel__title">Campanhas ativas</div><div class="panel__sub">Investimento, volume e resultado por origem</div></div><a class="panel__link" href="#">Ver todas <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                  <table class="admin-table camp-table">
+                    <thead><tr><th>Campanha</th><th>Investimento</th><th class="num">Leads</th><th class="num">Visitas</th><th class="num">Propostas</th><th class="num">Contratos</th><th>Status</th></tr></thead>
+                    <tbody>
+                      <tr><td class="camp-name"><b>Aparecida em foco</b><span>Meta Ads · sempre ativa</span></td><td class="spend"><b>R$ 1.200</b><div class="spend__bar"><i style="width:82%"></i></div><span style="font-size:7px;color:var(--ink-3)">80% de R$ 1.500</span></td><td class="num">68</td><td class="num">9</td><td class="num">3</td><td class="num strong">1</td><td><span class="badge badge--success">Ativa</span></td></tr>
+                      <tr><td class="camp-name"><b>Portais ZAP + VivaReal</b><span>Portais · always-on</span></td><td class="spend"><b>R$ 1.100</b><div class="spend__bar"><i style="width:100%"></i></div><span style="font-size:7px;color:var(--ink-3)">orçamento integral</span></td><td class="num">54</td><td class="num">11</td><td class="num">4</td><td class="num strong">1</td><td><span class="badge badge--success">Ativa</span></td></tr>
+                      <tr><td class="camp-name"><b>Google · bairros de Aparecida</b><span>Search · 78% consumido</span></td><td class="spend"><b>R$ 620</b><div class="spend__bar"><i class="warn" style="width:78%"></i></div><span style="font-size:7px;color:var(--warning)">ritmo acima do previsto</span></td><td class="num">32</td><td class="num">5</td><td class="num">2</td><td class="num strong">1</td><td><span class="badge badge--warning">Atenção</span></td></tr>
+                      <tr><td class="camp-name"><b>Indicação · clientes</b><span>Orgânico · relacionamento</span></td><td class="spend"><b>R$ 0</b><div class="spend__bar"><i style="width:0"></i></div><span style="font-size:7px;color:var(--ink-3)">sem mídia</span></td><td class="num">18</td><td class="num">5</td><td class="num">2</td><td class="num strong">1</td><td><span class="badge badge--success">Ativa</span></td></tr>
+                      <tr><td class="camp-name"><b>Newsletter Herança</b><span>E-mail · base própria</span></td><td class="spend"><b>R$ 180</b><div class="spend__bar"><i style="width:45%"></i></div><span style="font-size:7px;color:var(--ink-3)">45% do previsto</span></td><td class="num">12</td><td class="num">1</td><td class="num">0</td><td class="num strong">0</td><td><span class="badge badge--neutral">Teste</span></td></tr>
+                      <tr><td class="camp-name"><b>Instagram orgânico</b><span>Social · conteúdo editorial</span></td><td class="spend"><b>R$ 0</b><div class="spend__bar"><i style="width:0"></i></div><span style="font-size:7px;color:var(--ink-3)">sem mídia</span></td><td class="num">22</td><td class="num">3</td><td class="num">1</td><td class="num strong">0</td><td><span class="badge badge--success">Ativa</span></td></tr>
+                    </tbody>
+                  </table>
+                  <div class="camp-total"><span>Total</span><b>R$ 3.100</b><span>·</span><b>206 leads</b><span>·</span><b>34 visitas</b><span>·</span><b>12 propostas</b><span>·</span><b>4 contratos</b></div>
+                </section>
+
+                <div class="lead-stack">
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Funil de aquisição</div><div class="panel__sub">Contatos até contrato · outubro</div></div><span class="badge badge--outline">1,9%</span></div>
+                    <div class="funnel">
+                      <div class="funnel__row"><span>Contatos</span><div class="funnel__track"><i style="width:100%"></i></div><b>206</b></div>
+                      <div class="funnel__row"><span>Qualificados</span><div class="funnel__track"><i style="width:25%"></i></div><b>52</b></div>
+                      <div class="funnel__row"><span>Visitas</span><div class="funnel__track"><i style="width:17%"></i></div><b>34</b></div>
+                      <div class="funnel__row"><span>Propostas</span><div class="funnel__track"><i style="width:5.8%"></i></div><b>12</b></div>
+                      <div class="funnel__row"><span>Contratos</span><div class="funnel__track"><i style="width:1.9%"></i></div><b>4</b></div>
+                      <div class="funnel__conv"><span>Contato → qualificado 25,2%</span><span>Visita → proposta 35,3%</span></div>
+                    </div>
+                  </section>
+
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Origem dos contatos</div><div class="panel__sub">Primeiro toque qualificado</div></div></div>
+                    <div class="sources">
+                      <div class="source"><span>Portais</span><div class="source__track"><i style="width:100%"></i></div><b>34%</b></div>
+                      <div class="source"><span>Meta Ads</span><div class="source__track"><i style="width:82%"></i></div><b>28%</b></div>
+                      <div class="source"><span>Google</span><div class="source__track"><i class="b" style="width:47%"></i></div><b>16%</b></div>
+                      <div class="source"><span>Indicação</span><div class="source__track"><i class="b" style="width:35%"></i></div><b>12%</b></div>
+                      <div class="source"><span>Site</span><div class="source__track"><i style="width:29%"></i></div><b>10%</b></div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+
+              <div class="camp-bottom">
+                <div class="rule">
+                  <span class="rule__mark" aria-hidden="true">1º</span>
+                  <div><b>Atribuição de primeiro toque qualificado</b><p>A origem é gravada quando o lead é qualificado e não é sobrescrita pelo último clique. Visitas, propostas e contratos herdam a mesma origem — inclusive quando o fechamento acontece meses depois.</p><div class="rule__tags"><span class="badge badge--outline">UTM preservada</span><span class="badge badge--outline">Sem duplicidade</span><span class="badge badge--outline">Consentimento registrado</span></div></div>
+                </div>
+                <div class="panel"><div class="panel__head" style="padding:8px 11px"><div class="panel__title" style="font-size:10px">Ritmo de mídia</div><span class="badge badge--warning">Revisar</span></div>
+                  <div class="budget">
+                    <div class="budget__top"><span>Google · bairros de Aparecida</span><b>78% no dia 18</b></div>
+                    <div class="budget__bar"><i style="width:78%"></i></div>
+                    <p>Projeção de 134% até o fim do mês. Ajuste sugerido: teto de R$ 800 ou R$ 140 por dia.</p>
+                    <button class="btn btn--quiet" style="height:25px;font-size:8px;margin-top:6px">Revisar orçamento</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><p>Investimento e contrato na mesma régua. A origem sobrevive ao último clique, e o ritmo de mídia é ajustado antes de estourar o mês.</p><span class="caption-index">04 / 04</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="notes" aria-label="Decisões da frente 06">
+    <div class="note"><span class="note__mark">01</span><div><h3>Um lead, um dono</h3><p>A carteira é explícita. Troca de corretor exige justificativa e deixa rastro; o histórico não recomeça.</p></div></div>
+    <div class="note"><span class="note__mark">02</span><div><h3>Consentimento é dado, não checkbox</h3><p>Origem, finalidade e data ficam no registro. Revogação no portal reflete no CRM e interrompe campanhas.</p></div></div>
+    <div class="note"><span class="note__mark">03</span><div><h3>Marketing mede contrato</h3><p>A atribuição é do primeiro toque qualificado, não do último clique. Sem crédito duplicado e sem reescrever a origem.</p></div></div>
+  </section>
+</main>
+
+<footer class="review-footer">
+  <span>iMoview · CRM e marketing · Conceito sujeito a aprovação</span>
+  <div style="display:flex;gap:24px;flex-wrap:wrap">
+    <a href="05-app.html"><svg class="icon icon--sm" style="transform:rotate(180deg)"><use href="#i-arrow-right"/></svg><span><span class="dir">Frente anterior</span>05 · App e PWA</span></a>
+    <a href="07-arquitetura.html"><span><span class="dir">Próxima frente</span>07 · Arquitetura</span><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
+  </div>
+</footer>
+
+<script src="assets/icons.js"></script>
+<script src="assets/canvas.js"></script>
+<script src="assets/tenant-core.js"></script>
+<script src="assets/tenant.js"></script>
+</body>
+</html>

@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="02/12/2026 12:19 (Brasília), GitHub Pages, commit 2941d8d">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("present") === "1") document.documentElement.classList.add("is-presenting");
+  if (params.get("embed") === "1") document.documentElement.classList.add("tenant-embed");
+})();
+</script>
+
+<link rel="icon" href="assets/favicon.svg?v=20261201" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=20261201" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="favicon.ico?v=20261201">
+<link rel="apple-touch-icon" href="assets/favicon-180.png?v=20261201">
+<title>07 · Arquitetura e pacotes — iMoview</title>
+<meta name="description" content="Frente 07 do dossiê iMoview: mapa de camadas, isolamento multi-tenant, modelo de dados e hipótese de pacotes comerciais.">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/canvas.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/tenant.css">
+<style>
+  /* ---------- Prancha técnica ---------- */
+  .plate { width: 1440px; height: 900px; background: var(--base); color: var(--ink); font-family: var(--font-text); display: flex; flex-direction: column; }
+  .plate__top { flex: 0 0 64px; height: 64px; background: var(--deep); color: var(--deep-ink); display: flex; align-items: center; gap: 22px; padding: 0 30px; border-bottom: 1px solid var(--brass); }
+  .plate__brand { display: flex; align-items: center; gap: 10px; }
+  .plate__mark { width: 25px; height: 25px; border: 1px solid var(--brass); display: grid; place-items: center; font-family: var(--font-display); font-size: 13px; color: var(--brass-soft); }
+  .plate__brand b { font-family: var(--font-display); font-size: 15px; font-weight: 500; letter-spacing: .04em; }
+  .plate__brand span { font-size: 7px; letter-spacing: .15em; text-transform: uppercase; color: var(--deep-muted); display: block; margin-top: 1px; }
+  .plate__crumb { font-size: 8px; letter-spacing: .12em; text-transform: uppercase; color: var(--deep-muted); }
+  .plate__crumb b { color: var(--brass-soft); font-weight: 550; }
+  .plate__stamp { margin-left: auto; font-size: 7.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--brass-soft); display: flex; align-items: center; gap: 7px; }
+  .plate__stamp i { width: 5px; height: 5px; background: var(--brass); border-radius: 50%; }
+
+  .plate__body { flex: 1; min-height: 0; display: grid; grid-template-columns: 180px minmax(0, 1fr) 268px; gap: 26px; padding: 22px 30px 18px; }
+  .plate__nav { border-right: 1px solid var(--line); padding-right: 20px; display: flex; flex-direction: column; }
+  .plate__num { font-family: var(--font-display); font-size: 44px; line-height: .8; font-weight: 330; color: var(--brass); letter-spacing: -.04em; }
+  .plate__nav-label { font-size: 7px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-top: 10px; }
+  .plate__nav .plate__nav-title { font-family: var(--font-display); font-size: 17px; line-height: 1.05; letter-spacing: -.02em; font-weight: 450; margin-top: 6px; color: var(--ink); }
+  .plate__nav p { font-size: 8.5px; color: var(--ink-3); line-height: 1.5; margin-top: 8px; }
+  .plate__nav-list { margin-top: 18px; border-top: 1px solid var(--line); }
+  .plate__nav-list a { display: grid; grid-template-columns: 18px 1fr; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 8px; color: var(--ink-3); line-height: 1.35; }
+  .plate__nav-list a b { color: var(--brass); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .plate__nav-list a.is-active { color: var(--ink); }
+  .plate__nav-list a.is-active b { color: var(--accent); }
+  .plate__nav-foot { margin-top: auto; padding-top: 12px; font-size: 7px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); line-height: 1.6; }
+
+  .plate__main { min-width: 0; }
+  .plate__eyebrow { font-size: 7.5px; letter-spacing: .15em; text-transform: uppercase; color: var(--brass); font-weight: 600; }
+  .plate__title { font-family: var(--font-display); font-size: 29px; line-height: 1.02; letter-spacing: -.032em; font-weight: 380; margin-top: 6px; max-width: 24ch; }
+  .plate__lede { font-size: 9.5px; line-height: 1.55; color: var(--ink-3); max-width: 74ch; margin-top: 7px; }
+
+  .plate__side { border-left: 1px solid var(--line); padding-left: 20px; display: flex; flex-direction: column; gap: 15px; }
+  .side-block { border-top: 1px solid var(--line-strong); padding-top: 9px; }
+  .side-block:first-child { border-top: 0; padding-top: 0; }
+  .side-block .was-h3 { font-size: 7.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+  .side-item { display: grid; grid-template-columns: 16px 1fr; gap: 7px; margin-top: 9px; }
+  .side-item > span { font-family: var(--font-display); font-size: 11px; color: var(--brass); line-height: 1.1; }
+  .side-item b { display: block; font-size: 8.5px; font-weight: 600; line-height: 1.3; }
+  .side-item p { font-size: 7.8px; color: var(--ink-3); line-height: 1.45; margin-top: 2px; }
+  .side-note { margin-top: auto; background: var(--deep); color: var(--deep-ink); padding: 11px 12px; }
+  .side-note .eyebrow { color: var(--brass-soft); font-size: 7px; }
+  .side-note b { display: block; font-family: var(--font-display); font-size: 13px; line-height: 1.1; margin-top: 4px; }
+  .side-note p { font-size: 7.8px; line-height: 1.45; color: var(--deep-muted); margin-top: 4px; }
+
+  .plate__foot { flex: 0 0 36px; height: 36px; border-top: 1px solid var(--line); margin: 0 30px; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 7px; letter-spacing: .11em; text-transform: uppercase; color: var(--ink-3); }
+  .plate__foot b { color: var(--ink-2); font-weight: 600; }
+
+  /* ---------- Prancha 01 — camadas ---------- */
+  .layers { margin-top: 17px; }
+  .layer { display: grid; grid-template-columns: 36px 138px minmax(0, 1fr) 96px; gap: 10px; align-items: center; height: 66px; background: var(--surface); border: 1px solid var(--line); padding: 0 12px; }
+  .layer + .layer { margin-top: 5px; }
+  .layer--focus { background: color-mix(in srgb, var(--brass-soft) 34%, var(--surface)); border-color: var(--brass); }
+  .layer__id { font-size: 7px; letter-spacing: .12em; color: var(--brass); font-weight: 600; }
+  .layer__name { font-family: var(--font-display); font-size: 14px; font-weight: 450; line-height: 1.05; }
+  .layer__chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .layer__chip { font-size: 8px; line-height: 1; padding: 4px 6px; border: 1px solid var(--line); background: var(--base); white-space: nowrap; }
+  .layer--focus .layer__chip { background: var(--surface); border-color: color-mix(in srgb, var(--brass) 26%, var(--line)); }
+  .layer__note { font-size: 6.8px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); text-align: right; line-height: 1.35; }
+  .layer-legend { display: flex; gap: 16px; align-items: center; margin-top: 9px; font-size: 7.5px; color: var(--ink-3); }
+  .layer-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .layer-legend i { width: 9px; height: 9px; border: 1px solid var(--line); background: var(--surface); display: inline-block; }
+  .layer-legend i.focus { border-color: var(--brass); background: var(--brass-soft); }
+  .layer-caption { margin-top: 7px; font-size: 8px; color: var(--ink-3); line-height: 1.45; border-top: 1px solid var(--line); padding-top: 7px; }
+  .contract { margin-top: 12px; border: 1px solid var(--line); background: var(--surface); }
+  .contract__head { display: flex; justify-content: space-between; gap: 12px; padding: 6px 10px; border-bottom: 1px solid var(--line); font-size: 6.8px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .contract__head b { color: var(--accent); font-weight: 600; }
+  .contract__body { display: grid; grid-template-columns: 286px minmax(0, 1fr); }
+  .contract__code { padding: 9px 12px; border-right: 1px solid var(--line); }
+  .contract__code b { display: block; font-family: var(--font-display); font-size: 12px; font-weight: 480; letter-spacing: -.01em; }
+  .contract__code span { display: block; font-size: 7px; color: var(--ink-3); margin-top: 4px; line-height: 1.45; }
+  .contract__meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .contract__meta div { padding: 9px 10px; border-left: 1px solid var(--line); }
+  .contract__meta div:first-child { border-left: 0; }
+  .contract__meta span { display: block; font-size: 6.4px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
+  .contract__meta b { display: block; font-size: 7.8px; font-weight: 600; margin-top: 3px; line-height: 1.3; }
+
+  /* ---------- Prancha 02 — confiança ---------- */
+  .enforce { margin-top: 14px; border: 1px solid var(--line); background: var(--surface); }
+  .enforce__step { display: grid; grid-template-columns: 30px 152px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 12px; border-top: 1px solid var(--line); }
+  .enforce__step:first-child { border-top: 0; }
+  .enforce__num { width: 23px; height: 23px; border: 1px solid var(--brass); display: grid; place-items: center; font-family: var(--font-display); font-size: 10px; color: var(--brass); }
+  .enforce__step b { font-size: 9.5px; font-weight: 650; }
+  .enforce__step p { font-size: 8px; line-height: 1.4; color: var(--ink-3); }
+  .enforce__step code { font-family: var(--font-text); font-size: 7.5px; color: var(--accent); border: 1px solid var(--line); background: var(--base); padding: 3px 5px; white-space: nowrap; }
+  .matrix-wrap { margin-top: 14px; }
+  .matrix-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 5px; }
+  .matrix-head .was-h3 { font-size: 8px; letter-spacing: .13em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+  .matrix-head span { font-size: 7px; color: var(--ink-3); }
+  .matrix { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); }
+  .matrix th, .matrix td { border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); padding: 4px 5px; font-size: 7.4px; text-align: center; }
+  .matrix th:first-child, .matrix td:first-child { border-left: 0; text-align: left; }
+  .matrix thead th { font-size: 6.8px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); font-weight: 550; height: 22px; }
+  .matrix tbody th { font-weight: 550; font-size: 7.6px; color: var(--ink-2); }
+  .matrix tbody tr:last-child th, .matrix tbody tr:last-child td { border-bottom: 0; }
+  .dot-full { color: var(--accent); font-size: 9px; }
+  .dot-part { color: var(--brass); font-size: 9px; }
+  .dot-none { color: var(--line-strong); font-size: 9px; }
+  .matrix-legend { display: flex; gap: 13px; margin-top: 5px; font-size: 7px; color: var(--ink-3); }
+  .lgpd { display: flex; align-items: center; gap: 0; border: 1px solid var(--line); background: var(--surface); margin-top: 11px; }
+  .lgpd__step { flex: 1; padding: 7px 8px; border-left: 1px solid var(--line); }
+  .lgpd__step:first-child { border-left: 0; }
+  .lgpd__step b { display: block; font-size: 7.6px; font-weight: 600; }
+  .lgpd__step span { display: block; font-size: 6.6px; color: var(--ink-3); margin-top: 1px; }
+  .audit { margin-top: 10px; border: 1px solid var(--line); background: var(--surface); }
+  .audit__head { padding: 6px 9px; border-bottom: 1px solid var(--line); font-size: 6.8px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .audit__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .audit__case { padding: 7px 9px 8px; border-left: 1px solid var(--line); }
+  .audit__case:first-child { border-left: 0; }
+  .audit__case span { display: block; font-size: 6.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
+  .audit__case b { display: block; font-size: 7.8px; font-weight: 600; margin-top: 2px; line-height: 1.3; }
+  .audit__case em { display: block; font-style: normal; font-size: 7px; color: var(--accent); margin-top: 2px; }
+  .audit__case em.deny { color: var(--danger); }
+
+  /* ---------- Prancha 03 — modelo de dados ---------- */
+  .er-wrap { margin-top: 10px; border: 1px solid var(--line); background: var(--surface); padding: 8px 10px 6px; }
+  .er-wrap svg { display: block; width: 100%; height: auto; }
+  .er-note { display: flex; align-items: flex-start; gap: 10px; margin-top: 8px; border-top: 1px solid var(--line); padding-top: 7px; font-size: 7.8px; color: var(--ink-3); line-height: 1.45; }
+  .er-note b { color: var(--ink-2); font-weight: 600; }
+  .lifecycle { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); background: var(--surface); margin-top: 9px; }
+  .lifecycle__row { display: flex; align-items: center; gap: 6px; padding: 7px 9px; border-left: 1px solid var(--line); flex-wrap: wrap; }
+  .lifecycle__row:first-child { border-left: 0; }
+  .lifecycle__row > span { font-size: 6.6px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); margin-right: 2px; }
+  .lifecycle__row b { font-size: 7.4px; font-weight: 600; }
+  .lifecycle__row i { font-style: normal; color: var(--brass); font-size: 8px; }
+
+  /* ---------- Prancha 04 — pacotes ---------- */
+  .packages { display: grid; grid-template-columns: 1.02fr 1.1fr .88fr; gap: 8px; margin-top: 14px; }
+  .pkg { background: var(--surface); border: 1px solid var(--line); padding: 13px 13px 11px; display: flex; flex-direction: column; min-height: 306px; }
+  .pkg--focus { background: var(--deep); border-color: var(--brass); color: var(--deep-ink); }
+  .pkg__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .pkg__name { font-family: var(--font-display); font-size: 19px; font-weight: 420; letter-spacing: -.02em; }
+  .pkg--focus .pkg__name { color: var(--deep-ink); }
+  .pkg__badge { font-size: 6.5px; letter-spacing: .11em; text-transform: uppercase; padding: 3px 5px; border: 1px solid var(--line); color: var(--ink-3); white-space: nowrap; }
+  .pkg--focus .pkg__badge { border-color: var(--brass); color: var(--brass-soft); }
+  .pkg__for { font-size: 8px; color: var(--ink-3); line-height: 1.4; margin-top: 3px; min-height: 23px; }
+  .pkg--focus .pkg__for { color: var(--deep-muted); }
+  .pkg__price { margin-top: 12px; padding-top: 9px; border-top: 1px solid var(--line); }
+  .pkg--focus .pkg__price { border-top-color: var(--deep-line); }
+  .pkg__price b { display: block; font-family: var(--font-display); font-size: 15px; font-weight: 430; }
+  .pkg__price span { display: block; font-size: 7px; color: var(--ink-3); margin-top: 2px; }
+  .pkg--focus .pkg__price span { color: var(--deep-muted); }
+  .pkg__list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 5px; }
+  .pkg__list li { display: grid; grid-template-columns: 9px 1fr; gap: 5px; font-size: 7.8px; line-height: 1.35; color: var(--ink-2); }
+  .pkg--focus .pkg__list li { color: var(--deep-ink); }
+  .pkg__list li::before { content: "—"; color: var(--brass); font-size: 8px; line-height: 1.35; }
+  .pkg__foot { margin-top: auto; padding-top: 9px; border-top: 1px solid var(--line); font-size: 7px; color: var(--ink-3); line-height: 1.4; }
+  .pkg--focus .pkg__foot { border-top-color: var(--deep-line); color: var(--deep-muted); }
+  .phases { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); background: var(--surface); margin-top: 10px; }
+  .phase { padding: 9px 10px 8px; border-left: 1px solid var(--line); min-height: 110px; }
+  .phase:first-child { border-left: 0; }
+  .phase__num { font-family: var(--font-display); font-size: 16px; color: var(--brass); line-height: 1; }
+  .phase__week { font-size: 6.8px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-top: 5px; }
+  .phase b { display: block; font-size: 8.5px; font-weight: 600; margin-top: 3px; }
+  .phase p { font-size: 7.4px; line-height: 1.4; color: var(--ink-3); margin-top: 3px; }
+  .pkg-note { margin-top: 8px; font-size: 7.5px; color: var(--ink-3); line-height: 1.45; }
+  .pkg-matrix { margin-top: 9px; border: 1px solid var(--line); background: var(--surface); }
+  .pkg-matrix table { width: 100%; border-collapse: collapse; }
+  .pkg-matrix caption { caption-side: top; text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); font-size: 6.6px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .pkg-matrix th, .pkg-matrix td { padding: 4px 8px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); font-size: 7.2px; text-align: center; }
+  .pkg-matrix th:first-child, .pkg-matrix td:first-child { border-left: 0; text-align: left; }
+  .pkg-matrix thead th { font-size: 6.4px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 550; }
+  .pkg-matrix tbody tr:last-child th, .pkg-matrix tbody tr:last-child td { border-bottom: 0; }
+  .pkg-matrix tbody th { font-weight: 500; color: var(--ink-2); }
+  .pkg-matrix .yes { color: var(--accent); font-size: 8px; }
+  .pkg-matrix .no { color: var(--line-strong); font-size: 8px; }
+  .pkg-matrix .part { color: var(--brass); font-size: 8px; }
+</style>
+<script>
+(function () {
+  var icon = document.createElement("link");
+  icon.rel = "icon";
+  icon.type = "image/svg+xml";
+  icon.href = "assets/favicon.svg?v=" + Date.now();
+  document.head.appendChild(icon);
+})();
+</script>
+</head>
+<body class="review-body">
+<header class="reviewbar">
+  <div class="reviewbar__inner">
+    <a class="reviewbar__brand" href="index.html">
+      <span class="reviewbar__wordmark">iMoview</span>
+      <span class="reviewbar__sub">Design review · Fase 0</span>
+    </a>
+    <nav class="reviewbar__nav" aria-label="Frentes do ecossistema">
+      <a href="index.html"><span class="idx">00</span> Visão geral</a>
+      <a href="01-site.html"><span class="idx">01</span> Site</a>
+      <a href="02-gestao.html"><span class="idx">02</span> Gestão</a>
+      <a href="03-locacao-financeiro.html"><span class="idx">03</span> Locação · Financeiro</a>
+      <a href="04-portal.html"><span class="idx">04</span> Portal</a>
+      <a href="05-app.html"><span class="idx">05</span> App · PWA</a>
+      <a href="06-crm.html"><span class="idx">06</span> CRM</a>
+      <a href="07-arquitetura.html" aria-current="page"><span class="idx">07</span> Arquitetura</a>
+    </nav>
+    <div class="reviewbar__status"><span class="dot"></span> Em aprovação</div>
+  </div>
+</header>
+
+<main class="review-main">
+  <header class="front-head">
+    <div class="front-head__index">07</div>
+    <div>
+      <p class="eyebrow eyebrow--on-dark" style="color:var(--brass-soft)">Frente 07 · Arquitetura e pacotes</p>
+      <h1 class="front-head__title">A arquitetura é a promessa que as telas fazem.</h1>
+      <p class="front-head__lede">Multi-imobiliária, módulos contratáveis e uma fonte de verdade por agregado. O desenho separa o que pode ser vendido por partes do que precisa permanecer indivisível: isolamento, permissão, auditoria e dinheiro confirmado.</p>
+    </div>
+    <div class="front-head__meta">
+      <span class="stamp"><span class="dot"></span> Conceito · 4 pranchas</span>
+      <dl><dt>Superfície</dt><dd>Sistema e decisão</dd></dl>
+      <dl><dt>Formato</dt><dd>1440 × 900</dd></dl>
+      <dl><dt>Foco</dt><dd>Contratos + isolamento</dd></dl>
+    </div>
+  </header>
+
+  <section class="board" aria-labelledby="a1">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">01 · Mapa de camadas</p>
+        <h2 class="board__title" id="a1">Módulos separados por contrato, não por banco.</h2>
+        <p class="board__desc">Cada camada conhece apenas o contrato da seguinte. O domínio é o centro de gravidade; a experiência não acessa dados, e integrações externas nunca entram pela porta dos fundos.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="900">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Prancha 01</b> · mapa de camadas</span><span>1440 × 900 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen plate">
+          <header class="plate__top">
+            <div class="plate__brand"><span class="plate__mark">I</span><div><b>iMoview</b><span>Dossiê técnico</span></div></div>
+            <div class="plate__crumb">Fase 0 <b>/</b> Arquitetura <b>/</b> 01 — Camadas</div>
+            <div class="plate__stamp"><i></i>Decisão pendente de aceite</div>
+          </header>
+          <div class="plate__body">
+            <aside class="plate__nav">
+              <div class="plate__num">01</div>
+              <div class="plate__nav-label">Prancha 01 / 04</div>
+              <p class="plate__nav-title">Mapa de camadas</p>
+              <p>O caminho de uma requisição e o lugar de cada decisão.</p>
+              <nav class="plate__nav-list" aria-label="Pranchas da frente 07">
+                <a class="is-active" href="#a1"><b>01</b><span>Camadas e contratos</span></a>
+                <a href="#a2"><b>02</b><span>Fronteira de confiança</span></a>
+                <a href="#a3"><b>03</b><span>Modelo de dados</span></a>
+                <a href="#a4"><b>04</b><span>Pacotes e implantação</span></a>
+              </nav>
+              <div class="plate__nav-foot">Heritage Ledger<br>Arquitetura modular<br>Outubro de 2026</div>
+            </aside>
+
+            <div class="plate__main">
+              <p class="plate__eyebrow">Leitura de cima para baixo</p>
+              <h3 class="plate__title was-h1">Seis camadas, uma direção de dependência.</h3>
+              <p class="plate__lede">A experiência orquestra; a borda contrata; o domínio decide; a plataforma sustenta; os dados guardam; as integrações traduzem. Nenhuma camada salta a anterior.</p>
+
+              <div class="layers">
+                <div class="layer">
+                  <span class="layer__id">L5</span>
+                  <span class="layer__name">Experiência</span>
+                  <div class="layer__chips"><span class="layer__chip">Site público</span><span class="layer__chip">Portal do cliente</span><span class="layer__chip">App · PWA</span><span class="layer__chip">Gestão</span><span class="layer__chip">CRM</span></div>
+                  <span class="layer__note">canais<br>e jornadas</span>
+                </div>
+                <div class="layer">
+                  <span class="layer__id">L4</span>
+                  <span class="layer__name">Borda</span>
+                  <div class="layer__chips"><span class="layer__chip">API contracts</span><span class="layer__chip">Sessão</span><span class="layer__chip">Tenant resolver</span><span class="layer__chip">Política</span><span class="layer__chip">Idempotência</span></div>
+                  <span class="layer__note">contratos<br>versionados</span>
+                </div>
+                <div class="layer layer--focus">
+                  <span class="layer__id">L3</span>
+                  <span class="layer__name">Domínio</span>
+                  <div class="layer__chips"><span class="layer__chip">Imóveis</span><span class="layer__chip">Pessoas</span><span class="layer__chip">Locação</span><span class="layer__chip">Financeiro</span><span class="layer__chip">Manutenção</span><span class="layer__chip">CRM</span></div>
+                  <span class="layer__note">regras e<br>invariantes</span>
+                </div>
+                <div class="layer">
+                  <span class="layer__id">L2</span>
+                  <span class="layer__name">Plataforma</span>
+                  <div class="layer__chips"><span class="layer__chip">Identidade</span><span class="layer__chip">Documentos</span><span class="layer__chip">Eventos</span><span class="layer__chip">Auditoria</span><span class="layer__chip">Busca</span><span class="layer__chip">Jobs</span></div>
+                  <span class="layer__note">serviços<br>transversais</span>
+                </div>
+                <div class="layer">
+                  <span class="layer__id">L1</span>
+                  <span class="layer__name">Dados</span>
+                  <div class="layer__chips"><span class="layer__chip">Núcleo relacional</span><span class="layer__chip">Objetos</span><span class="layer__chip">Modelos de leitura</span></div>
+                  <span class="layer__note">fonte única<br>por agregado</span>
+                </div>
+                <div class="layer">
+                  <span class="layer__id">L0</span>
+                  <span class="layer__name">Integrações</span>
+                  <div class="layer__chips"><span class="layer__chip">Gateways</span><span class="layer__chip">Portais</span><span class="layer__chip">WhatsApp · e-mail</span><span class="layer__chip">Assinatura</span><span class="layer__chip">Contabilidade</span></div>
+                  <span class="layer__note">contratos<br>externos</span>
+                </div>
+              </div>
+              <div class="layer-legend"><span><i></i>Camada estável</span><span><i class="focus"></i>Foco desta prancha</span><span>Dependência: ↓</span></div>
+              <p class="layer-caption"><b style="color:var(--ink-2)">Regra de ouro:</b> um módulo contratado muda a experiência e o menu; não muda a fonte de verdade, a política de acesso nem a integridade financeira.</p>
+              <div class="contract">
+                <div class="contract__head"><span>Contrato publicado · <b>properties.v1</b></span><span>versionado · idempotente · testado</span></div>
+                <div class="contract__body">
+                  <div class="contract__code"><b>GET /v1/properties/{id}</b><span>O mesmo contrato serve site, gestão, portal e app. A camada de experiência não conhece o banco.</span></div>
+                  <div class="contract__meta">
+                    <div><span>Tenant</span><b>do vínculo</b></div>
+                    <div><span>Escopo</span><b>properties:read</b></div>
+                    <div><span>Erro cruzado</span><b>404, não 403</b></div>
+                    <div><span>Auditoria</span><b>properties.read</b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="plate__side">
+              <div class="side-block">
+                <h4 class="was-h3">Invariantes</h4>
+                <div class="side-item"><span>01</span><div><b>Um dono por agregado</b><p>Imóvel, contrato e cobrança têm um módulo responsável. Nenhum outro escreve direto.</p></div></div>
+                <div class="side-item"><span>02</span><div><b>Contrato antes de chamada</b><p>Interface publicada, versionada e testada. O acoplamento é explícito.</p></div></div>
+                <div class="side-item"><span>03</span><div><b>Evento é fato, não comando</b><p>Quem publica não sabe quem consome. Consumidores são idempotentes.</p></div></div>
+                <div class="side-item"><span>04</span><div><b>Tenant no contexto</b><p>Organização resolvida do vínculo, nunca de um ID enviado pelo cliente.</p></div></div>
+              </div>
+              <div class="side-block">
+                <h4 class="was-h3">O que fica fora</h4>
+                <div class="side-item"><span>—</span><div><b>Microsserviços por padrão</b><p>A modularidade é lógica. A separação física só entra quando houver necessidade medida.</p></div></div>
+                <div class="side-item"><span>—</span><div><b>Banco por módulo</b><p>A fonte é única por agregado; cópias de leitura são derivadas e descartáveis.</p></div></div>
+              </div>
+              <div class="side-block">
+                <h4 class="was-h3">Sinais de quebra</h4>
+                <div class="side-item"><span>01</span><div><b>Consulta sem tenant no log</b><p>Se não é possível provar a origem da consulta, o isolamento não é auditável.</p></div></div>
+                <div class="side-item"><span>02</span><div><b>Módulo lendo tabela alheia</b><p>Atalho de leitura vira acoplamento e, depois, inconsistência.</p></div></div>
+                <div class="side-item"><span>03</span><div><b>Evento sem chave idempotente</b><p>Reprocessar não pode duplicar cobrança, repasse ou documento.</p></div></div>
+              </div>
+              <div class="side-note"><p class="eyebrow">Decisão pendente</p><b>Stack e hospedagem</b><p>Serão escolhidas após o aceite visual e a definição do pacote inicial. Este mapa é independente de fornecedor.</p></div>
+            </aside>
+          </div>
+          <footer class="plate__foot"><span><b>iMoview</b> · arquitetura modular</span><span>Camadas não conversam por atalho</span><span>07.1 / 04</span></footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><p>A camada de domínio é a única que decide. O resto orquestra, sustenta ou traduz — e nenhuma delas escreve no banco de outra.</p><span class="caption-index">01 / 04</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="a2">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">02 · Fronteira de confiança</p>
+        <h2 class="board__title" id="a2">O tenant não vem do formulário.</h2>
+        <p class="board__desc">Toda requisição nasce com uma identidade, um vínculo e uma política. A consulta só chega ao dado depois de resolver a organização e o escopo — e cada decisão sensível deixa um evento de auditoria.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="900">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Prancha 02</b> · isolamento e permissão</span><span>1440 × 900 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen plate">
+          <header class="plate__top">
+            <div class="plate__brand"><span class="plate__mark">I</span><div><b>iMoview</b><span>Dossiê técnico</span></div></div>
+            <div class="plate__crumb">Fase 0 <b>/</b> Arquitetura <b>/</b> 02 — Confiança</div>
+            <div class="plate__stamp"><i></i>Isolamento por desenho</div>
+          </header>
+          <div class="plate__body">
+            <aside class="plate__nav">
+              <div class="plate__num">02</div>
+              <div class="plate__nav-label">Prancha 02 / 04</div>
+              <p class="plate__nav-title">Fronteira de confiança</p>
+              <p>Quem entra, o que pode ver e o que fica registrado.</p>
+              <nav class="plate__nav-list" aria-label="Pranchas da frente 07">
+                <a href="#a1"><b>01</b><span>Camadas e contratos</span></a>
+                <a class="is-active" href="#a2"><b>02</b><span>Fronteira de confiança</span></a>
+                <a href="#a3"><b>03</b><span>Modelo de dados</span></a>
+                <a href="#a4"><b>04</b><span>Pacotes e implantação</span></a>
+              </nav>
+              <div class="plate__nav-foot">Heritage Ledger<br>Permissão no servidor<br>Outubro de 2026</div>
+            </aside>
+
+            <div class="plate__main">
+              <p class="plate__eyebrow">A ordem da decisão</p>
+              <h3 class="plate__title was-h1">Cinco portas antes de tocar no dado.</h3>
+              <p class="plate__lede">A sessão identifica. O vínculo resolve a organização. A política recorta o escopo. O repositório aplica o filtro. A auditoria registra o resultado.</p>
+
+              <div class="enforce">
+                <div class="enforce__step"><span class="enforce__num">1</span><b>Identidade</b><p>Sessão curta, MFA para a equipe e verificação por código para o cliente. Credencial nunca vira tenant.</p><code>authn</code></div>
+                <div class="enforce__step"><span class="enforce__num">2</span><b>Organização</b><p>O vínculo do usuário com a imobiliária define o tenant. Um usuário pode ter mais de um vínculo.</p><code>membership</code></div>
+                <div class="enforce__step"><span class="enforce__num">3</span><b>Política</b><p>Papel, escopo e vínculo contratual. O cliente do portal vê o próprio contrato, não a organização.</p><code>authz</code></div>
+                <div class="enforce__step"><span class="enforce__num">4</span><b>Consulta</b><p>O repositório aplica organization_id e RLS. Um ID manipulado não atravessa a fronteira.</p><code>tenant_id + RLS</code></div>
+                <div class="enforce__step"><span class="enforce__num">5</span><b>Auditoria</b><p>Quem, quando, sobre qual entidade, com qual resultado. Operações críticas são imutáveis.</p><code>append-only</code></div>
+              </div>
+
+              <div class="matrix-wrap">
+                <div class="matrix-head"><h4 class="was-h3">Matriz de capacidades da equipe</h4><span>● total · ◐ leitura/escopo · ○ sem acesso</span></div>
+                <table class="matrix">
+                  <thead><tr><th>Papel</th><th>Imóveis</th><th>Pessoas</th><th>Contratos</th><th>Financeiro</th><th>Vistorias</th><th>CRM</th></tr></thead>
+                  <tbody>
+                    <tr><th>Admin da imobiliária</th><td><span class="dot-full">●</span></td><td><span class="dot-full">●</span></td><td><span class="dot-full">●</span></td><td><span class="dot-full">●</span></td><td><span class="dot-full">●</span></td><td><span class="dot-full">●</span></td></tr>
+                    <tr><th>Gestor</th><td><span class="dot-full">●</span></td><td><span class="dot-full">●</span></td><td><span class="dot-full">●</span></td><td><span class="dot-part">◐</span></td><td><span class="dot-full">●</span></td><td><span class="dot-full">●</span></td></tr>
+                    <tr><th>Corretor</th><td><span class="dot-part">◐</span></td><td><span class="dot-full">●</span></td><td><span class="dot-part">◐</span></td><td><span class="dot-none">○</span></td><td><span class="dot-none">○</span></td><td><span class="dot-full">●</span></td></tr>
+                    <tr><th>Financeiro</th><td><span class="dot-part">◐</span></td><td><span class="dot-part">◐</span></td><td><span class="dot-full">●</span></td><td><span class="dot-full">●</span></td><td><span class="dot-none">○</span></td><td><span class="dot-none">○</span></td></tr>
+                    <tr><th>Vistoriador</th><td><span class="dot-part">◐</span></td><td><span class="dot-none">○</span></td><td><span class="dot-part">◐</span></td><td><span class="dot-none">○</span></td><td><span class="dot-full">●</span></td><td><span class="dot-none">○</span></td></tr>
+                  </tbody>
+                </table>
+                <div class="matrix-legend"><span><b style="color:var(--ink-2)">Cliente do portal</b> não é papel de gestão: o escopo é o vínculo com o contrato.</span></div>
+              </div>
+
+              <div class="lgpd">
+                <div class="lgpd__step"><b>Coletar</b><span>finalidade declarada</span></div>
+                <div class="lgpd__step"><b>Usar</b><span>mínimo necessário</span></div>
+                <div class="lgpd__step"><b>Reter</b><span>prazo versionado</span></div>
+                <div class="lgpd__step"><b>Revogar</b><span>reflete no CRM</span></div>
+                <div class="lgpd__step"><b>Eliminar</b><span>com exceção legal</span></div>
+              </div>
+
+              <div class="audit">
+                <div class="audit__head">A mesma URL, escopos diferentes · decisão esperada</div>
+                <div class="audit__grid">
+                  <div class="audit__case"><span>Corretor A</span><b>Imóvel da unidade B</b><em class="deny">404 · não encontrado</em></div>
+                  <div class="audit__case"><span>Cliente do portal</span><b>Contrato de outro titular</b><em class="deny">404 · não encontrado</em></div>
+                  <div class="audit__case"><span>Financeiro</span><b>Exportar cobranças da organização</b><em>200 · auditado</em></div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="plate__side">
+              <div class="side-block">
+                <h4 class="was-h3">Testes de isolamento</h4>
+                <div class="side-item"><span>01</span><div><b>ID de outro tenant</b><p>Retorna 404, não 403. A existência do registro não vaza.</p></div></div>
+                <div class="side-item"><span>02</span><div><b>Vínculo removido</b><p>A próxima requisição já perde o acesso. Sessão não é permissão.</p></div></div>
+                <div class="side-item"><span>03</span><div><b>Exportação e busca</b><p>Seguem o mesmo escopo da tela. Relatório não é porta lateral.</p></div></div>
+              </div>
+              <div class="side-block">
+                <h4 class="was-h3">O que nunca cruza</h4>
+                <div class="side-item"><span>—</span><div><b>Documento de outro cliente</b><p>URL assinada curta, escopo por contrato e registro de acesso.</p></div></div>
+                <div class="side-item"><span>—</span><div><b>Consentimento de outro titular</b><p>Base legal, finalidade e revogação por pessoa, não por organização.</p></div></div>
+              </div>
+              <div class="side-block">
+                <h4 class="was-h3">Sinais de alerta</h4>
+                <div class="side-item"><span>01</span><div><b>403 com ID alheio</b><p>Confirma que o registro existe. O correto é 404.</p></div></div>
+                <div class="side-item"><span>02</span><div><b>Sessão longa demais</b><p>Permissão revogada precisa valer na próxima requisição.</p></div></div>
+                <div class="side-item"><span>03</span><div><b>Exportação sem trilha</b><p>Relatório é acesso a dado pessoal e entra na auditoria.</p></div></div>
+              </div>
+              <div class="side-note"><p class="eyebrow">Decisão pendente</p><b>Provedor de identidade</b><p>SSO para redes e MFA para a equipe serão definidos com o pacote inicial. O contrato de autorização não muda.</p></div>
+            </aside>
+          </div>
+          <footer class="plate__foot"><span><b>iMoview</b> · fronteira de confiança</span><span>Permissão é decidida no servidor</span><span>07.2 / 04</span></footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><p>O cliente do portal não é um usuário da imobiliária. O vínculo com o contrato é o escopo — e a consulta nasce filtrada por ele.</p><span class="caption-index">02 / 04</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="a3">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">03 · Modelo de dados</p>
+        <h2 class="board__title" id="a3">Oito entidades que sustentam a operação.</h2>
+        <p class="board__desc">O modelo conceitual liga pessoas, patrimônio, contrato e dinheiro sem duplicar a fonte. A chave de organização está em toda entidade; as junções e a auditoria ficam explícitas na documentação.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="900">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Prancha 03</b> · modelo conceitual</span><span>1440 × 900 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen plate">
+          <header class="plate__top">
+            <div class="plate__brand"><span class="plate__mark">I</span><div><b>iMoview</b><span>Dossiê técnico</span></div></div>
+            <div class="plate__crumb">Fase 0 <b>/</b> Arquitetura <b>/</b> 03 — Dados</div>
+            <div class="plate__stamp"><i></i>Fonte única por agregado</div>
+          </header>
+          <div class="plate__body">
+            <aside class="plate__nav">
+              <div class="plate__num">03</div>
+              <div class="plate__nav-label">Prancha 03 / 04</div>
+              <p class="plate__nav-title">Modelo de dados</p>
+              <p>As relações que o produto não pode perder de vista.</p>
+              <nav class="plate__nav-list" aria-label="Pranchas da frente 07">
+                <a href="#a1"><b>01</b><span>Camadas e contratos</span></a>
+                <a href="#a2"><b>02</b><span>Fronteira de confiança</span></a>
+                <a class="is-active" href="#a3"><b>03</b><span>Modelo de dados</span></a>
+                <a href="#a4"><b>04</b><span>Pacotes e implantação</span></a>
+              </nav>
+              <div class="plate__nav-foot">Heritage Ledger<br>Modelo conceitual<br>Outubro de 2026</div>
+            </aside>
+
+            <div class="plate__main">
+              <p class="plate__eyebrow">Modelo conceitual · cardinalidade</p>
+              <h3 class="plate__title was-h1">Tudo começa e termina na organização.</h3>
+              <p class="plate__lede">O imóvel gera anúncio, contrato, cobrança e chamado. A pessoa gera lead e vínculo contratual. A organização é a fronteira de tudo.</p>
+
+              <div class="er-wrap">
+                <svg viewBox="0 0 860 460" role="img" aria-labelledby="er-title er-desc">
+                  <title id="er-title">Modelo conceitual de dados da iMoview</title>
+                  <desc id="er-desc">Oito entidades ligadas por cardinalidade, todas dentro da fronteira da organização.</desc>
+                  <!-- relationship lines -->
+                  <g stroke="#b6ac98" stroke-width="1" fill="none">
+                    <line x1="210" y1="76" x2="320" y2="76"/>
+                    <line x1="510" y1="76" x2="620" y2="76"/>
+                    <line x1="115" y1="122" x2="115" y2="170"/>
+                    <line x1="115" y1="262" x2="115" y2="310"/>
+                    <line x1="415" y1="122" x2="415" y2="170"/>
+                    <line x1="510" y1="216" x2="620" y2="216"/>
+                    <line x1="415" y1="262" x2="415" y2="310"/>
+                  </g>
+                  <!-- cardinality masks -->
+                  <g font-family="Instrument Sans, Arial, sans-serif" font-size="7" fill="#626c65" text-anchor="middle">
+                    <rect x="219" y="64" width="9" height="10" fill="#fbf9f3"/><text x="223.5" y="72">1</text>
+                    <rect x="291" y="64" width="9" height="10" fill="#fbf9f3"/><text x="295.5" y="72">N</text>
+                    <rect x="519" y="64" width="9" height="10" fill="#fbf9f3"/><text x="523.5" y="72">1</text>
+                    <rect x="591" y="64" width="9" height="10" fill="#fbf9f3"/><text x="595.5" y="72">N</text>
+                    <rect x="119" y="132" width="9" height="10" fill="#fbf9f3"/><text x="123.5" y="140">1</text>
+                    <rect x="119" y="151" width="9" height="10" fill="#fbf9f3"/><text x="123.5" y="159">N</text>
+                    <rect x="119" y="272" width="9" height="10" fill="#fbf9f3"/><text x="123.5" y="280">1</text>
+                    <rect x="119" y="291" width="9" height="10" fill="#fbf9f3"/><text x="123.5" y="299">N</text>
+                    <rect x="419" y="132" width="9" height="10" fill="#fbf9f3"/><text x="423.5" y="140">1</text>
+                    <rect x="419" y="151" width="9" height="10" fill="#fbf9f3"/><text x="423.5" y="159">N</text>
+                    <rect x="519" y="204" width="9" height="10" fill="#fbf9f3"/><text x="523.5" y="212">1</text>
+                    <rect x="591" y="204" width="9" height="10" fill="#fbf9f3"/><text x="595.5" y="212">N</text>
+                    <rect x="419" y="272" width="9" height="10" fill="#fbf9f3"/><text x="423.5" y="280">1</text>
+                    <rect x="419" y="291" width="9" height="10" fill="#fbf9f3"/><text x="423.5" y="299">N</text>
+                  </g>
+
+                  <!-- entities -->
+                  <g font-family="Instrument Sans, Arial, sans-serif">
+                    <!-- Organization -->
+                    <g>
+                      <rect x="20" y="30" width="190" height="92" fill="#fbf9f3" stroke="#7f5d26" stroke-width="1.5"/>
+                      <rect x="20" y="30" width="190" height="23" fill="#eadfc9" stroke="#7f5d26" stroke-width="1.5"/>
+                      <text x="29" y="45" font-size="10" font-weight="700" fill="#17201c">Organization</text>
+                      <text x="201" y="45" font-size="5.8" text-anchor="end" fill="#7f5d26" letter-spacing="1">TENANT</text>
+                      <text x="29" y="66" font-size="7" fill="#46504a"># id · uuid</text>
+                      <text x="29" y="78" font-size="7" fill="#46504a">nome · status</text>
+                      <text x="29" y="90" font-size="7" fill="#46504a">plano · fuso</text>
+                    </g>
+                    <!-- Property -->
+                    <g>
+                      <rect x="320" y="30" width="190" height="92" fill="#fbf9f3" stroke="#d8d1c1"/>
+                      <rect x="320" y="30" width="190" height="23" fill="#e9e3d7" stroke="#d8d1c1"/>
+                      <text x="329" y="45" font-size="10" font-weight="600" fill="#17201c">Property</text>
+                      <text x="501" y="45" font-size="5.8" text-anchor="end" fill="#626c65" letter-spacing="1">ENTITY</text>
+                      <text x="329" y="66" font-size="7" fill="#626c65">→ org_id</text>
+                      <text x="329" y="78" font-size="7" fill="#626c65"># id · tipo · status</text>
+                      <text x="329" y="90" font-size="7" fill="#626c65">endereço · área</text>
+                    </g>
+                    <!-- Listing -->
+                    <g>
+                      <rect x="620" y="30" width="190" height="92" fill="#fbf9f3" stroke="#d8d1c1"/>
+                      <rect x="620" y="30" width="190" height="23" fill="#e9e3d7" stroke="#d8d1c1"/>
+                      <text x="629" y="45" font-size="10" font-weight="600" fill="#17201c">Listing</text>
+                      <text x="801" y="45" font-size="5.8" text-anchor="end" fill="#626c65" letter-spacing="1">ENTITY</text>
+                      <text x="629" y="66" font-size="7" fill="#626c65">→ org_id</text>
+                      <text x="629" y="78" font-size="7" fill="#626c65"># id · property_id</text>
+                      <text x="629" y="90" font-size="7" fill="#626c65">preço · status</text>
+                    </g>
+                    <!-- Person -->
+                    <g>
+                      <rect x="20" y="170" width="190" height="92" fill="#fbf9f3" stroke="#d8d1c1"/>
+                      <rect x="20" y="170" width="190" height="23" fill="#e9e3d7" stroke="#d8d1c1"/>
+                      <text x="29" y="185" font-size="10" font-weight="600" fill="#17201c">Person</text>
+                      <text x="201" y="185" font-size="5.8" text-anchor="end" fill="#626c65" letter-spacing="1">ENTITY</text>
+                      <text x="29" y="206" font-size="7" fill="#626c65">→ org_id</text>
+                      <text x="29" y="218" font-size="7" fill="#626c65"># id · papéis</text>
+                      <text x="29" y="230" font-size="7" fill="#626c65">consentimento · doc.</text>
+                    </g>
+                    <!-- Contract -->
+                    <g>
+                      <rect x="320" y="170" width="190" height="92" fill="#fbf9f3" stroke="#d8d1c1"/>
+                      <rect x="320" y="170" width="190" height="23" fill="#e9e3d7" stroke="#d8d1c1"/>
+                      <text x="329" y="185" font-size="10" font-weight="600" fill="#17201c">Contract</text>
+                      <text x="501" y="185" font-size="5.8" text-anchor="end" fill="#626c65" letter-spacing="1">ENTITY</text>
+                      <text x="329" y="206" font-size="7" fill="#626c65">→ org_id</text>
+                      <text x="329" y="218" font-size="7" fill="#626c65"># id · property_id</text>
+                      <text x="329" y="230" font-size="7" fill="#626c65">vigência · status</text>
+                    </g>
+                    <!-- Invoice -->
+                    <g>
+                      <rect x="620" y="170" width="190" height="92" fill="#fbf9f3" stroke="#d8d1c1"/>
+                      <rect x="620" y="170" width="190" height="23" fill="#e9e3d7" stroke="#d8d1c1"/>
+                      <text x="629" y="185" font-size="10" font-weight="600" fill="#17201c">Invoice</text>
+                      <text x="801" y="185" font-size="5.8" text-anchor="end" fill="#626c65" letter-spacing="1">ENTITY</text>
+                      <text x="629" y="206" font-size="7" fill="#626c65">→ org_id</text>
+                      <text x="629" y="218" font-size="7" fill="#626c65"># id · contract_id</text>
+                      <text x="629" y="230" font-size="7" fill="#626c65">vencimento · status</text>
+                    </g>
+                    <!-- Lead -->
+                    <g>
+                      <rect x="20" y="310" width="190" height="92" fill="#fbf9f3" stroke="#d8d1c1"/>
+                      <rect x="20" y="310" width="190" height="23" fill="#e9e3d7" stroke="#d8d1c1"/>
+                      <text x="29" y="325" font-size="10" font-weight="600" fill="#17201c">Lead</text>
+                      <text x="201" y="325" font-size="5.8" text-anchor="end" fill="#626c65" letter-spacing="1">ENTITY</text>
+                      <text x="29" y="346" font-size="7" fill="#626c65">→ org_id</text>
+                      <text x="29" y="358" font-size="7" fill="#626c65"># id · person_id</text>
+                      <text x="29" y="370" font-size="7" fill="#626c65">origem · etapa</text>
+                    </g>
+                    <!-- Ticket -->
+                    <g>
+                      <rect x="320" y="310" width="190" height="92" fill="#fbf9f3" stroke="#d8d1c1"/>
+                      <rect x="320" y="310" width="190" height="23" fill="#e9e3d7" stroke="#d8d1c1"/>
+                      <text x="329" y="325" font-size="10" font-weight="600" fill="#17201c">Ticket</text>
+                      <text x="501" y="325" font-size="5.8" text-anchor="end" fill="#626c65" letter-spacing="1">ENTITY</text>
+                      <text x="329" y="346" font-size="7" fill="#626c65">→ org_id</text>
+                      <text x="329" y="358" font-size="7" fill="#626c65"># id · contract_id</text>
+                      <text x="329" y="370" font-size="7" fill="#626c65">tipo · status</text>
+                    </g>
+                  </g>
+                  <text x="20" y="430" font-family="Instrument Sans, Arial, sans-serif" font-size="7" fill="#626c65">Relações de junção e tabelas de auditoria omitidas para leitura. Nenhum agregado é compartilhado entre organizações.</text>
+                </svg>
+              </div>
+              <div class="er-note"><b>ContractParty</b><span>liga Pessoa e Contrato em N:N (proprietário, inquilino, avalista). A auditoria referencia tenant, ator, entidade e estado anterior/posterior.</span></div>
+              <div class="lifecycle">
+                <div class="lifecycle__row"><span>Contrato</span><b>Rascunho</b><i>→</i><b>Ativo</b><i>→</i><b>Aditivo</b><i>→</i><b>Encerrado</b></div>
+                <div class="lifecycle__row"><span>Cobrança</span><b>Emitida</b><i>→</i><b>Paga</b><i>→</i><b>Conciliada</b><i>→</i><b>Repassada</b></div>
+              </div>
+            </div>
+
+            <aside class="plate__side">
+              <div class="side-block">
+                <h4 class="was-h3">Regras de integridade</h4>
+                <div class="side-item"><span>01</span><div><b>organization_id em tudo</b><p>Chaves, índices e unicidade incluem o tenant. Não existe consulta global acidental.</p></div></div>
+                <div class="side-item"><span>02</span><div><b>Contrato assinado é imutável</b><p>Alteração vira aditivo versionado, com autor, data e motivo.</p></div></div>
+                <div class="side-item"><span>03</span><div><b>Dinheiro é append-only</b><p>Lançamento não é editado; é estornado por outro lançamento rastreável.</p></div></div>
+              </div>
+              <div class="side-block">
+                <h4 class="was-h3">Campos que sempre existem</h4>
+                <div class="side-item"><span>—</span><div><b>created_at · updated_at</b><p>Com fuso e origem da alteração.</p></div></div>
+                <div class="side-item"><span>—</span><div><b>created_by · updated_by</b><p>Ator humano ou integração identificada.</p></div></div>
+              </div>
+              <div class="side-note"><p class="eyebrow">Nota de escopo</p><b>Modelo conceitual</b><p>Não é o schema físico. Tipos, índices e partições serão definidos com a stack escolhida.</p></div>
+            </aside>
+          </div>
+          <footer class="plate__foot"><span><b>iMoview</b> · modelo conceitual</span><span>A organização é a fronteira</span><span>07.3 / 04</span></footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><p>Oito entidades, uma fronteira. O modelo não tenta mostrar todas as tabelas: mostra as relações que, se quebrarem, quebram o produto.</p><span class="caption-index">03 / 04</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="a4">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">04 · Pacotes e implantação</p>
+        <h2 class="board__title" id="a4">Vender por partes sem partir a operação.</h2>
+        <p class="board__desc">Os pacotes mudam o escopo contratado, não as regras de integridade. A implantação começa pelo diagnóstico e pela migração — a operação assistida é parte do produto, não um extra.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="900">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Prancha 04</b> · pacotes e implantação</span><span>1440 × 900 · hipótese</span></div>
+      <div class="frame__viewport">
+        <div class="screen plate">
+          <header class="plate__top">
+            <div class="plate__brand"><span class="plate__mark">I</span><div><b>iMoview</b><span>Dossiê técnico</span></div></div>
+            <div class="plate__crumb">Fase 0 <b>/</b> Arquitetura <b>/</b> 04 — Pacotes</div>
+            <div class="plate__stamp"><i></i>Hipótese comercial a validar</div>
+          </header>
+          <div class="plate__body">
+            <aside class="plate__nav">
+              <div class="plate__num">04</div>
+              <div class="plate__nav-label">Prancha 04 / 04</div>
+              <p class="plate__nav-title">Pacotes e implantação</p>
+              <p>O que se contrata e como a operação entra no ar.</p>
+              <nav class="plate__nav-list" aria-label="Pranchas da frente 07">
+                <a href="#a1"><b>01</b><span>Camadas e contratos</span></a>
+                <a href="#a2"><b>02</b><span>Fronteira de confiança</span></a>
+                <a href="#a3"><b>03</b><span>Modelo de dados</span></a>
+                <a class="is-active" href="#a4"><b>04</b><span>Pacotes e implantação</span></a>
+              </nav>
+              <div class="plate__nav-foot">Heritage Ledger<br>Hipótese comercial<br>Outubro de 2026</div>
+            </aside>
+
+            <div class="plate__main">
+              <p class="plate__eyebrow">Hipótese calibrada · benchmark de outubro de 2026</p>
+              <h3 class="plate__title was-h1">Três degraus, a mesma fundação.</h3>
+              <p class="plate__lede">O pacote muda o que a imobiliária vê e opera. Isolamento, auditoria e a integridade do dinheiro permanecem completos em qualquer degrau.</p>
+
+              <div class="packages">
+                <article class="pkg">
+                  <div class="pkg__top"><span class="pkg__name">Essencial</span><span class="pkg__badge">1 unidade</span></div>
+                  <p class="pkg__for">Para a operação enxuta que precisa sair da planilha e publicar com credibilidade.</p>
+                  <div class="pkg__price"><b>R$ 249</b><span>por mês · 1 unidade</span></div>
+                  <ul class="pkg__list"><li>Site e portfólio</li><li>Locação e contratos</li><li>Portal do cliente</li><li>Até 10 usuários</li><li>Migração assistida</li></ul>
+                  <div class="pkg__foot">Implantação R$ 1.900 · em até 3x<br>Contrato de 12 meses</div>
+                </article>
+
+                <article class="pkg pkg--focus">
+                  <div class="pkg__top"><span class="pkg__name">Profissional</span><span class="pkg__badge">Recomendado</span></div>
+                  <p class="pkg__for">Para a imobiliária inteira: operação, dinheiro e relacionamento no mesmo lugar.</p>
+                  <div class="pkg__price"><b>R$ 549</b><span>por mês · até 3 unidades</span></div>
+                  <ul class="pkg__list"><li>Tudo do Essencial</li><li>Financeiro e repasses</li><li>CRM e campanhas</li><li>App · PWA</li><li>Até 3 unidades · 40 usuários</li></ul>
+                  <div class="pkg__foot">Implantação R$ 3.900 · em até 3x<br>Contrato de 12 meses</div>
+                </article>
+
+                <article class="pkg">
+                  <div class="pkg__top"><span class="pkg__name">Rede</span><span class="pkg__badge">Multiunidade</span></div>
+                  <p class="pkg__for">Para grupos e franquias que precisam consolidar sem perder a operação local.</p>
+                  <div class="pkg__price"><b>R$ 1.290</b><span>por mês · multiunidade</span></div>
+                  <ul class="pkg__list"><li>Tudo do Profissional</li><li>Consolidação multiunidade</li><li>SSO e API</li><li>Auditoria avançada</li><li>SLA dedicado</li></ul>
+                  <div class="pkg__foot">Implantação R$ 7.900 · em até 3x<br>Contrato de 12 meses</div>
+                </article>
+              </div>
+
+              <div class="phases">
+                <div class="phase"><div class="phase__num">01</div><div class="phase__week">Sem 1–2</div><b>Diagnóstico</b><p>Mapa de dados, contratos, permissões e rotinas atuais.</p></div>
+                <div class="phase"><div class="phase__num">02</div><div class="phase__week">Sem 3–5</div><b>Migração</b><p>Importação validada, conciliação e treino da equipe.</p></div>
+                <div class="phase"><div class="phase__num">03</div><div class="phase__week">Sem 6–9</div><b>Operação assistida</b><p>Duas rotinas em paralelo, com correção e acompanhamento.</p></div>
+                <div class="phase"><div class="phase__num">04</div><div class="phase__week">Sem 10–12</div><b>Go-live</b><p>Desligamento do legado, estabilização e revisão de acesso.</p></div>
+              </div>
+
+              <div class="pkg-matrix">
+                <table>
+                  <caption>Módulos por degrau · ● incluído · ◐ limitado · — não incluído</caption>
+                  <thead><tr><th>Módulo</th><th>Essencial</th><th>Profissional</th><th>Rede</th></tr></thead>
+                  <tbody>
+                    <tr><th>Site e portfólio</th><td><span class="yes">●</span></td><td><span class="yes">●</span></td><td><span class="yes">●</span></td></tr>
+                    <tr><th>Locação e contratos</th><td><span class="yes">●</span></td><td><span class="yes">●</span></td><td><span class="yes">●</span></td></tr>
+                    <tr><th>Portal do cliente</th><td><span class="yes">●</span></td><td><span class="yes">●</span></td><td><span class="yes">●</span></td></tr>
+                    <tr><th>Financeiro e repasses</th><td><span class="no">—</span></td><td><span class="yes">●</span></td><td><span class="yes">●</span></td></tr>
+                    <tr><th>CRM e campanhas</th><td><span class="no">—</span></td><td><span class="yes">●</span></td><td><span class="yes">●</span></td></tr>
+                    <tr><th>App · PWA</th><td><span class="no">—</span></td><td><span class="yes">●</span></td><td><span class="yes">●</span></td></tr>
+                    <tr><th>Multiunidade</th><td><span class="no">—</span></td><td><span class="part">◐</span></td><td><span class="yes">●</span></td></tr>
+                    <tr><th>SSO e API</th><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="yes">●</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="pkg-note"><b style="color:var(--ink-2)">Base do preço:</b> benchmark público de CRM e suítes imobiliárias (R$ 90 a R$ 2.450 por mês) e a escala de Aparecida (128 imóveis e 142 contratos). O detalhamento e a faixa de negociação estão em <b style="color:var(--ink-2)">docs/precos-2026-10-23.md</b>. Ainda é hipótese até a validação com clientes.</p>
+            </div>
+
+            <aside class="plate__side">
+              <div class="side-block">
+                <h4 class="was-h3">Decisões pendentes</h4>
+                <div class="side-item"><span>01</span><div><b>Stack e hospedagem</b><p>Critérios: custo previsível, backup testável, região no Brasil e time disponível.</p></div></div>
+                <div class="side-item"><span>02</span><div><b>Preço calibrado</b><p>R$ 249, R$ 549 e R$ 1.290 por mês, com implantação separada. Validar com três imobiliárias da região até novembro.</p></div></div>
+                <div class="side-item"><span>03</span><div><b>Retenção e exclusão</b><p>Prazos por tipo de dado, com exceções legais documentadas.</p></div></div>
+                <div class="side-item"><span>04</span><div><b>SLA e suporte</b><p>Horário, canal e tempo de resposta por pacote.</p></div></div>
+              </div>
+              <div class="side-block">
+                <h4 class="was-h3">Critérios de aceite técnico</h4>
+                <div class="side-item"><span>—</span><div><b>Isolamento testado</b><p>Teste automatizado entre dois tenants em toda entidade.</p></div></div>
+                <div class="side-item"><span>—</span><div><b>Restore ensaiado</b><p>Backup restaurável com tempo e integridade comprovados.</p></div></div>
+                <div class="side-item"><span>—</span><div><b>Auditoria consultável</b><p>Operações críticas com trilha legível e imutável.</p></div></div>
+                <div class="side-item"><span>—</span><div><b>Acessibilidade</b><p>Portal e gestão navegáveis por teclado e leitor de tela.</p></div></div>
+              </div>
+              <div class="side-block">
+                <h4 class="was-h3">O que não muda</h4>
+                <div class="side-item"><span>01</span><div><b>Isolamento</b><p>Todo pacote tem a mesma fronteira de tenant e os mesmos testes.</p></div></div>
+                <div class="side-item"><span>02</span><div><b>Auditoria</b><p>Operações críticas são registradas em qualquer degrau.</p></div></div>
+                <div class="side-item"><span>03</span><div><b>Regras do dinheiro</b><p>Emitir não é receber; receber não é repassar.</p></div></div>
+              </div>
+              <div class="side-note"><p class="eyebrow">Próximo passo</p><b>Aceite visual</b><p>Depois do aceite, fechar stack, pacote inicial e escopo do MVP. Nenhum código de produto antes disso.</p></div>
+            </aside>
+          </div>
+          <footer class="plate__foot"><span><b>iMoview</b> · pacotes e implantação</span><span>Módulos mudam; integridade não</span><span>07.4 / 04</span></footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><p>Os três pacotes são uma hipótese de conversa. O que não está em negociação é a fundação: isolamento, auditoria e dinheiro confirmado em qualquer degrau.</p><span class="caption-index">04 / 04</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="notes" aria-label="Decisões da frente 07">
+    <div class="note"><span class="note__mark">01</span><div><h3>Modular é lógico, não físico</h3><p>A separação começa por contratos e donos de agregado. Serviços independentes só entram quando a operação justificar o custo.</p></div></div>
+    <div class="note"><span class="note__mark">02</span><div><h3>O tenant é um vínculo</h3><p>Não é um campo no formulário nem um subdomínio. É a relação entre usuário, organização e escopo — resolvida no servidor.</p></div></div>
+    <div class="note"><span class="note__mark">03</span><div><h3>O dinheiro tem estado</h3><p>Emitir não é receber; receber não é repassar. Cada transição é um fato auditável, nunca uma presunção da interface.</p></div></div>
+  </section>
+</main>
+
+<footer class="review-footer">
+  <span>iMoview · Arquitetura e pacotes · Hipótese sujeita a aprovação</span>
+  <div style="display:flex;gap:24px;flex-wrap:wrap">
+    <a href="06-crm.html"><svg class="icon icon--sm" style="transform:rotate(180deg)"><use href="#i-arrow-right"/></svg><span><span class="dir">Frente anterior</span>06 · CRM e marketing</span></a>
+    <a href="index.html"><span><span class="dir">Fim da série</span>00 · Visão geral</span><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
+  </div>
+</footer>
+
+<script src="assets/icons.js"></script>
+<script src="assets/canvas.js"></script>
+<script src="assets/tenant-core.js"></script>
+<script src="assets/tenant.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+/* =========================================================
+   IMOVIEW — MOVIMENTO
+   Entrada editorial, leitura de dados e feedback de interface.
+   Depende dos tokens de tokens.css; não altera layout.
+   ========================================================= */
+
+:root {
+  --motion-base: 220ms;
+  --motion-enter: 440ms;
+  --motion-reveal: 560ms;
+  --motion-draw: 760ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Entradas ---------- */
+@keyframes m-rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes m-rise-sm {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes m-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes m-image {
+  from {
+    opacity: 0;
+    scale: 1.018;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes m-grow-y {
+  from { scale: 1 0; }
+  to { scale: 1 1; }
+}
+
+@keyframes m-grow-x {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+
+@keyframes m-frame-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes m-preview-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- Sequência de tela ---------- */
+.motion-scope.is-playing [data-motion="rise"] {
+  animation: m-rise var(--motion-enter) var(--motion-ease-out) both;
+  animation-delay: var(--motion-delay, 0ms);
+}
+
+.motion-scope.is-playing [data-motion="rise-sm"] {
+  animation: m-rise-sm var(--motion-base) var(--motion-ease-out) both;
+  animation-delay: var(--motion-delay, 0ms);
+}
+
+.motion-scope.is-playing [data-motion="fade"] {
+  animation: m-fade var(--motion-enter) var(--motion-ease) both;
+  animation-delay: var(--motion-delay, 0ms);
+}
+
+.motion-scope.is-playing [data-motion="image"] {
+  animation: m-image 760ms var(--motion-ease-out) both;
+  animation-delay: var(--motion-delay, 0ms);
+}
+
+/* Barras de gráfico crescem a partir da base. */
+.motion-scope.is-playing [data-motion="grow-y"] {
+  transform-origin: center bottom;
+  animation: m-grow-y 560ms var(--motion-ease-out) both;
+  animation-delay: var(--motion-delay, 0ms);
+}
+
+/* Medidores e trilhas crescem da esquerda para a direita. */
+.motion-scope.is-playing [data-motion="grow-x"] {
+  transform-origin: left center;
+  animation: m-grow-x var(--motion-draw) var(--motion-ease-out) both;
+  animation-delay: var(--motion-delay, 0ms);
+}
+
+.motion-scope.is-playing [data-motion="meter"]::after {
+  transform-origin: left center;
+  animation: m-grow-x 640ms var(--motion-ease-out) both;
+  animation-delay: var(--motion-delay, 0ms);
+}
+
+/* Entidades de diagrama entram sem deslocamento para não distorcer o SVG. */
+.motion-scope.is-playing [data-motion="entity"] {
+  animation: m-fade 380ms var(--motion-ease) both;
+  animation-delay: var(--motion-delay, 0ms);
+}
+
+/* ---------- Modo "Todas": só a moldura entra ---------- */
+.frame.motion-frame-in {
+  animation: m-frame-in 460ms var(--motion-ease-out) both;
+  animation-delay: var(--frame-enter-delay, 0ms);
+}
+
+/* ---------- Prévia em página inteira ---------- */
+.preview[open] .preview__bar,
+.preview[open] .preview__nav {
+  animation: m-fade 200ms var(--motion-ease) both;
+}
+
+.preview[open] .preview__stage {
+  animation: m-preview-in 300ms var(--motion-ease) both;
+}
+
+/* ---------- Microinterações ---------- */
+.icon-btn:active,
+.tool-btn:active,
+.preview__btn:active,
+.board-tabs__tab:active,
+.board-tabs__all:active {
+  translate: 0 1px;
+}
+
+.property-card__fav:active {
+  scale: 0.92;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .property-card__link .icon,
+  .link-arrow .icon {
+    transition: translate var(--motion-base) var(--motion-ease-out);
+  }
+
+  .property-card__link:hover .icon,
+  .link-arrow:hover .icon {
+    translate: 2px 0;
+  }
+}
+
+/* ---------- Revelação por rolagem (capa e índice) ---------- */
+[data-reveal].is-revealed {
+  animation: m-rise var(--motion-reveal) var(--motion-ease-out) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal="image"].is-revealed {
+  animation: m-image 900ms var(--motion-ease-out) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-pending {
+  opacity: 0;
+  translate: 0 14px;
+}
+
+.reveal-pending.is-revealed {
+  animation: m-rise var(--motion-reveal) var(--motion-ease-out) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+/* ---------- Movimento reduzido: nada escondido, nada em sequência ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-motion],
+  [data-motion]::before,
+  [data-motion]::after,
+  [data-reveal],
+  .reveal-pending,
+  .frame.motion-frame-in,
+  .preview[open] .preview__bar,
+  .preview[open] .preview__nav,
+  .preview[open] .preview__stage {
+    animation: none !important;
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+  }
+
+  .motion-scope.is-playing [data-motion="meter"]::after {
+    scale: none !important;
+  }
+}
+
+@media print {
+  [data-motion],
+  [data-motion]::before,
+  [data-motion]::after,
+  [data-reveal],
+  .reveal-pending,
+  .frame.motion-frame-in {
+    animation: none !important;
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+  }
+}

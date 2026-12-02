@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="02/12/2026 12:19 (Brasília), GitHub Pages, commit 2941d8d">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="assets/favicon.svg?v=20261201" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=20261201" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="favicon.ico?v=20261201">
+<link rel="apple-touch-icon" href="assets/favicon-180.png?v=20261201">
+<title>Demonstração white-label — iMoview</title>
+<meta name="description" content="Apresentação white-label do dossiê iMoview: sete frentes personalizadas por cliente.">
+<meta name="theme-color" content="#12241e">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/tenant.css">
+<link rel="stylesheet" href="assets/demo.css">
+<script>
+(function () {
+  var icon = document.createElement("link");
+  icon.rel = "icon";
+  icon.type = "image/svg+xml";
+  icon.href = "assets/favicon.svg?v=" + Date.now();
+  document.head.appendChild(icon);
+})();
+</script>
+</head>
+<body class="demo-body">
+<a class="skip-link" href="#stage">Ir para a demonstração</a>
+
+<header class="demo-top">
+  <a class="demo-brand" href="./">
+    <span class="demo-brand__mark">iM</span>
+    <span class="demo-brand__copy">
+      <strong>iMoview</strong>
+      <small>Demonstração white-label</small>
+    </span>
+  </a>
+  <span class="demo-draft" id="draft-badge" hidden>Prévia local</span>
+
+  <div class="demo-pickers">
+    <label class="demo-picker">
+      <span>Cliente</span>
+      <select id="tenant-select" aria-label="Cliente da demonstração"></select>
+    </label>
+    <label class="demo-picker demo-picker--front">
+      <span>Frente</span>
+      <select id="front-select" aria-label="Frente da demonstração"></select>
+    </label>
+  </div>
+
+  <div class="demo-actions">
+    <button type="button" class="demo-btn" id="share-button">
+      <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-send"/></svg>
+      <span>Compartilhar</span>
+    </button>
+    <a class="demo-btn demo-btn--ghost" href="studio.html">
+      <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-sliders"/></svg>
+      <span>Studio</span>
+    </a>
+  </div>
+</header>
+
+<nav class="demo-fronts" id="fronts" aria-label="Frentes do dossiê"></nav>
+
+<main class="demo-stage" id="stage">
+  <div class="demo-frame">
+    <iframe id="viewer" title="Demonstração do cliente" src="about:blank"></iframe>
+    <div class="demo-loading" id="loading" role="status" aria-live="polite">
+      <span class="demo-spinner" aria-hidden="true"></span>
+      <span id="loading-text">Carregando demonstração…</span>
+    </div>
+  </div>
+</main>
+
+<footer class="demo-screens">
+  <div class="demo-screens__meta">
+    <span class="demo-screens__kicker">Tela</span>
+    <b id="screen-count">—</b>
+  </div>
+  <div class="demo-screens__nav">
+    <button type="button" class="demo-step" id="prev-screen" aria-label="Tela anterior">
+      <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg>
+    </button>
+    <div class="demo-screens__list" id="screens" role="tablist" aria-label="Telas desta frente"></div>
+    <button type="button" class="demo-step" id="next-screen" aria-label="Próxima tela">
+      <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg>
+    </button>
+    <button type="button" class="demo-zoom" id="zoom-screen" aria-label="Ver a tela atual em 1:1">Ver 1:1</button>
+  </div>
+</footer>
+
+<dialog class="demo-dialog" id="share-dialog" aria-labelledby="share-title">
+  <div class="demo-dialog__head">
+    <div>
+      <p class="eyebrow">Link do cliente</p>
+      <h2 id="share-title">Compartilhar demonstração</h2>
+    </div>
+    <button type="button" class="demo-dialog__close" id="share-close" aria-label="Fechar">
+      <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>
+    </button>
+  </div>
+  <div class="demo-dialog__body">
+    <div class="demo-share">
+      <div class="demo-share__copy">
+        <label for="share-url">Endereço público</label>
+        <div class="demo-share__field">
+          <input id="share-url" type="text" readonly>
+          <button type="button" class="demo-btn" id="copy-url">Copiar</button>
+        </div>
+        <p class="demo-share__hint">Abre esta frente e esta tela no celular do cliente. O QR code leva ao mesmo endereço.</p>
+        <a class="demo-btn demo-btn--ghost" id="share-open" href="#" target="_blank" rel="noopener">Abrir em nova aba</a>
+      </div>
+      <figure class="demo-qr">
+        <img id="share-qr" alt="QR code do link da demonstração" width="220" height="220">
+        <figcaption>QR do link</figcaption>
+      </figure>
+    </div>
+  </div>
+</dialog>
+
+<div class="demo-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h8M16 18h4"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  </defs>
+</svg>
+
+<script src="assets/demo.js"></script>
+</body>
+</html>

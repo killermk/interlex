@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="02/12/2026 12:19 (Brasília), GitHub Pages, commit 2941d8d">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="assets/favicon.svg?v=20261201" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=20261201" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="favicon.ico?v=20261201">
+<link rel="apple-touch-icon" href="assets/favicon-180.png?v=20261201">
+<title>Studio — iMoview</title>
+<meta name="description" content="Studio white-label do dossiê iMoview: crie, edite, duplique e publique clientes sem tocar no código.">
+<meta name="theme-color" content="#12241e">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/studio.css">
+<script>
+(function () {
+  var icon = document.createElement("link");
+  icon.rel = "icon";
+  icon.type = "image/svg+xml";
+  icon.href = "assets/favicon.svg?v=" + Date.now();
+  document.head.appendChild(icon);
+})();
+</script>
+</head>
+<body class="st-body">
+<a class="skip-link" href="#editor">Ir para o editor</a>
+
+<header class="st-top">
+  <a class="st-brand" href="demo.html">
+    <span class="st-brand__mark">iM</span>
+    <span class="st-brand__copy">
+      <strong>Studio</strong>
+      <small>iMoview white-label</small>
+    </span>
+  </a>
+
+  <div class="st-connection" id="connection" hidden>
+    <span class="dot"></span>
+    <span id="connection-text">Conectado</span>
+  </div>
+
+  <div class="st-top__actions" id="top-actions" hidden>
+    <button type="button" class="st-btn" id="new-tenant">Novo</button>
+    <button type="button" class="st-btn" id="duplicate-tenant">Duplicar</button>
+    <button type="button" class="st-btn st-btn--primary" id="save-tenant">Salvar</button>
+    <button type="button" class="st-btn st-btn--quiet" id="disconnect" title="Remover o token deste navegador">Sair</button>
+  </div>
+</header>
+
+<main class="st-login" id="login">
+  <div class="st-login__card">
+    <p class="eyebrow">Acesso</p>
+    <h1>Conecte o Studio ao GitHub</h1>
+    <p class="st-login__lede">O Studio lê e grava os clientes no repositório <b>killermk/interlex-demos</b>. O token fica salvo apenas neste navegador.</p>
+
+    <ol class="st-steps">
+      <li><span>01</span><span class="st-steps__text">Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Personal access tokens</a> no GitHub.</span></li>
+      <li><span>02</span><span class="st-steps__text">Em <b>Repository access</b>, escolha apenas <b>killermk/interlex-demos</b>.</span></li>
+      <li><span>03</span><span class="st-steps__text">Em <b>Permissions → Contents</b>, marque <b>Read and write</b>.</span></li>
+      <li><span>04</span><span class="st-steps__text">Gere o token e cole abaixo. Ele não é enviado a nenhum outro serviço.</span></li>
+    </ol>
+
+    <form class="st-login__form" id="login-form">
+      <label class="st-field" for="token">
+        <span>Token fine-grained</span>
+        <span class="st-token">
+          <input type="password" id="token" name="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+          <button type="button" class="st-token__toggle" id="toggle-token" aria-pressed="false">Mostrar</button>
+        </span>
+      </label>
+      <p class="st-error" id="login-error" role="alert" hidden></p>
+      <button type="submit" class="st-btn st-btn--primary st-btn--wide" id="connect">Conectar</button>
+    </form>
+
+    <p class="st-login__alt">
+      <a href="demo.html">Ver demonstração</a>
+      <span>·</span>
+      <a href="https://github.com/killermk/interlex-demos" target="_blank" rel="noopener">Dados no GitHub</a>
+    </p>
+  </div>
+</main>
+
+<main class="st-app" id="app" hidden>
+  <aside class="st-side" aria-label="Clientes">
+    <div class="st-side__head">
+      <label class="st-search">
+        <span class="sr-only">Buscar cliente</span>
+        <input type="search" id="search" placeholder="Buscar cliente…" autocomplete="off">
+      </label>
+      <span class="st-side__count" id="tenant-count">0</span>
+    </div>
+    <div class="st-list" id="tenant-list" role="list"></div>
+    <div class="st-side__foot">
+      <a href="https://github.com/killermk/interlex-demos" target="_blank" rel="noopener">Abrir repositório de dados</a>
+      <button type="button" id="reload">Recarregar</button>
+    </div>
+  </aside>
+
+  <section class="st-editor" id="editor" tabindex="-1">
+    <header class="st-editor__head">
+      <div class="st-editor__title">
+        <p class="eyebrow">Cliente</p>
+        <h1 id="editor-name">Carregando…</h1>
+        <p id="editor-meta">—</p>
+        <label class="st-mobile-switch" for="tenant-mobile">
+          <span>Trocar cliente</span>
+          <select id="tenant-mobile"></select>
+        </label>
+      </div>
+      <div class="st-editor__tools">
+        <span class="st-badge st-badge--dirty" id="dirty-badge" hidden>Não salvo</span>
+        <span class="st-badge" id="status-badge">Rascunho</span>
+        <button type="button" class="st-btn" id="publish-tenant">Publicar</button>
+        <a class="st-btn st-btn--ghost" id="open-demo" href="#" target="_blank" rel="noopener">Abrir demo</a>
+        <button type="button" class="st-btn st-btn--ghost" id="share-tenant">Link e QR</button>
+      </div>
+    </header>
+
+    <form class="st-form" id="tenant-form" novalidate>
+      <section class="st-section">
+        <header class="st-section__head">
+          <span class="st-section__num">01</span>
+          <div><h2>Identidade</h2><p>O que muda no topo, no rodapé e nas sete frentes.</p></div>
+        </header>
+        <div class="st-grid">
+          <label class="st-field"><span>Nome</span><input data-path="brand.name" required autocomplete="organization"></label>
+          <label class="st-field"><span>Razão social</span><input data-path="brand.legalName" autocomplete="organization"></label>
+          <label class="st-field st-field--wide"><span>Assinatura curta</span><input data-path="brand.tagline" placeholder="Curadoria de imóveis em…"></label>
+          <label class="st-field"><span>Monograma</span><input data-path="brand.monogram" maxlength="3" placeholder="IL"></label>
+          <label class="st-field"><span>Cor de destaque</span><span class="st-color"><input type="color" data-path="brand.accent"><b data-color-label="brand.accent">#8a6a3f</b></span></label>
+          <label class="st-field"><span>Fundação</span><input data-path="brand.founded" inputmode="numeric" placeholder="1984"></label>
+          <label class="st-field"><span>CRECI</span><input data-path="brand.creci" placeholder="CRECI-SP 00000-J"></label>
+          <label class="st-field"><span>CNPJ</span><input data-path="brand.cnpj" inputmode="numeric" placeholder="00.000.000/0001-00"></label>
+          <label class="st-field st-field--wide"><span>Sobre a imobiliária</span><textarea data-path="brand.about" rows="3"></textarea></label>
+        </div>
+      </section>
+
+      <section class="st-section">
+        <header class="st-section__head">
+          <span class="st-section__num">02</span>
+          <div><h2>Contato</h2><p>Telefone, WhatsApp e redes substituem os dados da Iterlex em todas as telas.</p></div>
+        </header>
+        <div class="st-grid">
+          <label class="st-field"><span>Telefone</span><input data-path="contact.phone" type="tel" placeholder="(12) 3105-7199"></label>
+          <label class="st-field"><span>WhatsApp</span><input data-path="contact.whatsapp" inputmode="tel" placeholder="551231057199"></label>
+          <label class="st-field"><span>E-mail</span><input data-path="contact.email" type="email" autocomplete="email"></label>
+          <label class="st-field"><span>Instagram</span><input data-path="contact.instagram" placeholder="@cliente"></label>
+          <label class="st-field st-field--wide"><span>Horário</span><input data-path="contact.hours" placeholder="Seg a sáb · 9h às 18h"></label>
+        </div>
+      </section>
+
+      <section class="st-section">
+        <header class="st-section__head">
+          <span class="st-section__num">03</span>
+          <div><h2>Endereço e mapa</h2><p>O mapa do site e das frentes usa estas coordenadas.</p></div>
+        </header>
+        <div class="st-grid">
+          <label class="st-field"><span>CEP</span><input data-path="address.zip" inputmode="numeric"></label>
+          <label class="st-field st-field--wide"><span>Rua</span><input data-path="address.street"></label>
+          <label class="st-field"><span>Número</span><input data-path="address.number"></label>
+          <label class="st-field"><span>Complemento</span><input data-path="address.complement"></label>
+          <label class="st-field"><span>Bairro</span><input data-path="address.district"></label>
+          <label class="st-field"><span>Cidade</span><input data-path="address.city"></label>
+          <label class="st-field"><span>Estado</span><input data-path="address.state" maxlength="2" placeholder="SP"></label>
+          <label class="st-field"><span>Referência</span><input data-path="address.reference" placeholder="Ponte Alta"></label>
+          <label class="st-field"><span>Latitude</span><input data-path="address.lat" inputmode="decimal" placeholder="-22.8456923"></label>
+          <label class="st-field"><span>Longitude</span><input data-path="address.lng" inputmode="decimal" placeholder="-45.2297478"></label>
+          <label class="st-field"><span>Zoom do mapa</span><input data-path="address.zoom" type="number" min="10" max="19" step="1"></label>
+        </div>
+        <div class="st-map">
+          <div class="st-map__head">
+            <span>Prévia do mapa</span>
+            <a id="map-link" href="https://www.openstreetmap.org/" target="_blank" rel="noopener">Buscar coordenadas no OpenStreetMap</a>
+          </div>
+          <div class="st-map__frame">
+            <iframe id="map-preview" title="Prévia do mapa do cliente" loading="lazy"></iframe>
+            <p class="st-map__empty" id="map-empty">Informe latitude e longitude para ver o mapa.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="st-section">
+        <header class="st-section__head">
+          <span class="st-section__num">04</span>
+          <div><h2>Cobertura</h2><p>Bairros citados no site, no catálogo e nos cards de imóveis.</p></div>
+        </header>
+        <label class="st-field st-field--wide"><span>Raio de atuação</span><input data-path="coverage.radius" placeholder="Aparecida e Vale do Paraíba"></label>
+        <div class="st-rows" id="neighborhoods"></div>
+        <button type="button" class="st-add" id="add-neighborhood">+ Adicionar bairro</button>
+      </section>
+
+      <section class="st-section">
+        <header class="st-section__head">
+          <span class="st-section__num">05</span>
+          <div><h2>Imóveis</h2><p>A frente 01 usa os seis primeiros na home, no catálogo e no detalhe.</p></div>
+        </header>
+        <div class="st-props" id="properties"></div>
+        <button type="button" class="st-add" id="add-property">+ Adicionar imóvel</button>
+      </section>
+
+      <section class="st-section">
+        <header class="st-section__head">
+          <span class="st-section__num">06</span>
+          <div><h2>Conteúdo editorial</h2><p>Headline, texto de apoio e o parágrafo sobre a cidade.</p></div>
+        </header>
+        <div class="st-grid">
+          <label class="st-field st-field--wide"><span>Headline da home</span><input data-path="content.heroTitle"></label>
+          <label class="st-field st-field--wide"><span>Texto de apoio</span><textarea data-path="content.heroText" rows="2"></textarea></label>
+          <label class="st-field st-field--wide"><span>Headline da localização</span><input data-path="content.locationHeadline"></label>
+          <label class="st-field st-field--wide"><span>Sobre a cidade</span><textarea data-path="content.about" rows="3"></textarea></label>
+          <label class="st-field st-field--wide"><span>Diferenciais · um por linha</span><textarea data-path="content.differentials" data-format="lines" rows="3"></textarea></label>
+        </div>
+      </section>
+
+      <section class="st-section">
+        <header class="st-section__head">
+          <span class="st-section__num">07</span>
+          <div><h2>SEO e compartilhamento</h2><p>Título e descrição usados pelo navegador e pelos buscadores.</p></div>
+        </header>
+        <div class="st-grid">
+          <label class="st-field st-field--wide"><span>Título da página</span><input data-path="seo.title"></label>
+          <label class="st-field st-field--wide"><span>Descrição</span><textarea data-path="seo.description" rows="3"></textarea></label>
+        </div>
+      </section>
+
+      <section class="st-section">
+        <header class="st-section__head">
+          <span class="st-section__num">08</span>
+          <div><h2>Publicação</h2><p>Publicado aparece no seletor de clientes; rascunho só abre pelo link direto.</p></div>
+        </header>
+        <div class="st-grid">
+          <label class="st-field"><span>Status</span>
+            <select data-path="status">
+              <option value="draft">Rascunho</option>
+              <option value="published">Publicado</option>
+            </select>
+          </label>
+          <label class="st-field"><span>Vertical</span>
+            <select data-path="vertical">
+              <option value="imobiliaria">Imobiliária</option>
+              <option value="hotel">Hotel</option>
+            </select>
+          </label>
+          <label class="st-check st-check--inline"><input type="checkbox" data-path="demo.badge"><span>Mostrar selo de demonstração</span></label>
+          <div class="st-field st-field--wide">
+            <span>Link público</span>
+            <div class="st-linkbox">
+              <input id="public-link" type="text" readonly>
+              <button type="button" class="st-btn" id="copy-public-link">Copiar</button>
+            </div>
+            <small>O slug não muda depois que o cliente é criado.</small>
+          </div>
+        </div>
+      </section>
+
+      <div class="st-form__foot">
+        <p>Salvo em <b>killermk/interlex-demos</b>. A publicação no site é imediata após o salvamento.</p>
+        <button type="button" class="st-btn st-btn--primary" id="save-bottom">Salvar cliente</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<dialog class="st-dialog" id="new-dialog" aria-labelledby="new-title">
+  <form id="new-form" novalidate>
+    <header class="st-dialog__head">
+      <div><p class="eyebrow">Novo cliente</p><h2 id="new-title">Criar demonstração</h2></div>
+      <button type="button" class="st-dialog__close" data-close-new aria-label="Fechar">×</button>
+    </header>
+    <div class="st-dialog__body">
+      <div class="st-grid">
+        <label class="st-field st-field--wide"><span>Nome do cliente</span><input id="new-name" required autocomplete="organization"></label>
+        <label class="st-field st-field--wide"><span>Slug do link</span><input id="new-slug" required pattern="[a-z0-9][a-z0-9-]{1,40}" placeholder="soares-imoveis"><small>Letras minúsculas, números e hífen.</small></label>
+        <label class="st-field"><span>Cidade</span><input id="new-city"></label>
+        <label class="st-field"><span>Estado</span><input id="new-state" maxlength="2" placeholder="SP"></label>
+        <label class="st-field st-field--wide"><span>Modelo</span>
+          <select id="new-template">
+            <option value="blank">Começar em branco</option>
+            <option value="copy">Copiar o cliente atual</option>
+          </select>
+        </label>
+      </div>
+      <p class="st-error" id="new-error" role="alert" hidden></p>
+    </div>
+    <footer class="st-dialog__foot">
+      <button type="button" class="st-btn st-btn--quiet" data-close-new>Cancelar</button>
+      <button type="submit" class="st-btn st-btn--primary">Criar cliente</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog class="st-dialog" id="share-dialog" aria-labelledby="share-title">
+  <div class="st-dialog__head">
+    <div><p class="eyebrow">Link do cliente</p><h2 id="share-title">Compartilhar demonstração</h2></div>
+    <button type="button" class="st-dialog__close" id="share-close" aria-label="Fechar">×</button>
+  </div>
+  <div class="st-dialog__body">
+    <div class="st-share">
+      <div class="st-share__copy">
+        <label for="share-url">Endereço público</label>
+        <div class="st-linkbox">
+          <input id="share-url" type="text" readonly>
+          <button type="button" class="st-btn" id="share-copy">Copiar</button>
+        </div>
+        <p class="st-share__hint" id="share-hint">O link abre a demonstração na frente 01. O QR code leva ao mesmo endereço.</p>
+        <a class="st-btn st-btn--ghost" id="share-open" href="#" target="_blank" rel="noopener">Abrir em nova aba</a>
+      </div>
+      <figure class="st-qr">
+        <img id="share-qr" alt="QR code do link do cliente" width="200" height="200">
+        <figcaption>QR do link</figcaption>
+      </figure>
+    </div>
+  </div>
+</dialog>
+
+<template id="neighborhood-template">
+  <div class="st-nh">
+    <label class="st-field"><span>Bairro</span><input data-nh="name"></label>
+    <label class="st-field"><span>Nota curta</span><input data-nh="note"></label>
+    <label class="st-check st-check--inline"><input type="checkbox" data-nh="highlight"><span>Destacar</span></label>
+    <button type="button" class="st-remove" data-remove-nh aria-label="Remover bairro">×</button>
+  </div>
+</template>
+
+<template id="property-template">
+  <details class="st-prop">
+    <summary class="st-prop__summary">
+      <span class="st-prop__num"></span>
+      <span class="st-prop__title">Novo imóvel</span>
+      <span class="st-prop__price"></span>
+    </summary>
+    <div class="st-prop__body">
+      <div class="st-grid">
+        <label class="st-field st-field--wide"><span>Título</span><input data-prop="title"></label>
+        <label class="st-field"><span>Tipo</span>
+          <select data-prop="type"><option>Casa</option><option>Apartamento</option><option>Sobrado</option><option>Terreno</option><option>Comercial</option></select>
+        </label>
+        <label class="st-field"><span>Finalidade</span>
+          <select data-prop="purpose"><option>Venda</option><option>Aluguel</option><option>Temporada</option></select>
+        </label>
+        <label class="st-field"><span>Bairro</span><input data-prop="neighborhood"></label>
+        <label class="st-field st-field--wide"><span>Endereço</span><input data-prop="street" placeholder="Rua Monte Carmelo, 210"></label>
+        <label class="st-field"><span>Preço</span><input data-prop="price" placeholder="R$ 780.000"></label>
+        <label class="st-field"><span>Nota de preço</span><input data-prop="priceNote" placeholder="Venda · R$ 2.437/m²"></label>
+        <label class="st-field"><span>Quartos</span><input data-prop="bedrooms" type="number" min="0" step="1"></label>
+        <label class="st-field"><span>Banheiros</span><input data-prop="bathrooms" type="number" min="0" step="1"></label>
+        <label class="st-field"><span>Vagas</span><input data-prop="parking" type="number" min="0" step="1"></label>
+        <label class="st-field"><span>Área</span><input data-prop="area" placeholder="320 m²"></label>
+        <label class="st-field"><span>Selo</span><input data-prop="badge" placeholder="Exclusividade"></label>
+        <label class="st-field"><span>Código</span><input data-prop="code" placeholder="VS-0210"></label>
+        <label class="st-field st-field--wide"><span>Foto · URL ou caminho</span><input data-prop="image" placeholder="assets/img/property-06.jpg"></label>
+        <label class="st-field st-field--wide"><span>Descrição</span><textarea data-prop="description" rows="2"></textarea></label>
+        <label class="st-check st-check--inline"><input type="checkbox" data-prop="featured"><span>Destacar na home</span></label>
+      </div>
+      <div class="st-prop__foot"><button type="button" class="st-remove" data-remove-prop>Remover imóvel</button></div>
+    </div>
+  </details>
+</template>
+
+<div class="st-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+  </defs>
+</svg>
+
+<script src="assets/tenant-core.js"></script>
+<script src="assets/studio.js"></script>
+</body>
+</html>

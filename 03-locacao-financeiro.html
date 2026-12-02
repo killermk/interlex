@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="02/12/2026 12:19 (Brasília), GitHub Pages, commit 2941d8d">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("present") === "1") document.documentElement.classList.add("is-presenting");
+  if (params.get("embed") === "1") document.documentElement.classList.add("tenant-embed");
+})();
+</script>
+
+<link rel="icon" href="assets/favicon.svg?v=20261201" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=20261201" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="favicon.ico?v=20261201">
+<link rel="apple-touch-icon" href="assets/favicon-180.png?v=20261201">
+<title>03 · Locação e financeiro — iMoview</title>
+<meta name="description" content="Canvas da frente 03: contratos, cobranças, repasses e conciliação.">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/canvas.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/tenant.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  .app .page-head { margin-bottom: 12px; padding-bottom: 12px; }
+  .app .page-head .was-h1 { font-size: 24px; }
+  .app .metric { padding: 11px 13px; }
+  .app .metric__value { font-size: 22px; margin-top: 7px; }
+  .app .metric__bottom { margin-top: 5px; }
+  .app .metric__bar { margin-top: 8px; }
+  .app .panel__head { padding: 9px 13px; }
+  .app .panel__body { padding: 11px 13px; }
+  .page-actions .btn { height: 30px; font-size: 9.5px; }
+  .page-head .sub { font-size: 10px; }
+
+  .contract-title { display: flex; align-items: center; gap: 10px; }
+  .contract-title .was-h1 { font-size: 23px; }
+  .contract-meta { display: flex; align-items: center; gap: 7px; font-size: 8.5px; color: var(--ink-3); margin-top: 4px; }
+  .contract-meta span { display: inline-flex; align-items: center; gap: 4px; }
+  .contract-meta i { width: 2px; height: 2px; border-radius: 50%; background: var(--line-strong); }
+
+  .contract-grid { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, .78fr); gap: 12px; }
+  .panel-tight .panel__head { padding: 9px 13px; }
+  .timeline { padding: 6px 13px 10px; }
+  .tl-item { display: grid; grid-template-columns: 64px 14px 1fr; gap: 9px; position: relative; padding: 8px 0; }
+  .tl-item__date { font-size: 8.5px; color: var(--ink-3); text-align: right; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  .tl-item__rail { position: relative; display: flex; justify-content: center; }
+  .tl-item__rail::before { content: ""; position: absolute; top: 11px; bottom: -18px; width: 1px; background: var(--line); }
+  .tl-item:last-child .tl-item__rail::before { display: none; }
+  .tl-item__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--line-strong); margin-top: 3px; position: relative; z-index: 1; }
+  .tl-item__dot--done { background: var(--accent); border-color: var(--accent); }
+  .tl-item__dot--current { background: var(--surface); border-color: var(--brass); box-shadow: 0 0 0 3px var(--brass-soft); }
+  .tl-item__dot--warn { background: var(--warning-soft); border-color: var(--warning); }
+  .tl-item__body b { display: block; font-size: 10px; font-weight: 600; line-height: 1.3; }
+  .tl-item__body p { font-size: 9px; color: var(--ink-3); line-height: 1.4; margin-top: 2px; }
+  .tl-item__body .badge { margin-top: 4px; }
+  .tl-item__when { font-size: 8px; color: var(--ink-3); margin-top: 3px; }
+
+  .party-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 11px 13px 13px; }
+  .party { border: 1px solid var(--line); padding: 9px 10px; background: var(--base); }
+  .party__top { display: flex; align-items: center; gap: 6px; }
+  .party .avatar { width: 22px; height: 22px; font-size: 8px; }
+  .party b { font-size: 9.5px; font-weight: 600; display: block; line-height: 1.2; }
+  .party__top > div span { font-size: 8px; color: var(--ink-3); display: block; margin-top: 1px; }
+  .party p { font-size: 8.5px; color: var(--ink-2); line-height: 1.45; margin-top: 6px; border-top: 1px solid var(--line); padding-top: 6px; }
+
+  .finance-box { padding: 11px 13px; border-bottom: 1px solid var(--line); }
+  .finance-box:last-child { border-bottom: 0; }
+  .finance-line { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; font-size: 9.5px; color: var(--ink-2); }
+  .finance-line b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .finance-line--total { border-top: 1px solid var(--line-strong); margin-top: 4px; padding-top: 7px; font-size: 10px; }
+  .finance-line--total b { font-family: var(--font-display); font-size: 17px; font-weight: 450; }
+  .mini-charges { display: grid; gap: 0; }
+  .mini-charge { display: flex; align-items: center; gap: 7px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 8.5px; }
+  .mini-charge:last-child { border-bottom: 0; }
+  .mini-charge span { color: var(--ink-3); width: 42px; }
+  .mini-charge b { font-size: 9px; font-weight: 550; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .mini-charge .badge { margin-left: auto; height: 18px; font-size: 7.5px; }
+  .doc-row { display: flex; align-items: center; gap: 7px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .doc-row:last-child { border-bottom: 0; }
+  .doc-row .icon { color: var(--ink-3); }
+  .doc-row b { display: block; font-size: 8.5px; font-weight: 550; line-height: 1.2; }
+  .doc-row span { display: block; font-size: 7.5px; color: var(--ink-3); margin-top: 1px; }
+  .doc-row .icon:last-child { margin-left: auto; color: var(--ink-3); }
+
+  /* Financeiro */
+  .cashflow { padding: 10px 13px 8px; }
+  .cashflow svg { width: 100%; height: 148px; display: block; }
+  .cashflow__labels { display: flex; justify-content: space-between; padding: 0 4px 0 34px; font-size: 7.5px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
+  .cashflow__legend { display: flex; gap: 12px; font-size: 8px; color: var(--ink-3); align-items: center; }
+  .cashflow__legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .cashflow__legend i { width: 10px; height: 2px; background: var(--accent); }
+  .cashflow__legend i.repasse { background: var(--brass); }
+  .delinq { padding: 11px 13px; }
+  .delinq-row { display: grid; grid-template-columns: 56px 1fr 36px; align-items: center; gap: 8px; margin-bottom: 9px; font-size: 8.5px; color: var(--ink-3); }
+  .delinq-bar { height: 6px; background: var(--surface-sunken); position: relative; }
+  .delinq-bar::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--warning); }
+  .delinq-row:nth-child(2) .delinq-bar::after { background: var(--danger); }
+  .delinq-row b { text-align: right; color: var(--ink); font-size: 8.5px; font-variant-numeric: tabular-nums; }
+  .top-debtors { border-top: 1px solid var(--line); margin-top: 11px; padding-top: 7px; }
+  .debtor { display: flex; align-items: center; gap: 6px; padding: 5px 0; font-size: 8.5px; }
+  .debtor b { font-weight: 550; }
+  .debtor span { color: var(--ink-3); margin-left: auto; font-variant-numeric: tabular-nums; }
+  .debtor .badge { margin-left: 0; }
+
+  .charge-table td { padding: 8px 10px; font-size: 9.5px; }
+  .charge-table th { padding: 7px 10px; font-size: 7.5px; }
+  .charge-table .code { font-size: 8.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .charge-table .value { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .repasse-item { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; padding: 8px 0; border-bottom: 1px solid var(--line); align-items: center; }
+  .repasse-item:last-child { border-bottom: 0; }
+  .repasse-item b { font-size: 9.5px; font-weight: 600; }
+  .repasse-item span { font-size: 8px; color: var(--ink-3); }
+  .repasse-item strong { font-size: 10px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .repasse-item .badge { grid-column: 2; justify-self: end; margin-top: 2px; height: 18px; font-size: 7.5px; }
+  .recon-note { display: flex; gap: 7px; align-items: flex-start; padding: 9px 13px; background: var(--warning-soft); border-top: 1px solid color-mix(in srgb, var(--warning) 18%, transparent); }
+  .recon-note .icon { color: var(--warning); margin-top: 1px; }
+  .recon-note p { font-size: 8.5px; color: var(--warning); line-height: 1.4; }
+  .recon-note b { color: var(--warning); }
+
+  /* Cobrança / estado */
+  .invoice { border: 1px solid var(--line-strong); background: var(--surface-raised); margin: 0 13px 12px; }
+  .invoice__head { display: flex; justify-content: space-between; align-items: center; padding: 10px 13px; border-bottom: 1px solid var(--line); }
+  .invoice__brand { font-family: var(--font-display); font-size: 12px; letter-spacing: .14em; font-weight: 500; }
+  .invoice__brand span { display: block; font-family: var(--font-text); font-size: 6.5px; letter-spacing: .22em; color: var(--ink-3); margin-top: 2px; }
+  .invoice__code { font-size: 8px; color: var(--ink-3); text-align: right; font-variant-numeric: tabular-nums; }
+  .invoice__body { display: grid; grid-template-columns: 1fr 1fr 130px; gap: 12px; padding: 12px 13px; }
+  .invoice__field label { display: block; font-size: 6.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 2px; }
+  .invoice__field b { display: block; font-size: 9px; font-weight: 550; line-height: 1.35; }
+  .invoice__field span { display: block; font-size: 8px; color: var(--ink-3); margin-top: 2px; }
+  .invoice__amount { text-align: right; border-left: 1px solid var(--line); padding-left: 12px; }
+  .invoice__amount strong { display: block; font-family: var(--font-display); font-size: 22px; font-weight: 430; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .invoice__amount span { display: block; font-size: 7px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-top: 3px; }
+  .invoice__barcode { border-top: 1px dashed var(--line); padding: 9px 13px; display: flex; align-items: center; gap: 12px; }
+  .invoice__bars { display: flex; align-items: stretch; gap: 2px; height: 24px; flex: 1; opacity: .75; }
+  .invoice__bars i { display: block; background: var(--ink); width: 1px; }
+  .invoice__barcode code { font-family: var(--font-text); font-size: 6.5px; color: var(--ink-3); letter-spacing: .04em; white-space: nowrap; }
+  .invoice__foot { padding: 6px 13px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 7px; color: var(--ink-3); letter-spacing: .04em; }
+
+  .attempts { padding: 3px 13px 8px; }
+  .attempt { display: grid; grid-template-columns: 66px 1fr 94px 92px; gap: 8px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .attempt:last-child { border-bottom: 0; }
+  .attempt__gw { font-size: 8.5px; font-weight: 600; }
+  .attempt__gw span { display: block; font-size: 7px; color: var(--ink-3); font-weight: 400; margin-top: 1px; }
+  .attempt__id { font-size: 7.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .attempt__time { font-size: 8px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .attempt .badge { justify-self: end; height: 18px; font-size: 7px; }
+
+  .state-panel { padding: 6px 14px 12px; }
+  .state-step { display: grid; grid-template-columns: 18px 1fr auto; gap: 7px; position: relative; padding: 8px 0; align-items: start; }
+  .state-step::before { content: ""; position: absolute; left: 6.5px; top: 22px; bottom: -12px; width: 1px; background: var(--line); }
+  .state-step:last-child::before { display: none; }
+  .state-step__mark { width: 14px; height: 14px; border: 1px solid var(--line-strong); background: var(--surface); border-radius: 50%; margin-top: 1px; display: grid; place-items: center; position: relative; z-index: 1; color: var(--ink-3); }
+  .state-step--done .state-step__mark { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .state-step--current .state-step__mark { border-color: var(--brass); box-shadow: 0 0 0 3px var(--brass-soft); }
+  .state-step--future b { color: var(--ink-2); }
+.state-step--future p, .state-step--future time { color: var(--ink-3); }
+.state-step--future .state-step__mark { border-style: dashed; }
+  .state-step b { display: block; font-size: 9.5px; font-weight: 600; line-height: 1.25; }
+  .state-step p { font-size: 8px; color: var(--ink-3); line-height: 1.4; margin-top: 2px; }
+  .state-step time { font-size: 7.5px; color: var(--ink-3); white-space: nowrap; margin-top: 1px; }
+  .state-note { margin: 6px 13px 0; padding: 8px 9px; background: var(--warning-soft); border-left: 2px solid var(--warning); font-size: 8px; color: var(--warning); line-height: 1.45; }
+  .state-note b { font-weight: 650; }
+  .repasses-box { padding: 2px 13px 8px; }
+  .repasse-line { display: flex; justify-content: space-between; padding: 5px 0; font-size: 8.5px; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+  .repasse-line b { color: var(--ink); font-weight: 550; font-variant-numeric: tabular-nums; }
+  .repasse-line--total { border-bottom: 0; border-top: 1px solid var(--line-strong); margin-top: 3px; padding-top: 7px; font-size: 9px; }
+  .repasse-line--total b { font-family: var(--font-display); font-size: 16px; font-weight: 450; }
+  .retained { display: inline-flex; align-items: center; gap: 5px; font-size: 8px; color: var(--warning); background: var(--warning-soft); padding: 4px 6px; margin-top: 7px; }
+  .audit-mini { padding: 2px 13px 8px; }
+  .audit-mini__row { display: flex; gap: 7px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 8px; color: var(--ink-2); line-height: 1.4; }
+  .audit-mini__row:last-child { border-bottom: 0; }
+  .audit-mini__row .dot { margin-top: 4px; background: var(--brass); }
+  .audit-mini__row b { font-weight: 600; color: var(--ink); }
+  .audit-mini__row time { margin-left: auto; color: var(--ink-3); white-space: nowrap; font-size: 7.5px; }
+
+  .charge-hero { display: flex; align-items: center; gap: 12px; }
+  .charge-hero .was-h1 { font-size: 23px; }
+  .charge-hero .badge { margin-top: 5px; }
+  .charge-hero__meta { font-size: 8.5px; color: var(--ink-3); margin-top: 5px; }
+  .charge-layout { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, .68fr); gap: 12px; }
+  .charge-col { display: grid; gap: 12px; align-content: start; }
+  .panel--flat .panel__head { border-bottom: 1px solid var(--line); }
+  .event-row { display: flex; gap: 7px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 8.5px; line-height: 1.4; }
+  .event-row:last-child { border-bottom: 0; }
+  .event-row time { width: 48px; flex: 0 0 48px; color: var(--ink-3); font-size: 7.5px; font-variant-numeric: tabular-nums; }
+  .event-row b { font-weight: 600; }
+  .event-row .source { margin-left: auto; font-size: 7px; color: var(--ink-3); letter-spacing: .04em; white-space: nowrap; }
+  .scope-box .was-h3 { font-size: 1.17em; }
+</style>
+<script>
+(function () {
+  var icon = document.createElement("link");
+  icon.rel = "icon";
+  icon.type = "image/svg+xml";
+  icon.href = "assets/favicon.svg?v=" + Date.now();
+  document.head.appendChild(icon);
+})();
+</script>
+</head>
+<body class="review-body">
+<header class="reviewbar">
+  <div class="reviewbar__inner">
+    <a class="reviewbar__brand" href="index.html"><span class="reviewbar__wordmark">iMoview</span><span class="reviewbar__sub">Design review · Fase 0</span></a>
+    <nav class="reviewbar__nav" aria-label="Frentes do ecossistema">
+      <a href="index.html"><span class="idx">00</span> Visão geral</a>
+      <a href="01-site.html"><span class="idx">01</span> Site</a>
+      <a href="02-gestao.html"><span class="idx">02</span> Gestão</a>
+      <a href="03-locacao-financeiro.html" aria-current="page"><span class="idx">03</span> Locação · Financeiro</a>
+      <a href="04-portal.html"><span class="idx">04</span> Portal</a>
+      <a href="05-app.html"><span class="idx">05</span> App · PWA</a>
+      <a href="06-crm.html"><span class="idx">06</span> CRM</a>
+      <a href="07-arquitetura.html"><span class="idx">07</span> Arquitetura</a>
+    </nav>
+    <div class="reviewbar__status"><span class="dot"></span> Em aprovação</div>
+  </div>
+</header>
+
+<main class="review-main">
+  <header class="front-head">
+    <div class="front-head__index">03</div>
+    <div>
+      <p class="eyebrow eyebrow--on-dark" style="color:var(--brass-soft)">Frente 03 · Locação e financeiro</p>
+      <h1 class="front-head__title">Contrato e dinheiro não podem contar histórias diferentes.</h1>
+      <p class="front-head__lede">O ciclo da locação e o estado financeiro derivam do mesmo contrato. Cobrança enviada ao gateway não é pagamento; repasse só existe depois de dinheiro confirmado. A interface expõe essa disciplina em vez de escondê-la.</p>
+    </div>
+    <div class="front-head__meta">
+      <span class="stamp"><span class="dot"></span> Conceito · 5 telas</span>
+      <dl><dt>Superfície</dt><dd>Operação financeira</dd></dl>
+      <dl><dt>Regra crítica</dt><dd>Estado confirmado</dd></dl>
+      <dl><dt>Rastro</dt><dd>Eventos + idempotência</dd></dl>
+    </div>
+  </header>
+
+  <section class="board" aria-labelledby="l1">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">01 · Contrato de locação</p>
+        <h2 class="board__title" id="l1">Tudo o que sustenta o contrato, em uma leitura só.</h2>
+        <p class="board__desc">Partes, garantia, cronologia, vistorias e financeiro do contrato. Cada evento é uma transição de estado rastreável, não uma anotação solta.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="950">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Contrato</b> · desktop</span><span>1440 × 950 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen app" style="height:950px">
+          <aside class="app__rail">
+            <div class="rail__brand"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Gestão</small></div></div>
+            <div class="rail__org"><span class="rail__org__avatar">IT</span><div><b>Iterlex Imóveis</b><span>Unidade Aparecida · matriz</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+            <nav class="rail__nav" aria-label="Navegação principal">
+              <div class="rail__label">Visão geral</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-grid"/></svg>Painel</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-calendar"/></svg>Minha agenda<span class="count">4</span></a>
+              <div class="rail__label">Operação</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-building"/></svg>Imóveis<span class="count">128</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-users"/></svg>Pessoas</a>
+              <a class="rail__link is-active" href="#"><svg class="icon"><use href="#i-file"/></svg>Contratos<span class="count">142</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-check-circle"/></svg>Vistorias<span class="count">6</span></a>
+              <div class="rail__label">Financeiro</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-receipt"/></svg>Cobranças</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Repasses<span class="count">14</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-refresh"/></svg>Conciliação</a>
+              <div class="rail__label">Relacionamento</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-message"/></svg>Atendimento<span class="count">7</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-target"/></svg>CRM</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-megaphone"/></svg>Campanhas</a>
+              <div class="rail__label">Sistema</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-chart"/></svg>Relatórios</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-shield"/></svg>Equipe e permissões</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-database"/></svg>Auditoria</a>
+            </nav>
+            <div class="rail__foot"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora · Aparecida</span></div><svg class="icon icon--sm"><use href="#i-logout"/></svg></div>
+          </aside>
+          <div class="app__body">
+            <header class="app__topbar">
+              <div class="crumbs">Locação <span>/</span> <a href="#">Contratos</a> <span>/</span> <b>LOC-2026-0142</b></div>
+              <div class="topbar__search"><div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar contrato, imóvel ou pessoa" aria-label="Busca"><kbd>⌘K</kbd></div></div>
+              <div class="topbar__actions"><button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button><button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button><span class="topbar__divider"></span><button class="btn btn--quiet" type="button" style="height:31px;font-size:10px"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Novo</button><div class="topbar__user"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div></div>
+            </header>
+            <div class="app__content">
+              <div class="page-head">
+                <div>
+                  <div class="contract-title"><p class="eyebrow">Locação · contrato ativo</p><span class="badge badge--success">Ativo</span><span class="badge badge--neutral">LOC-2026-0142</span></div>
+                  <h3 class="was-h1">Rafael Nogueira · AL-1420</h3>
+                  <div class="contract-meta"><span><svg class="icon icon--sm"><use href="#i-calendar"/></svg>22 out 2026 — 21 out 2028</span><i></i><span>24 meses</span><i></i><span>Reajuste em out 2027 · IGP-M</span><i></i><span>Atualizado há 2h</span></div>
+                </div>
+                <div class="page-head__actions page-actions">
+                  <button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-download"/></svg>Baixar contrato</button>
+                  <button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-more"/></svg>Mais</button>
+                  <button class="btn btn--primary" type="button"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Registrar evento</button>
+                </div>
+              </div>
+
+              <div class="grid-4">
+                <div class="metric"><div class="metric__top"><span class="metric__label">Aluguel mensal</span><svg class="icon icon--sm metric__icon"><use href="#i-dollar"/></svg></div><div class="metric__value">R$ 2.400</div><div class="metric__bottom"><span>Vence todo dia 10</span></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Próximo vencimento</span><svg class="icon icon--sm metric__icon"><use href="#i-calendar"/></svg></div><div class="metric__value">10 nov</div><div class="metric__bottom"><span class="metric__delta" style="color:var(--warning)">em 19 dias</span><span>· 1ª cobrança</span></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Em aberto</span><svg class="icon icon--sm metric__icon"><use href="#i-receipt"/></svg></div><div class="metric__value">R$ 0,00</div><div class="metric__bottom"><span class="metric__delta metric__delta--up"><svg class="icon" style="width:10px;height:10px"><use href="#i-check"/></svg>em dia</span><span>3 cobranças pagas</span></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Garantia</span><svg class="icon icon--sm metric__icon"><use href="#i-shield"/></svg></div><div class="metric__value" style="font-size:19px">Seguro-fiança</div><div class="metric__bottom"><span>Apólice 8842-1 · 3 meses</span></div></div>
+              </div>
+
+              <div class="contract-grid" style="margin-top:12px">
+                <div class="charge-col">
+                  <section class="panel" aria-labelledby="tl-title">
+                    <div class="panel__head"><div><div class="panel__title" id="tl-title">Cronologia do contrato</div><div class="panel__sub">Transições registradas com autor e horário</div></div><a class="panel__link" href="#">Ver trilha completa <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                    <div class="timeline">
+                      <div class="tl-item"><div class="tl-item__date">02 out<br>14:20</div><div class="tl-item__rail"><span class="tl-item__dot tl-item__dot--done"></span></div><div class="tl-item__body"><b>Proposta registrada</b><p>Rafael Nogueira · R$ 2.400/mês · 24 meses</p><span class="tl-item__when">por Camila Torres</span></div></div>
+                      <div class="tl-item"><div class="tl-item__date">05 out<br>09:10</div><div class="tl-item__rail"><span class="tl-item__dot tl-item__dot--done"></span></div><div class="tl-item__body"><b>Análise de crédito aprovada</b><p>Score 842 · garantia seguro-fiança validada</p><span class="tl-item__when">por Rafael Nogueira</span></div></div>
+                      <div class="tl-item"><div class="tl-item__date">08 out<br>16:45</div><div class="tl-item__rail"><span class="tl-item__dot tl-item__dot--done"></span></div><div class="tl-item__body"><b>Contrato gerado e enviado</b><p>Minuta v3 · assinatura digital · D4Sign</p><span class="tl-item__when">por Marina Costa</span></div></div>
+                      <div class="tl-item"><div class="tl-item__date">22 out<br>10:32</div><div class="tl-item__rail"><span class="tl-item__dot tl-item__dot--done"></span></div><div class="tl-item__body"><b>Contrato assinado por todas as partes</b><span class="badge badge--success">Assinado</span><span class="tl-item__when">às 10:32 · hash 6f2a…c91</span></div></div>
+                      <div class="tl-item"><div class="tl-item__date">22 out<br>14:00</div><div class="tl-item__rail"><span class="tl-item__dot tl-item__dot--current"></span></div><div class="tl-item__body"><b>Vistoria de entrada</b><p>Agendada com o inquilino · 48 fotos previstas</p><span class="badge badge--warning">Hoje</span></div></div>
+                      <div class="tl-item"><div class="tl-item__date">10 nov<br>—</div><div class="tl-item__rail"><span class="tl-item__dot"></span></div><div class="tl-item__body"><b>Primeira cobrança</b><p>R$ 2.400 · PIX ou boleto · vencimento dia 10</p><span class="tl-item__when">agendada automaticamente</span></div></div>
+                    </div>
+                  </section>
+
+                  <section class="panel" aria-labelledby="parties-title">
+                    <div class="panel__head"><div><div class="panel__title" id="parties-title">Partes, garantia e vínculos</div><div class="panel__sub">Cada vínculo concede acesso explícito ao Portal do Cliente</div></div><a class="panel__link" href="#">Editar <svg class="icon icon--sm"><use href="#i-edit"/></svg></a></div>
+                    <div class="party-grid">
+                      <div class="party"><div class="party__top"><span class="avatar">RN</span><div><b>Rafael Nogueira</b><span>Inquilino · CPF ***.482.190-**</span></div></div><p>rafael.nogueira@email.com<br>(12) 99812-4402 · vínculo ativo</p></div>
+                      <div class="party"><div class="party__top"><span class="avatar avatar--brass">HD</span><div><b>Helena Duarte</b><span>Proprietária · CPF ***.109.884-**</span></div></div><p>helena@duarte.com.br<br>(12) 98104-2288 · 3 imóveis</p></div>
+                      <div class="party"><div class="party__top"><span class="avatar avatar--ink"><svg class="icon icon--sm"><use href="#i-shield"/></svg></span><div><b>Porto Seguro</b><span>Garantia · seguro-fiança</span></div></div><p>Apólice 8842-1 · cobertura 3 meses<br>Validade 22 out 2026 — 21 out 2028</p></div>
+                    </div>
+                  </section>
+                </div>
+
+                <div class="charge-col">
+                  <section class="panel" aria-labelledby="fin-title">
+                    <div class="panel__head"><div><div class="panel__title" id="fin-title">Financeiro do contrato</div><div class="panel__sub">Competência outubro · ciclo fechado</div></div><span class="badge badge--success">Em dia</span></div>
+                    <div class="finance-box">
+                      <div class="finance-line"><span>Aluguel</span><b>R$ 2.400,00</b></div>
+                      <div class="finance-line"><span>Taxa de administração · 8%</span><b>− R$ 192,00</b></div>
+                      <div class="finance-line"><span>Seguro-fiança · repassado</span><b>− R$ 28,00</b></div>
+                      <div class="finance-line finance-line--total"><span>Repasse líquido à proprietária</span><b>R$ 2.180,00</b></div>
+                    </div>
+                    <div class="finance-box">
+                      <div class="eyebrow" style="font-size:7.5px;margin-bottom:5px">Últimas cobranças</div>
+                      <div class="mini-charges">
+                        <div class="mini-charge"><span>10/10</span><b>R$ 2.400</b><span class="badge badge--success">Pago</span></div>
+                        <div class="mini-charge"><span>10/09</span><b>R$ 2.400</b><span class="badge badge--success">Pago</span></div>
+                        <div class="mini-charge"><span>10/08</span><b>R$ 2.400</b><span class="badge badge--success">Pago</span></div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="panel" aria-labelledby="docs-title">
+                    <div class="panel__head"><div><div class="panel__title" id="docs-title">Documentos</div><div class="panel__sub">Acesso controlado · versão vigente</div></div><span class="badge badge--neutral">4</span></div>
+                    <div style="padding:3px 13px 8px">
+                      <div class="doc-row"><svg class="icon icon--sm"><use href="#i-file"/></svg><div><b>Contrato assinado</b><span>PDF · 2,4 MB · 22/10/2026</span></div><svg class="icon icon--sm"><use href="#i-download"/></svg></div>
+                      <div class="doc-row"><svg class="icon icon--sm"><use href="#i-file"/></svg><div><b>Laudo de vistoria de entrada</b><span>Aguardando conclusão · hoje 14h</span></div><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></div>
+                      <div class="doc-row"><svg class="icon icon--sm"><use href="#i-shield"/></svg><div><b>Apólice de seguro-fiança</b><span>PDF · 840 KB · vigente</span></div><svg class="icon icon--sm"><use href="#i-download"/></svg></div>
+                      <div class="doc-row"><svg class="icon icon--sm"><use href="#i-file"/></svg><div><b>Comprovante de renda</b><span>PDF · 1,1 MB · sigiloso</span></div><svg class="icon icon--sm"><use href="#i-lock"/></svg></div>
+                    </div>
+                  </section>
+
+                  <section class="panel" style="border-color:var(--brass)">
+                    <div class="panel__head" style="border-bottom-color:var(--line)"><div><div class="panel__title">Vistoria de entrada</div><div class="panel__sub">Hoje · 14h00 · Marina Costa</div></div><span class="badge badge--warning">Agendada</span></div>
+                    <div class="panel__body" style="display:flex;gap:9px;align-items:center"><svg class="icon icon--lg" style="color:var(--brass)"><use href="#i-camera"/></svg><div style="font-size:8.5px;color:var(--ink-3);line-height:1.45">Checklist de 48 itens, fotos com carimbo de tempo e assinatura digital do inquilino.</div><button class="btn btn--quiet btn--sm" type="button" style="margin-left:auto;white-space:nowrap">Abrir</button></div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">03.1</span><p>A vigência, o reajuste e a garantia vêm do contrato; o financeiro é derivado, não digitado duas vezes. O documento sigiloso mostra ícone de bloqueio em vez de um link que falharia na autorização.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="l2">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">02 · Financeiro</p>
+        <h2 class="board__title" id="l2">Receber, repassar e conciliar — com o mesmo critério.</h2>
+        <p class="board__desc">A carteira do mês, o caixa e a inadimplência na mesma leitura. “Aguardando confirmação” é um estado visível e distinto de “pago”; a conciliação tem entrada própria.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="920">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Financeiro</b> · desktop</span><span>1440 × 920 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen app" style="height:920px">
+          <aside class="app__rail">
+            <div class="rail__brand"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Gestão</small></div></div>
+            <div class="rail__org"><span class="rail__org__avatar">IT</span><div><b>Iterlex Imóveis</b><span>Unidade Aparecida · matriz</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+            <nav class="rail__nav" aria-label="Navegação principal">
+              <div class="rail__label">Visão geral</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-grid"/></svg>Painel</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-calendar"/></svg>Minha agenda<span class="count">4</span></a>
+              <div class="rail__label">Operação</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-building"/></svg>Imóveis<span class="count">128</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-users"/></svg>Pessoas</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-file"/></svg>Contratos<span class="count">142</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-check-circle"/></svg>Vistorias<span class="count">6</span></a>
+              <div class="rail__label">Financeiro</div>
+              <a class="rail__link is-active" href="#"><svg class="icon"><use href="#i-receipt"/></svg>Cobranças</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Repasses<span class="count">14</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-refresh"/></svg>Conciliação</a>
+              <div class="rail__label">Relacionamento</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-message"/></svg>Atendimento<span class="count">7</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-target"/></svg>CRM</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-megaphone"/></svg>Campanhas</a>
+              <div class="rail__label">Sistema</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-chart"/></svg>Relatórios</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-shield"/></svg>Equipe e permissões</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-database"/></svg>Auditoria</a>
+            </nav>
+            <div class="rail__foot"><span class="avatar">RN</span><div><b>Rafael Nogueira</b><span>Financeiro · matriz</span></div><svg class="icon icon--sm"><use href="#i-logout"/></svg></div>
+          </aside>
+          <div class="app__body">
+            <header class="app__topbar">
+              <div class="crumbs">Financeiro <span>/</span> <b>Cobranças</b></div>
+              <div class="topbar__search"><div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar cobrança, contrato ou pessoa" aria-label="Busca"><kbd>⌘K</kbd></div></div>
+              <div class="topbar__actions"><button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button><button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button><span class="topbar__divider"></span><button class="btn btn--quiet" type="button" style="height:31px;font-size:10px"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Novo</button><div class="topbar__user"><span class="avatar">RN</span><div><b>Rafael Nogueira</b><span>Financeiro</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div></div>
+            </header>
+            <div class="app__content">
+              <div class="page-head">
+                <div>
+                  <p class="eyebrow">Financeiro · competência 10/2026</p>
+                  <h3 class="was-h1">Outubro, até agora.</h3>
+                  <p class="sub">Carteira de 142 contratos · atualizado às 08h45 · conciliação automática ativa</p>
+                </div>
+                <div class="page-head__actions page-actions">
+                  <button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-download"/></svg>Exportar</button>
+                  <button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-refresh"/></svg>Conciliar</button>
+                  <button class="btn btn--primary" type="button"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Nova cobrança</button>
+                </div>
+              </div>
+
+              <div class="grid-4">
+                <div class="metric"><div class="metric__top"><span class="metric__label">A receber no mês</span><svg class="icon icon--sm metric__icon"><use href="#i-receipt"/></svg></div><div class="metric__value">R$ 298.420</div><div class="metric__bottom"><span>142 cobranças emitidas</span></div><div class="metric__bar" style="--p:100%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Recebido</span><svg class="icon icon--sm metric__icon"><use href="#i-check-circle"/></svg></div><div class="metric__value">R$ 254.870</div><div class="metric__bottom"><span class="metric__delta metric__delta--up">84,9%</span><span>da carteira</span></div><div class="metric__bar" style="--p:85%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Em atraso</span><svg class="icon icon--sm metric__icon"><use href="#i-alert"/></svg></div><div class="metric__value">R$ 5.850</div><div class="metric__bottom"><span class="metric__delta metric__delta--down">3,9%</span><span>7 contratos</span></div><div class="metric__bar metric__bar--warn" style="--p:24%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Repasses a liberar</span><svg class="icon icon--sm metric__icon"><use href="#i-wallet"/></svg></div><div class="metric__value">R$ 47.180</div><div class="metric__bottom"><span class="metric__delta" style="color:var(--warning)">3 aguardam</span><span>14 proprietários</span></div><div class="metric__bar" style="--p:52%"></div></div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:12px;margin-top:12px">
+                <section class="panel">
+                  <div class="panel__head"><div><div class="panel__title">Fluxo de caixa · outubro</div><div class="panel__sub">Recebimentos confirmados e repasses liquidados por semana</div></div><div class="cashflow__legend"><span><i></i>Recebimentos</span><span><i class="repasse"></i>Repasses</span></div></div>
+                  <div class="cashflow">
+                    <svg viewBox="0 0 700 160" role="img" aria-label="Gráfico de fluxo de caixa com recebimentos acima dos repasses">
+                      <g stroke="#d8d1c1" stroke-width="1">
+                        <line x1="0" y1="20" x2="700" y2="20"/><line x1="0" y1="66" x2="700" y2="66"/><line x1="0" y1="112" x2="700" y2="112"/><line x1="0" y1="152" x2="700" y2="152"/>
+                      </g>
+                      <g font-family="Instrument Sans" font-size="8" fill="#626c65"><text x="2" y="18">300k</text><text x="2" y="64">150k</text><text x="2" y="110">0</text></g>
+                      <path d="M54 96 C95 88, 130 76, 168 80 S242 60, 284 64 S356 42, 398 50 S472 36, 512 40 S586 20, 624 26 L624 152 L54 152 Z" fill="#dfe8e1" opacity=".55"/>
+                      <path d="M54 96 C95 88, 130 76, 168 80 S242 60, 284 64 S356 42, 398 50 S472 36, 512 40 S586 20, 624 26" fill="none" stroke="#1d4a3b" stroke-width="2"/>
+                      <path d="M54 122 C95 118, 130 111, 168 113 S242 100, 284 104 S356 92, 398 97 S472 88, 512 92 S586 80, 624 83" fill="none" stroke="#7f5d26" stroke-width="1.6" stroke-dasharray="4 3"/>
+                      <g fill="#1d4a3b"><circle cx="54" cy="96" r="2.5"/><circle cx="168" cy="80" r="2.5"/><circle cx="284" cy="64" r="2.5"/><circle cx="398" cy="50" r="2.5"/><circle cx="512" cy="40" r="2.5"/><circle cx="624" cy="26" r="2.5"/></g>
+                      <g fill="#7f5d26"><circle cx="54" cy="122" r="2"/><circle cx="168" cy="113" r="2"/><circle cx="284" cy="104" r="2"/><circle cx="398" cy="97" r="2"/><circle cx="512" cy="92" r="2"/><circle cx="624" cy="83" r="2"/></g>
+                    </svg>
+                    <div class="cashflow__labels"><span>Semana 1</span><span>Semana 2</span><span>Semana 3</span><span>Semana 4</span><span>Projeção</span></div>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel__head"><div><div class="panel__title">Inadimplência</div><div class="panel__sub">R$ 5.850 em 7 contratos</div></div><span class="badge badge--warning">Atenção</span></div>
+                  <div class="delinq">
+                    <div class="delinq-row"><span>1–15 dias</span><div class="delinq-bar" style="--p:62%"></div><b>R$ 2.900</b></div>
+                    <div class="delinq-row"><span>16–30 dias</span><div class="delinq-bar" style="--p:34%"></div><b>R$ 2.950</b></div>
+                    <div class="delinq-row"><span>+30 dias</span><div class="delinq-bar" style="--p:24%"></div><b>R$ 0</b></div>
+                    <div class="top-debtors">
+                      <div class="eyebrow" style="font-size:7.5px">Maiores pendências</div>
+                      <div class="debtor"><span class="dot" style="background:var(--danger)"></span><b>Beatriz Lima</b><span>R$ 1.950 · 12 dias</span></div>
+                      <div class="debtor"><span class="dot" style="background:var(--warning)"></span><b>Clara Moreno</b><span>R$ 2.950 · 8 dias</span></div>
+                      <div class="debtor"><span class="dot" style="background:var(--warning)"></span><b>Paulo Mendes</b><span>R$ 3.200 · 5 dias</span></div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <div style="display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.75fr);gap:12px;margin-top:12px">
+                <section class="panel">
+                  <div class="panel__head"><div><div class="panel__title">Cobranças de outubro</div><div class="panel__sub">Emitidas, confirmadas e pendentes</div></div><a class="panel__link" href="#">Ver todas <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                  <table class="admin-table charge-table">
+                    <thead><tr><th>Cobrança</th><th>Contrato / imóvel</th><th>Inquilino</th><th>Vencimento</th><th class="num">Valor</th><th>Status</th><th>Meio</th></tr></thead>
+                    <tbody>
+                      <tr><td class="code">CB-2026-1182</td><td>LOC-2026-0142<br><span class="muted-cell">AL-1420 · Vila Samaha</span></td><td>Rafael Nogueira</td><td class="muted-cell">10/11/2026</td><td class="num value">R$ 2.400</td><td><span class="badge badge--warning">Aguardando confirmação</span></td><td class="muted-cell">PIX</td></tr>
+                      <tr><td class="code">CB-2026-1178</td><td>LOC-2025-0098<br><span class="muted-cell">SR-0871 · Santa Rita</span></td><td>Clara Moreno</td><td class="muted-cell">10/10/2026</td><td class="num value">R$ 2.950</td><td><span class="badge badge--success">Confirmado</span></td><td class="muted-cell">PIX</td></tr>
+                      <tr><td class="code">CB-2026-1164</td><td>LOC-2025-0114<br><span class="muted-cell">JT-0092 · Centro</span></td><td>Fundo Adega</td><td class="muted-cell">05/10/2026</td><td class="num value">R$ 5.400</td><td><span class="badge badge--success">Confirmado</span></td><td class="muted-cell">TED</td></tr>
+                      <tr><td class="code">CB-2026-1157</td><td>LOC-2026-0121<br><span class="muted-cell">PN-1188 · Ponte Alta</span></td><td>Beatriz Lima</td><td class="muted-cell">10/10/2026</td><td class="num value">R$ 1.950</td><td><span class="badge badge--danger">Vencido</span></td><td class="muted-cell">Boleto</td></tr>
+                      <tr><td class="code">CB-2026-1149</td><td>LOC-2026-0118<br><span class="muted-cell">VM-0902 · Vila Mariana</span></td><td>Paulo Mendes</td><td class="muted-cell">15/10/2026</td><td class="num value">R$ 3.200</td><td><span class="badge badge--success">Confirmado</span></td><td class="muted-cell">PIX</td></tr>
+                      <tr><td class="code">CB-2026-1140</td><td>LOC-2026-0104<br><span class="muted-cell">MO-0104 · Itaguaçu</span></td><td>Lucia Prado</td><td class="muted-cell">20/10/2026</td><td class="num value">R$ 2.200</td><td><span class="badge badge--neutral">Agendado</span></td><td class="muted-cell">Boleto</td></tr>
+                    </tbody>
+                  </table>
+                </section>
+
+                <section class="panel">
+                  <div class="panel__head"><div><div class="panel__title">Repasses programados</div><div class="panel__sub">Liquidação após confirmação</div></div><span class="badge badge--warning">3</span></div>
+                  <div style="padding:2px 13px 8px">
+                    <div class="repasse-item"><div><b>Helena Duarte</b><span>RP-2026-0087 · AL-1420</span></div><strong>R$ 2.180</strong><span class="badge badge--warning">Aguardando</span></div>
+                    <div class="repasse-item"><div><b>Ricardo Salles</b><span>RP-2026-0086 · SR-0871</span></div><strong>R$ 2.686</strong><span class="badge badge--neutral">Programado</span></div>
+                    <div class="repasse-item"><div><b>Fundo Adega</b><span>RP-2026-0085 · JT-0092</span></div><strong>R$ 4.968</strong><span class="badge badge--success">Pago</span></div>
+                  </div>
+                  <div class="recon-note"><svg class="icon icon--sm"><use href="#i-alert"/></svg><p><b>2 transações sem match</b> na conciliação de hoje. Revise antes de liberar novos repasses.</p></div>
+                  <div class="panel__foot" style="border-top:1px solid var(--line)"><span class="meta" style="font-size:8.5px">Total retido: R$ 2.180</span><button class="btn btn--primary btn--sm" type="button">Aprovar repasses</button></div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">03.2</span><p>A linha “Aguardando confirmação” existe para impedir o erro mais caro do módulo: tratar o envio ao gateway como recebimento. Repasses dependem de cobranças confirmadas, e a conciliação aponta o que ainda não fechou.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="l3">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">03 · Cobrança e estado financeiro</p>
+        <h2 class="board__title" id="l3">Enviada ao gateway não é paga. A tela precisa dizer isso.</h2>
+        <p class="board__desc">Uma cobrança em aberto com detalhe de tentativas, webhook, trilha e repasse retido. A máquina de estados é o contrato entre a operação e o dinheiro.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="900">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Cobrança</b> · desktop</span><span>1440 × 900 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen app">
+          <aside class="app__rail">
+            <div class="rail__brand"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Gestão</small></div></div>
+            <div class="rail__org"><span class="rail__org__avatar">IT</span><div><b>Iterlex Imóveis</b><span>Unidade Aparecida · matriz</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+            <nav class="rail__nav" aria-label="Navegação principal">
+              <div class="rail__label">Visão geral</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-grid"/></svg>Painel</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-calendar"/></svg>Minha agenda<span class="count">4</span></a>
+              <div class="rail__label">Operação</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-building"/></svg>Imóveis<span class="count">128</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-users"/></svg>Pessoas</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-file"/></svg>Contratos<span class="count">142</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-check-circle"/></svg>Vistorias<span class="count">6</span></a>
+              <div class="rail__label">Financeiro</div>
+              <a class="rail__link is-active" href="#"><svg class="icon"><use href="#i-receipt"/></svg>Cobranças</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Repasses<span class="count">14</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-refresh"/></svg>Conciliação</a>
+              <div class="rail__label">Relacionamento</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-message"/></svg>Atendimento<span class="count">7</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-target"/></svg>CRM</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-megaphone"/></svg>Campanhas</a>
+              <div class="rail__label">Sistema</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-chart"/></svg>Relatórios</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-shield"/></svg>Equipe e permissões</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-database"/></svg>Auditoria</a>
+            </nav>
+            <div class="rail__foot"><span class="avatar">RN</span><div><b>Rafael Nogueira</b><span>Financeiro · matriz</span></div><svg class="icon icon--sm"><use href="#i-logout"/></svg></div>
+          </aside>
+          <div class="app__body">
+            <header class="app__topbar">
+              <div class="crumbs">Financeiro <span>/</span> <a href="#">Cobranças</a> <span>/</span> <b>CB-2026-1182</b></div>
+              <div class="topbar__search"><div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar cobrança, contrato ou pessoa" aria-label="Busca"><kbd>⌘K</kbd></div></div>
+              <div class="topbar__actions"><button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button><button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button><span class="topbar__divider"></span><button class="btn btn--quiet" type="button" style="height:31px;font-size:10px"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Novo</button><div class="topbar__user"><span class="avatar">RN</span><div><b>Rafael Nogueira</b><span>Financeiro</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div></div>
+            </header>
+            <div class="app__content">
+              <div class="page-head">
+                <div class="charge-hero">
+                  <span class="today__icon today__icon--warn" style="width:34px;height:34px"><svg class="icon icon--lg"><use href="#i-receipt"/></svg></span>
+                  <div>
+                    <p class="eyebrow">Financeiro · cobrança</p>
+                    <h3 class="was-h1">CB-2026-1182 <span class="badge badge--warning" style="vertical-align:middle;margin-left:4px">Aguardando confirmação</span></h3>
+                    <p class="charge-hero__meta">LOC-2026-0142 · Rafael Nogueira · AL-1420 · competência 11/2026</p>
+                  </div>
+                </div>
+                <div class="page-head__actions page-actions">
+                  <button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-refresh"/></svg>Consultar gateway</button>
+                  <button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-edit"/></svg>Registrar manualmente</button>
+                  <button class="btn btn--quiet btn--icon btn--sm" type="button" aria-label="Mais ações"><svg class="icon icon--sm"><use href="#i-more"/></svg></button>
+                </div>
+              </div>
+
+              <div class="charge-layout">
+                <div class="charge-col">
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Cobrança</div><div class="panel__sub">Documento emitido e enviado ao gateway</div></div><span class="badge badge--neutral">Vence em 19 dias</span></div>
+                    <div class="invoice">
+                      <div class="invoice__head"><div class="invoice__brand">ITERLEX<span>Cobrança de locação</span></div><div class="invoice__code">CB-2026-1182<br>emitida 22/10/2026 · 08:12</div></div>
+                      <div class="invoice__body">
+                        <div>
+                          <div class="invoice__field"><label>Pagador</label><b>Rafael Nogueira</b><span>CPF ***.482.190-**</span></div>
+                          <div class="invoice__field" style="margin-top:8px"><label>Contrato</label><b>LOC-2026-0142</b><span>Apartamento AL-1420 · Vila Samaha</span></div>
+                        </div>
+                        <div>
+                          <div class="invoice__field"><label>Competência</label><b>Novembro / 2026</b><span>Vencimento 10/11/2026</span></div>
+                          <div class="invoice__field" style="margin-top:8px"><label>Meio disponível</label><b>PIX · Boleto</b><span>PIX com vencimento no dia</span></div>
+                        </div>
+                        <div class="invoice__amount"><strong>R$ 2.400</strong><span>valor original</span><span style="margin-top:6px;color:var(--ink-2)">sem multa</span></div>
+                      </div>
+                      <div class="invoice__barcode">
+                        <div class="invoice__bars" aria-hidden="true">
+                          <i></i><i style="width:2px"></i><i></i><i></i><i style="width:2px"></i><i></i><i></i><i style="width:3px"></i><i></i><i></i><i style="width:2px"></i><i></i><i style="width:2px"></i><i></i><i></i><i style="width:3px"></i><i></i><i></i><i style="width:2px"></i><i></i><i></i><i style="width:3px"></i><i></i><i style="width:2px"></i><i></i><i></i><i style="width:2px"></i><i></i><i></i><i style="width:2px"></i><i></i><i></i><i></i><i style="width:2px"></i><i></i><i style="width:3px"></i><i></i><i></i><i style="width:2px"></i><i></i><i></i><i></i>
+                        </div>
+                        <code>34191.79001 01043.510047 91020.150008 5 98010012500000</code>
+                      </div>
+                      <div class="invoice__foot"><span>Iterlex Imóveis · Aparecida, SP</span><span>Documento sem valor fiscal</span></div>
+                    </div>
+                  </section>
+
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Tentativas de pagamento</div><div class="panel__sub">Cada chamada ao gateway é registrada com idempotência</div></div><span class="badge badge--warning">Sem confirmação</span></div>
+                    <div class="attempts">
+                      <div class="attempt"><div class="attempt__gw">Asaas<span>PIX</span></div><div class="attempt__id">pay_9f2a...c91 · idempotente</div><div class="attempt__time">22/10 · 08:12</div><span class="badge badge--warning">Aguardando</span></div>
+                      <div class="attempt"><div class="attempt__gw">Asaas<span>consulta</span></div><div class="attempt__id">get_9f2a...c91 · status pending</div><div class="attempt__time">22/10 · 08:15</div><span class="badge badge--neutral">Pendente</span></div>
+                      <div class="attempt"><div class="attempt__gw">Conciliação<span>manual</span></div><div class="attempt__id">sem transação bancária vinculada</div><div class="attempt__time">22/10 · 08:20</div><span class="badge badge--neutral">Sem match</span></div>
+                    </div>
+                  </section>
+
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Eventos da cobrança</div><div class="panel__sub">Trilha imutável · origem e resultado</div></div><a class="panel__link" href="#">Ver auditoria <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                    <div style="padding:2px 13px 8px">
+                      <div class="event-row"><time>08:12</time><span><b>Cobrança criada</b> por sistema · regra de competência</span><span class="source">system</span></div>
+                      <div class="event-row"><time>08:12</time><span><b>Enviada ao Asaas</b> · pay_9f2a...c91</span><span class="source">gateway</span></div>
+                      <div class="event-row"><time>08:15</time><span><b>Consulta de status</b> retornou <b>pending</b></span><span class="source">gateway</span></div>
+                      <div class="event-row"><time>08:20</time><span><b>Conciliação</b> não encontrou transação bancária</span><span class="source">conciliation</span></div>
+                    </div>
+                  </section>
+                </div>
+
+                <div class="charge-col">
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Estado financeiro</div><div class="panel__sub">Transição controlada pelo servidor</div></div><span class="badge badge--warning">Em curso</span></div>
+                    <div class="state-panel">
+                      <div class="state-step state-step--done"><span class="state-step__mark"><svg class="icon" style="width:8px;height:8px"><use href="#i-check"/></svg></span><div><b>Emitida</b><p>Documento gerado e persistido</p></div><time>08:12</time></div>
+                      <div class="state-step state-step--done"><span class="state-step__mark"><svg class="icon" style="width:8px;height:8px"><use href="#i-check"/></svg></span><div><b>Enviada ao gateway</b><p>Requisição aceita · id pay_9f2a</p></div><time>08:12</time></div>
+                      <div class="state-step state-step--current"><span class="state-step__mark"></span><div><b>Aguardando confirmação</b><p>Webhook ou conciliação bancária pendente</p></div><time>agora</time></div>
+                      <div class="state-step state-step--future"><span class="state-step__mark"></span><div><b>Paga</b><p>Requer confirmação assinada do provedor</p></div><time>—</time></div>
+                      <div class="state-step state-step--future"><span class="state-step__mark"></span><div><b>Vencida</b><p>Rotina diária após o dia 10</p></div><time>—</time></div>
+                    </div>
+                    <div class="state-note"><b>Regra de ouro:</b> “enviada ao gateway” não altera o caixa. O estado “paga” só é alcançado por webhook validado ou conciliação bancária confirmada.</div>
+                  </section>
+
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Repasse ao proprietário</div><div class="panel__sub">Calculado a partir da cobrança</div></div><span class="badge badge--warning">Retido</span></div>
+                    <div class="repasses-box">
+                      <div class="repasse-line"><span>Aluguel confirmado</span><b>R$ 0,00</b></div>
+                      <div class="repasse-line"><span>Taxa de administração · 8%</span><b>—</b></div>
+                      <div class="repasse-line"><span>Seguro-fiança</span><b>—</b></div>
+                      <div class="repasse-line repasse-line--total"><span>Repasse líquido</span><b>R$ 0,00</b></div>
+                      <span class="retained"><svg class="icon" style="width:10px;height:10px"><use href="#i-lock"/></svg>Liberado só após confirmação</span>
+                    </div>
+                  </section>
+
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Auditoria</div><div class="panel__sub">Quem, quando, o quê</div></div><a class="panel__link" href="#" aria-label="Abrir auditoria"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg></a></div>
+                    <div class="audit-mini">
+                      <div class="audit-mini__row"><span class="dot"></span><div><b>Sistema</b> criou a cobrança a partir de LOC-2026-0142</div><time>08:12</time></div>
+                      <div class="audit-mini__row"><span class="dot"></span><div><b>Asaas</b> devolveu <b>pending</b> para pay_9f2a…c91</div><time>08:15</time></div>
+                      <div class="audit-mini__row"><span class="dot"></span><div><b>Conciliação</b> não encontrou match na conta Iterlex</div><time>08:20</time></div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">03.3</span><p>O repasse nasce zerado e retido até a confirmação. “Registrar manualmente” é uma ação excepcional, com permissão própria e justificativa obrigatória na trilha. Nada é inferido pelo envio.</p></figcaption>
+    </figure>
+  </section>
+  <section class="board" aria-labelledby="l4">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">04 · Repasses</p>
+        <h2 class="board__title" id="l4">O dinheiro do proprietário tem lastro, prazo e comprovante.</h2>
+        <p class="board__desc">A fila reúne apenas cobranças confirmadas. Retenção tem motivo e prazo, e cada repasse guarda a composição que o originou. O lote só avança com as quatro travas verdes.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="1200">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Repasses</b> · desktop</span><span>1440 × 1200 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen app" style="height:1200px">
+<aside class="app__rail">
+<div class="rail__brand"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Gestão</small></div></div>
+<div class="rail__org"><span class="rail__org__avatar">IT</span><div><b>Iterlex Imóveis</b><span>Unidade Aparecida · matriz</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+<nav class="rail__nav" aria-label="Navegação principal">
+<div class="rail__label">Visão geral</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-grid"/></svg>Painel</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-calendar"/></svg>Minha agenda<span class="count">4</span></a>
+<div class="rail__label">Operação</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-building"/></svg>Imóveis<span class="count">128</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-users"/></svg>Pessoas</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-file"/></svg>Contratos<span class="count">142</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-check-circle"/></svg>Vistorias<span class="count">6</span></a>
+<div class="rail__label">Financeiro</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-receipt"/></svg>Cobranças</a>
+<a class="rail__link is-active" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Repasses<span class="count">14</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-refresh"/></svg>Conciliação</a>
+<div class="rail__label">Relacionamento</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-message"/></svg>Atendimento<span class="count">7</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-target"/></svg>CRM</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-megaphone"/></svg>Campanhas</a>
+<div class="rail__label">Sistema</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-chart"/></svg>Relatórios</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-shield"/></svg>Equipe e permissões</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-database"/></svg>Auditoria</a>
+</nav>
+<div class="rail__foot"><span class="avatar">RN</span><div><b>Rafael Nogueira</b><span>Financeiro · matriz</span></div><svg class="icon icon--sm"><use href="#i-logout"/></svg></div>
+</aside>
+          <div class="app__body">
+<header class="app__topbar">
+  <div class="crumbs">Financeiro <span>/</span> <b>Repasses</b></div>
+  <div class="topbar__search"><div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar repasse, pessoa ou imóvel" aria-label="Busca"><kbd>⌘K</kbd></div></div>
+  <div class="topbar__actions"><button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button><button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button><span class="topbar__divider"></span><button class="btn btn--quiet" type="button" style="height:31px;font-size:10px"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Novo</button><div class="topbar__user"><span class="avatar">RN</span><div><b>Rafael Nogueira</b><span>Financeiro</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div></div>
+</header>
+            <div class="app__content">
+              <div class="page-head">
+                <div>
+                  <p class="eyebrow">Financeiro · repasses · competência 10/2026</p>
+                  <h3 class="was-h1">Cada repasse carrega a própria prova.</h3>
+                  <p class="sub">21 repasses no ciclo · R$ 47.180 a liberar · 3 aguardam aprovação · prazo médio de 1,8 dia</p>
+                </div>
+                <div class="page-head__actions page-actions"><button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-download"/></svg>Exportar</button>
+                  <button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-calendar"/></svg>Programar lote</button>
+                  <button class="btn btn--primary" type="button"><svg class="icon icon--sm"><use href="#i-check"/></svg>Aprovar 3</button></div>
+              </div>
+
+              <div class="grid-4">
+                <div class="metric"><div class="metric__top"><span class="metric__label">A liberar</span><svg class="icon icon--sm metric__icon"><use href="#i-wallet"/></svg></div><div class="metric__value">R$ 47.180</div><div class="metric__bottom"><span>14 proprietários · 21 repasses</span></div><div class="metric__bar" style="--p:64%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Pago em outubro</span><svg class="icon icon--sm metric__icon"><use href="#i-check-circle"/></svg></div><div class="metric__value">R$ 31.640</div><div class="metric__bottom"><span class='metric__delta metric__delta--up'>38 repasses liquidados</span></div><div class="metric__bar" style="--p:74%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Retido</span><svg class="icon icon--sm metric__icon"><use href="#i-lock"/></svg></div><div class="metric__value">R$ 2.180</div><div class="metric__bottom"><span style='color:var(--warning)'>3 pendências de conciliação</span></div><div class="metric__bar metric__bar--warn" style="--p:22%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Prazo médio</span><svg class="icon icon--sm metric__icon"><use href="#i-clock"/></svg></div><div class="metric__value">1,8 dia</div><div class="metric__bottom"><span>da confirmação ao crédito</span></div><div class="metric__bar" style="--p:46%"></div></div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.72fr);gap:12px;margin-top:12px;align-items:start">
+                <section class="panel">
+                  <div class="panel__head"><div><div class="panel__title">Fila de repasses</div><div class="panel__sub">Cada linha só existe com cobrança confirmada e conta validada</div></div><span class="badge badge--warning">3 aguardam aprovação</span></div>
+                  <div class="toolbar">
+                    <div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Proprietário, repasse ou imóvel" aria-label="Buscar repasse"></div>
+                    <select class="select" aria-label="Situação"><option>Todas as situações</option><option>Aguardando aprovação</option><option>Programado</option><option>Pago</option><option>Retido</option></select>
+                    <select class="select" aria-label="Banco"><option>Todos os bancos</option><option>Itaú</option><option>Bradesco</option><option>Caixa</option></select>
+                    <div class="toolbar__spacer"></div>
+                    <span class="badge badge--neutral">21 no ciclo</span>
+                  </div>
+                  <table class="admin-table">
+                    <thead><tr><th>Repasse</th><th>Proprietário</th><th>Origem</th><th>Competência</th><th class="num">Líquido</th><th>Status</th><th>Banco</th></tr></thead>
+                    <tbody>
+                      <tr><td class="code">RP-2026-0098</td><td><div class="person-cell"><span class="avatar">HD</span><div><b>Helena Duarte</b><span>3 imóveis</span></div></div></td><td>AL-1420<br><span class="muted-cell">Vila Samaha</span></td><td class="muted-cell">10/2026</td><td class="num value">R$ 2.180</td><td><span class="badge badge--warning">Aguardando</span></td><td class="muted-cell">Itaú · 4421</td></tr>
+                      <tr><td class="code">RP-2026-0097</td><td><div class="person-cell"><span class="avatar">RS</span><div><b>Ricardo Salles</b><span>1 imóvel</span></div></div></td><td>VM-0902<br><span class="muted-cell">Vila Mariana</span></td><td class="muted-cell">10/2026</td><td class="num value">R$ 2.916</td><td><span class="badge badge--warning">Aguardando</span></td><td class="muted-cell">Bradesco · 1188</td></tr>
+                                            <tr><td class="code">RP-2026-0095</td><td><div class="person-cell"><span class="avatar">FA</span><div><b>Fundo Adega</b><span>1 imóvel</span></div></div></td><td>JT-0092<br><span class="muted-cell">Centro</span></td><td class="muted-cell">10/2026</td><td class="num value">R$ 4.968</td><td><span class="badge badge--neutral">Programado</span></td><td class="muted-cell">Itaú · 2094</td></tr>
+                      <tr><td class="code">RP-2026-0094</td><td><div class="person-cell"><span class="avatar">LM</span><div><b>Inventário Almeida</b><span>1 imóvel</span></div></div></td><td>MO-0104<br><span class="muted-cell">Itaguaçu</span></td><td class="muted-cell">10/2026</td><td class="num value">R$ 1.996</td><td><span class="badge badge--success">Pago</span></td><td class="muted-cell">Itaú · 5582</td></tr>
+                      <tr><td class="code">RP-2026-0093</td><td><div class="person-cell"><span class="avatar">AC</span><div><b>Ana Cristina</b><span>2 imóveis</span></div></div></td><td>SR-0210<br><span class="muted-cell">Santa Rita</span></td><td class="muted-cell">10/2026</td><td class="num value">R$ 298</td><td><span class="badge badge--danger">Retido</span></td><td class="muted-cell">Bradesco · 6641</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="panel__foot"><span class="meta" style="font-size:9px">21 repasses · R$ 47.180,00 a liberar</span><div class="pages"><span class="is-active">1</span><span>2</span><span>3</span></div></div>
+                </section>
+
+                <aside style="display:grid;gap:12px;align-content:start">
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Antes de liberar</div><div class="panel__sub">As quatro travas do lote de hoje</div></div><span class="badge badge--brass">4 de 4</span></div>
+                    <div class="panel__body" style="display:grid;gap:9px">
+                      <div><div class="status-line status-line--ok"><span class="dot"></span>Cobrança confirmada <b style="margin-left:auto">21/21</b></div><div class="metric__bar" style="--p:100%;margin-top:5px"></div></div>
+                      <div><div class="status-line status-line--ok"><span class="dot"></span>Conciliação bancária <b style="margin-left:auto">19/21</b></div><div class="metric__bar" style="--p:90%;margin-top:5px"></div></div>
+                      <div><div class="status-line status-line--ok"><span class="dot"></span>Conta validada <b style="margin-left:auto">21/21</b></div><div class="metric__bar" style="--p:100%;margin-top:5px"></div></div>
+                      <div><div class="status-line status-line--warn"><span class="dot"></span>Retenção justificada <b style="margin-left:auto">1/1</b></div><div class="metric__bar metric__bar--warn" style="--p:100%;margin-top:5px"></div></div>
+                    </div>
+                    <div class="panel__foot" style="border-top:1px solid var(--line)"><span class="meta" style="font-size:8.5px">Aprovação em duas etapas</span><button class="btn btn--primary btn--sm" type="button">Aprovar lote</button></div>
+                  </section>
+
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Composição · RP-2026-0098</div><div class="panel__sub">AL-1420 · Vila Samaha</div></div><span class="badge badge--success">Confirmado</span></div>
+                    <div class="repasses-box" style="margin:10px 13px 0">
+                      <div class="repasse-line"><span>Aluguel confirmado</span><b>R$ 2.400,00</b></div>
+                      <div class="repasse-line"><span>Taxa de administração · 8%</span><b>− R$ 192,00</b></div>
+                      <div class="repasse-line"><span>Seguro-fiança</span><b>− R$ 28,00</b></div>
+                      <div class="repasse-line repasse-line--total"><span>Repasse líquido</span><b>R$ 2.180,00</b></div>
+                    </div>
+                    <div style="padding:10px 13px 12px"><div class="status-line status-line--ok" style="font-size:9px"><span class="dot"></span>PIX conciliado em 10/10 · 09h14</div></div>
+                  </section>
+
+                  <div class="scope-box" style="border:1px solid var(--line);background:var(--surface)">
+                    <p class="eyebrow">Regra do repasse</p>
+                    <h4 class="was-h3">Sem confirmação, o valor fica retido.</h4>
+                    <p>O envio ao gateway não libera nada. A fila só avança com webhook validado ou crédito localizado no extrato.</p>
+                  </div>
+                </aside>
+              </div>
+
+              <div style="display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.05fr);gap:12px;margin-top:12px">
+                <section class="panel">
+                  <div class="panel__head"><div><div class="panel__title">Estados de um repasse</div><div class="panel__sub">Máquina de estados comum a todos os contratos</div></div><a class="panel__link" href="#">Ver regra <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                  <div class="state-panel" style="padding:10px 14px 12px">
+                    <div class="state-step state-step--done"><span class="state-step__mark"><svg class="icon" style="width:8px;height:8px"><use href="#i-check"/></svg></span><div><b>Calculado</b><p>Aluguel confirmado menos taxas e retenções</p></div><time>D+1</time></div>
+                    <div class="state-step state-step--done"><span class="state-step__mark"><svg class="icon" style="width:8px;height:8px"><use href="#i-check"/></svg></span><div><b>Aprovado</b><p>Alçada financeira, com autor e horário</p></div><time>D+1</time></div>
+                    <div class="state-step state-step--current"><span class="state-step__mark"></span><div><b>Programado</b><p>Lote enviado ao banco, aguardando liquidação</p></div><time>hoje</time></div>
+                    <div class="state-step state-step--future"><span class="state-step__mark"></span><div><b>Pago</b><p>Comprovante bancário anexado ao extrato</p></div><time>D+2</time></div>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel__head"><div><div class="panel__title">Repasses por bairro</div><div class="panel__sub">Carteira administrada em Aparecida</div></div><span class="badge badge--neutral">outubro</span></div>
+                  <div class="panel__body" style="display:grid;gap:8px">
+                    <div class="repasse-item" style="padding:0"><div><b>Vila Samaha</b><span>6 contratos · 2 retidos</span></div><strong>R$ 11.420</strong><span class="badge badge--neutral">32%</span></div>
+                    <div class="repasse-item" style="padding:0"><div><b>Ponte Alta</b><span>4 contratos</span></div><strong>R$ 8.960</strong><span class="badge badge--neutral">25%</span></div>
+                    <div class="repasse-item" style="padding:0"><div><b>Santa Rita</b><span>3 contratos</span></div><strong>R$ 6.180</strong><span class="badge badge--neutral">17%</span></div>
+                    <div class="repasse-item" style="padding:0;border-bottom:0"><div><b>Centro e Itaguaçu</b><span>5 contratos</span></div><strong>R$ 9.320</strong><span class="badge badge--neutral">26%</span></div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">03.4</span><p>A composição abre antes da aprovação: aluguel confirmado, taxa, seguro e retenção. O repasse nasce retido e só chega a “pago” com comprovante bancário anexado.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="l5">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">05 · Conciliação</p>
+        <h2 class="board__title" id="l5">O extrato entra. A diferença aparece.</h2>
+        <p class="board__desc">Conciliação não é conferir saldo: é ligar cada crédito à cobrança que o originou, com regra declarada e confiança visível. O que não fecha fica na fila até alguém decidir.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="1070">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Conciliação</b> · desktop</span><span>1440 × 1070 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen app" style="height:1070px">
+<aside class="app__rail">
+<div class="rail__brand"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Gestão</small></div></div>
+<div class="rail__org"><span class="rail__org__avatar">IT</span><div><b>Iterlex Imóveis</b><span>Unidade Aparecida · matriz</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+<nav class="rail__nav" aria-label="Navegação principal">
+<div class="rail__label">Visão geral</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-grid"/></svg>Painel</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-calendar"/></svg>Minha agenda<span class="count">4</span></a>
+<div class="rail__label">Operação</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-building"/></svg>Imóveis<span class="count">128</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-users"/></svg>Pessoas</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-file"/></svg>Contratos<span class="count">142</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-check-circle"/></svg>Vistorias<span class="count">6</span></a>
+<div class="rail__label">Financeiro</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-receipt"/></svg>Cobranças</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Repasses<span class="count">14</span></a>
+<a class="rail__link is-active" href="#"><svg class="icon"><use href="#i-refresh"/></svg>Conciliação</a>
+<div class="rail__label">Relacionamento</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-message"/></svg>Atendimento<span class="count">7</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-target"/></svg>CRM</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-megaphone"/></svg>Campanhas</a>
+<div class="rail__label">Sistema</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-chart"/></svg>Relatórios</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-shield"/></svg>Equipe e permissões</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-database"/></svg>Auditoria</a>
+</nav>
+<div class="rail__foot"><span class="avatar">RN</span><div><b>Rafael Nogueira</b><span>Financeiro · matriz</span></div><svg class="icon icon--sm"><use href="#i-logout"/></svg></div>
+</aside>
+          <div class="app__body">
+<header class="app__topbar">
+  <div class="crumbs">Financeiro <span>/</span> <b>Conciliação</b></div>
+  <div class="topbar__search"><div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar repasse, pessoa ou imóvel" aria-label="Busca"><kbd>⌘K</kbd></div></div>
+  <div class="topbar__actions"><button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button><button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button><span class="topbar__divider"></span><button class="btn btn--quiet" type="button" style="height:31px;font-size:10px"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Novo</button><div class="topbar__user"><span class="avatar">RN</span><div><b>Rafael Nogueira</b><span>Financeiro</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div></div>
+</header>
+            <div class="app__content">
+              <div class="page-head">
+                <div>
+                  <p class="eyebrow">Financeiro · conciliação · 23/10/2026</p>
+                  <h3 class="was-h1">97,3% automático. O resto exige decisão.</h3>
+                  <p class="sub">186 transações hoje · 181 conciliadas · 2 sem match · 1 divergência de valor parcial</p>
+                </div>
+                <div class="page-head__actions page-actions"><button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-download"/></svg>Exportar</button>
+                  <button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-calendar"/></svg>Conciliar agora</button>
+                  <button class="btn btn--primary" type="button"><svg class="icon icon--sm"><use href="#i-check"/></svg>Revisar 3</button></div>
+              </div>
+
+              <div class="grid-4">
+                <div class="metric"><div class="metric__top"><span class="metric__label">Transações hoje</span><svg class="icon icon--sm metric__icon"><use href="#i-refresh"/></svg></div><div class="metric__value">186</div><div class="metric__bottom"><span>extrato + gateway</span></div><div class="metric__bar" style="--p:100%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Conciliadas</span><svg class="icon icon--sm metric__icon"><use href="#i-check-circle"/></svg></div><div class="metric__value">181</div><div class="metric__bottom"><span class='metric__delta metric__delta--up'>97,3% automático</span></div><div class="metric__bar" style="--p:97%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Sem match</span><svg class="icon icon--sm metric__icon"><use href="#i-alert"/></svg></div><div class="metric__value">2</div><div class="metric__bottom"><span style='color:var(--danger)'>R$ 1.240,00</span></div><div class="metric__bar metric__bar--warn" style="--p:18%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Divergência</span><svg class="icon icon--sm metric__icon"><use href="#i-dollar"/></svg></div><div class="metric__value">R$ 380</div><div class="metric__bottom"><span>1 taxa de gateway</span></div><div class="metric__bar metric__bar--warn" style="--p:12%"></div></div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,.7fr);gap:12px;margin-top:12px;align-items:start">
+                <section class="panel">
+                  <div class="panel__head"><div><div class="panel__title">Extrato conciliado</div><div class="panel__sub">Conta Iterlex · Itaú 1842 · 23/10/2026</div></div><div class="segmented"><button aria-pressed="true">Pendentes</button><button aria-pressed="false">Todos</button><button aria-pressed="false">Divergências</button></div></div>
+                  <div class="toolbar">
+                    <div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Descrição, valor ou txid" aria-label="Buscar transação"></div>
+                    <select class="select" aria-label="Origem"><option>Todas as origens</option><option>PIX</option><option>Boleto</option><option>TED</option><option>Taxa bancária</option></select>
+                    <div class="toolbar__spacer"></div>
+                    <span class="badge badge--warning">2 sem vínculo</span>
+                  </div>
+                  <table class="admin-table">
+                    <thead><tr><th>Hora</th><th>Descrição no extrato</th><th class="num">Valor</th><th>Cobrança sugerida</th><th>Confiança</th><th>Status</th></tr></thead>
+                    <tbody>
+                      <tr><td class="muted-cell">09h41</td><td class="strong">PIX recebido · Rafael Nogueira<span class="muted-cell" style="display:block">txid 9f2a...c91 · CPF ***.482.190-**</span></td><td class="num value">R$ 2.400,00</td><td>CB-2026-1182<br><span class="muted-cell">LOC-2026-0142</span></td><td><span class="badge badge--success">CPF + valor</span></td><td><span class="badge badge--success">Conciliado</span></td></tr>
+                      <tr><td class="muted-cell">09h18</td><td class="strong">PIX recebido · Clara Moreno<span class="muted-cell" style="display:block">txid 77be...a04 · CPF ***.771.204-**</span></td><td class="num value">R$ 2.950,00</td><td>CB-2026-1178<br><span class="muted-cell">LOC-2025-0098</span></td><td><span class="badge badge--success">CPF + valor</span></td><td><span class="badge badge--success">Conciliado</span></td></tr>
+                      <tr><td class="muted-cell">08h56</td><td class="strong">TED recebida · Fundo Adega<span class="muted-cell" style="display:block">CNPJ **.418.902/**** · remessa 1188</span></td><td class="num value">R$ 5.400,00</td><td>CB-2026-1164<br><span class="muted-cell">LOC-2025-0092</span></td><td><span class="badge badge--success">CNPJ + valor</span></td><td><span class="badge badge--success">Conciliado</span></td></tr>
+                      <tr><td class="muted-cell">08h32</td><td class="strong">PIX recebido · origem não identificada<span class="muted-cell" style="display:block">txid 31ca...f77 · chave aleatória</span></td><td class="num value">R$ 1.240,00</td><td class="muted-cell">Nenhuma sugestão acima de 40%</td><td><span class="badge badge--danger">Sem match</span></td><td><span class="badge badge--warning">Revisar</span></td></tr>
+                      <tr><td class="muted-cell">08h10</td><td class="strong">Tarifa de manutenção<span class="muted-cell" style="display:block">Itaú · pacote de serviços</span></td><td class="num value">− R$ 89,90</td><td class="muted-cell">Despesa operacional</td><td><span class="badge badge--neutral">Regra fixa</span></td><td><span class="badge badge--success">Conciliado</span></td></tr>
+                      <tr><td class="muted-cell">07h58</td><td class="strong">PIX recebido · Beatriz Lima<span class="muted-cell" style="display:block">txid 5d09...b12 · CPF ***.902.447-**</span></td><td class="num value">R$ 1.570,00</td><td>CB-2026-1157<br><span class="muted-cell">LOC-2026-0121 · vencida</span></td><td><span class="badge badge--warning">Valor parcial</span></td><td><span class="badge badge--warning">Divergência</span></td></tr>
+                    </tbody>
+                  </table>
+                  <div class="panel__foot"><span class="meta" style="font-size:9px">181 de 186 conciliadas automaticamente</span><a class="panel__link" href="#">Abrir extrato completo <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                </section>
+
+                <aside style="display:grid;gap:12px;align-content:start">
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Fechamento do dia</div><div class="panel__sub">Extrato bancário e gateway</div></div><span class="badge badge--success">97,3%</span></div>
+                    <div class="panel__body" style="display:grid;gap:9px">
+                      <div><div class="status-line"><span class="dot" style="background:var(--positive)"></span>Conciliado <b style="margin-left:auto">181</b></div><div class="metric__bar" style="--p:97%;margin-top:5px"></div></div>
+                      <div><div class="status-line status-line--warn"><span class="dot"></span>Sem match <b style="margin-left:auto">2</b></div><div class="metric__bar metric__bar--warn" style="--p:8%;margin-top:5px"></div></div>
+                      <div><div class="status-line status-line--danger"><span class="dot"></span>Divergência <b style="margin-left:auto">1</b></div><div class="metric__bar metric__bar--danger" style="--p:5%;margin-top:5px"></div></div>
+                      <div><div class="status-line status-line--muted"><span class="dot"></span>Ignorado por regra <b style="margin-left:auto">2</b></div><div class="metric__bar" style="--p:2%;margin-top:5px"></div></div>
+                    </div>
+                  </section>
+
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Regras automáticas</div><div class="panel__sub">Ordem de precedência</div></div><span class="badge badge--neutral">4 ativas</span></div>
+                    <div style="padding:3px 13px 8px">
+                      <div class="doc-row"><svg class="icon icon--sm"><use href="#i-target"/></svg><div><b>CPF/CNPJ + valor exato</b><span>vincula à cobrança em aberto</span></div><span class="badge badge--success">on</span></div>
+                      <div class="doc-row"><svg class="icon icon--sm"><use href="#i-link"/></svg><div><b>Txid do PIX</b><span>vínculo direto com o gateway</span></div><span class="badge badge--success">on</span></div>
+                      <div class="doc-row"><svg class="icon icon--sm"><use href="#i-dollar"/></svg><div><b>Tarifa e despesa</b><span>classifica sem cobrança</span></div><span class="badge badge--success">on</span></div>
+                      <div class="doc-row"><svg class="icon icon--sm"><use href="#i-clock"/></svg><div><b>Valor parcial</b><span>marca divergência, não baixa</span></div><span class="badge badge--success">on</span></div>
+                    </div>
+                  </section>
+
+                  <div class="recon-note" style="margin:0"><svg class="icon icon--sm"><use href="#i-alert"/></svg><p><b>1 PIX sem identificação</b> de R$ 1.240,00. Vincule a uma cobrança ou devolva com justificativa registrada.</p></div>
+                </aside>
+              </div>
+
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px">
+                <section class="panel">
+                  <div class="panel__head"><div><div class="panel__title">Pendência · PIX sem identificação</div><div class="panel__sub">R$ 1.240,00 · 08h32 · txid 31ca...f77</div></div><span class="badge badge--danger">Sem match</span></div>
+                  <div class="panel__body" style="display:grid;gap:10px">
+                    <div class="finance-line"><span>Valor recebido</span><b>R$ 1.240,00</b></div>
+                    <div class="finance-line"><span>Cobranças abertas compatíveis</span><b>3</b></div>
+                    <div class="finance-line"><span>Diferença para a mais próxima</span><b>R$ 60,00</b></div>
+                    <div class="finance-line finance-line--total"><span>Decisão</span><b>Vincular ou devolver</b></div>
+                    <div style="display:flex;gap:8px;margin-top:2px"><button class="btn btn--primary btn--sm" type="button">Vincular cobrança</button><button class="btn btn--quiet btn--sm" type="button">Registrar devolução</button></div>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel__head"><div><div class="panel__title">Trilha da conciliação</div><div class="panel__sub">Toda decisão automática ou manual fica registrada</div></div><a class="panel__link" href="#">Ver auditoria <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                  <div style="padding:2px 13px 8px">
+                    <div class="event-row"><time>09h41</time><span><b>PIX de Rafael Nogueira</b> conciliado por CPF e valor exato</span><span class="source">auto</span></div>
+                    <div class="event-row"><time>09h18</time><span><b>PIX de Clara Moreno</b> conciliado por CPF e valor exato</span><span class="source">auto</span></div>
+                    <div class="event-row"><time>08h32</time><span><b>PIX de R$ 1.240,00</b> sem correspondência acima de 40%</span><span class="source">auto</span></div>
+                    <div class="event-row"><time>08h10</time><span><b>Tarifa de R$ 89,90</b> classificada como despesa operacional</span><span class="source">regra</span></div>
+                    <div class="event-row"><time>07h58</time><span><b>PIX de Beatriz Lima</b> com valor parcial, sem baixa</span><span class="source">auto</span></div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">03.5</span><p>O PIX sem identificação não vira receita por aproximação. A tela mostra a confiança do vínculo, a diferença e a decisão possível. Valor parcial não baixa cobrança: abre divergência.</p></figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer class="review-footer">
+  <span><span class="dir">Frente anterior</span><a href="02-gestao.html"><svg class="icon icon--sm"><use href="#i-arrow-left"/></svg>02 · Gestão administrativa</a></span>
+  <a href="04-portal.html"><span><span class="dir">Próxima frente</span>04 · Portal do cliente</span><svg class="icon"><use href="#i-arrow-right"/></svg></a>
+</footer>
+
+<script src="assets/icons.js"></script>
+<script src="assets/canvas.js"></script>
+<script src="assets/tenant-core.js"></script>
+<script src="assets/tenant.js"></script>
+</body>
+</html>

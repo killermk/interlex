@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="02/12/2026 12:19 (Brasília), GitHub Pages, commit 2941d8d">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("present") === "1") document.documentElement.classList.add("is-presenting");
+  if (params.get("embed") === "1") document.documentElement.classList.add("tenant-embed");
+})();
+</script>
+
+<link rel="icon" href="assets/favicon.svg?v=20261201" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=20261201" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="favicon.ico?v=20261201">
+<link rel="apple-touch-icon" href="assets/favicon-180.png?v=20261201">
+<title>02 · Gestão administrativa — iMoview</title>
+<meta name="description" content="Canvas da frente 02: mesa de gestão administrativa Iterlex.">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/canvas.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/tenant.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  .app .page-head { margin-bottom: 14px; }
+  .app .page-head .was-h1 { font-size: 25px; }
+  .app .metric__value { font-size: 25px; }
+  .app .chart__area { height: 128px; }
+  .app .panel__head { padding: 9px 14px; }
+  .app .panel__body { padding: 12px 14px; }
+  .app .today__item { padding: 7px 14px; }
+  .app .contract-row { padding: 7px 14px; }
+  .app .admin-table td { padding: 8px 12px; }
+  .app .admin-table th { padding: 7px 12px; }
+  .app .toolbar { padding: 8px 12px; }
+  .page-actions .btn { height: 31px; font-size: 10px; }
+  .page-head .eyebrow { font-size: 8px; }
+  .app .page-head .sub { font-size: 10.5px; }
+  .property-summary { display: flex; align-items: center; gap: 0; background: var(--surface); border: 1px solid var(--line); margin-bottom: 12px; }
+  .property-summary > div { padding: 10px 16px; border-left: 1px solid var(--line); display: grid; gap: 2px; }
+  .property-summary > div:first-child { border-left: 0; }
+  .property-summary b { font-family: var(--font-display); font-size: 18px; font-weight: 450; line-height: 1; }
+  .property-summary span { font-size: 8px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .property-summary .spacer { flex: 1; border-left: 0; }
+  .property-summary .legend { display: flex; flex-direction: row; align-items: center; gap: 12px; border-left: 0; }
+  .legend__item { display: flex; align-items: center; gap: 5px; font-size: 8.5px; color: var(--ink-3); }
+  .legend__swatch { width: 7px; height: 7px; background: var(--positive); }
+  .legend__swatch--brass { background: var(--brass); }
+  .legend__swatch--warn { background: var(--warning); }
+  .team-table td { padding: 9px 12px; }
+  .team-table .avatar { width: 24px; height: 24px; font-size: 8px; }
+  .permission-panel .admin-table th { font-size: 7.5px; padding: 7px 8px; }
+  .permission-panel .admin-table td { padding: 7px 8px; font-size: 9.5px; }
+  .permission-panel .role-matrix th:first-child { width: 150px; }
+  .permission-panel .role-matrix .role-head { writing-mode: initial; font-size: 7.5px; letter-spacing: .02em; }
+  .perm-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border-top: 1px solid var(--line); font-size: 8.5px; color: var(--ink-3); }
+  .perm-legend { display: flex; gap: 12px; align-items: center; }
+  .perm-legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .perm-legend i { width: 10px; height: 10px; border: 1px solid var(--line-strong); display: inline-block; font-style: normal; }
+  .perm-legend i.on { background: var(--accent); border-color: var(--accent); }
+  .audit-panel { margin-top: 12px; }
+  .audit-panel .admin-table td { padding: 7px 12px; font-size: 9.5px; }
+  .audit-panel .admin-table th { padding: 7px 12px; }
+  .audit-panel .what b { color: var(--ink); font-weight: 600; }
+  .audit-panel .ip { color: var(--ink-3); font-size: 8.5px; font-variant-numeric: tabular-nums; }
+  .audit-panel .result { text-align: right; }
+  .scope-box { padding: 12px 14px; }
+  .scope-box .eyebrow { font-size: 8px; }
+  .scope-box .was-h3 { font-family: var(--font-display); font-size: 17px; font-weight: 420; letter-spacing: -.01em; margin-top: 4px; }
+  .scope-box p { font-size: 9.5px; color: var(--ink-3); line-height: 1.5; margin-top: 5px; }
+  .scope-chain { display: flex; align-items: center; gap: 5px; margin-top: 10px; flex-wrap: wrap; }
+  .scope-chain span { font-size: 8px; padding: 4px 6px; border: 1px solid var(--line); background: var(--base); color: var(--ink-2); letter-spacing: .03em; }
+  .scope-chain .arrow { border: 0; background: transparent; color: var(--ink-3); padding: 0 1px; }
+
+  .grid-main--audit { grid-template-columns: minmax(0, 1.7fr) minmax(0, .62fr); }
+  .audit-panel .admin-table td { padding: 6px 10px; font-size: 12px; }
+  .audit-panel .admin-table th { padding: 6px 10px; }
+  .audit-panel .ip { font-size: 8px; }
+
+  /* Piso de legibilidade — preço, status, prazo e CTA em 12px */
+  .app .badge { font-size: 12px; }
+  .topbar__actions .btn,
+  .page-actions .btn,
+  .app .toolbar .btn { font-size: 12px; }
+  .page-actions .btn,
+  .app .toolbar .btn { height: 32px; }
+  .page-head .eyebrow,
+  .app .page-head .sub,
+  .panel__sub,
+  .panel__link { font-size: 12px; }
+  .contract-row b,
+  .contract-row .contract-row__value,
+  .contract-row > div span,
+  .today__item b,
+  .today__item span,
+  .today__time,
+  .feed__item p,
+  .feed__item time,
+  .metric__bottom span { font-size: 12px; }
+  .app .admin-table .muted-cell,
+  .app .admin-table td.num,
+  .audit-panel .admin-table td { font-size: 12px; }
+
+  /* Correção: a lista de origem herdou o markup da frente 03 sem o grid */
+  .repasse-item { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 8px; padding: 6px 0; border-bottom: 1px solid var(--line); align-items: center; }
+  .repasse-item:last-child { border-bottom: 0; }
+  .repasse-item b { font-size: 12px; font-weight: 600; }
+  .repasse-item > div span { font-size: 10px; color: var(--ink-3); }
+  .repasse-item b,
+  .repasse-item > div span { display: block; }
+  .repasse-item strong { font-size: 12px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .repasse-item .badge { justify-self: end; }
+  .report-table td { font-size: 12px; }
+
+  /* Correção: as listas de documentos herdaram o markup da frente 03 sem o CSS */
+  .doc-row { display: flex; align-items: center; gap: 7px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .doc-row:last-child { border-bottom: 0; }
+  .doc-row .icon { color: var(--ink-3); }
+  .doc-row b { display: block; font-size: 12px; font-weight: 550; line-height: 1.2; }
+  .doc-row > div span { display: block; font-size: 10px; color: var(--ink-3); margin-top: 1px; }
+  .doc-row .icon:last-child { margin-left: auto; color: var(--ink-3); }
+</style>
+<script>
+(function () {
+  var icon = document.createElement("link");
+  icon.rel = "icon";
+  icon.type = "image/svg+xml";
+  icon.href = "assets/favicon.svg?v=" + Date.now();
+  document.head.appendChild(icon);
+})();
+</script>
+</head>
+<body class="review-body">
+<header class="reviewbar">
+  <div class="reviewbar__inner">
+    <a class="reviewbar__brand" href="index.html">
+      <span class="reviewbar__wordmark">iMoview</span>
+      <span class="reviewbar__sub">Design review · Fase 0</span>
+    </a>
+    <nav class="reviewbar__nav" aria-label="Frentes do ecossistema">
+      <a href="index.html"><span class="idx">00</span> Visão geral</a>
+      <a href="01-site.html"><span class="idx">01</span> Site</a>
+      <a href="02-gestao.html" aria-current="page"><span class="idx">02</span> Gestão</a>
+      <a href="03-locacao-financeiro.html"><span class="idx">03</span> Locação · Financeiro</a>
+      <a href="04-portal.html"><span class="idx">04</span> Portal</a>
+      <a href="05-app.html"><span class="idx">05</span> App · PWA</a>
+      <a href="06-crm.html"><span class="idx">06</span> CRM</a>
+      <a href="07-arquitetura.html"><span class="idx">07</span> Arquitetura</a>
+    </nav>
+    <div class="reviewbar__status"><span class="dot"></span> Em aprovação</div>
+  </div>
+</header>
+
+<main class="review-main">
+  <header class="front-head">
+    <div class="front-head__index">02</div>
+    <div>
+      <p class="eyebrow eyebrow--on-dark" style="color:var(--brass-soft)">Frente 02 · Gestão administrativa</p>
+      <h1 class="front-head__title">Uma mesa de trabalho, não um labirinto de cadastros.</h1>
+      <p class="front-head__lede">A operação diária da Iterlex em uma superfície sóbria: o que vence hoje, o que está em risco e o que exige decisão. Permissões e auditoria são parte da interface, não uma tela escondida.</p>
+    </div>
+    <div class="front-head__meta">
+      <span class="stamp"><span class="dot"></span> Conceito · 8 telas</span>
+      <dl><dt>Superfície</dt><dd>Operação interna</dd></dl>
+      <dl><dt>Densidade</dt><dd>1440 · mesa</dd></dl>
+      <dl><dt>Foco</dt><dd>Permissão + rastro</dd></dl>
+    </div>
+  </header>
+
+  <section class="board" aria-labelledby="g1">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">01 · Visão geral</p>
+        <h2 class="board__title" id="g1">O dia começa pelo que precisa de decisão.</h2>
+        <p class="board__desc">Métricas financeiras com origem rastreável, pendências acionáveis e contratos recentes. O painel não é um mural de números: cada bloco leva ao registro que o origina.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="900">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Dashboard</b> · desktop</span><span>1440 × 900 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen app">
+          <aside class="app__rail">
+            <div class="rail__brand"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Gestão</small></div></div>
+            <div class="rail__org">
+              <span class="rail__org__avatar">IT</span>
+              <div><b>Iterlex Imóveis</b><span>Unidade Aparecida · matriz</span></div>
+              <svg class="icon icon--sm"><use href="#i-chevron-down"/></svg>
+            </div>
+            <nav class="rail__nav" aria-label="Navegação principal">
+              <div class="rail__label">Visão geral</div>
+              <a class="rail__link is-active" href="#"><svg class="icon"><use href="#i-grid"/></svg>Painel</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-calendar"/></svg>Minha agenda<span class="count">4</span></a>
+              <div class="rail__label">Operação</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-building"/></svg>Imóveis<span class="count">128</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-users"/></svg>Pessoas</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-file"/></svg>Contratos<span class="count">142</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-check-circle"/></svg>Vistorias<span class="count">6</span></a>
+              <div class="rail__label">Financeiro</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-receipt"/></svg>Cobranças</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Repasses<span class="count">14</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-refresh"/></svg>Conciliação</a>
+              <div class="rail__label">Relacionamento</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-message"/></svg>Atendimento<span class="count">7</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-target"/></svg>CRM</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-megaphone"/></svg>Campanhas</a>
+              <div class="rail__label">Sistema</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-chart"/></svg>Relatórios</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-shield"/></svg>Equipe e permissões</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-database"/></svg>Auditoria</a>
+            </nav>
+            <div class="rail__foot">
+              <span class="avatar">MC</span>
+              <div><b>Marina Costa</b><span>Gestora · Aparecida</span></div>
+              <svg class="icon icon--sm"><use href="#i-logout"/></svg>
+            </div>
+          </aside>
+
+          <div class="app__body">
+            <header class="app__topbar">
+              <div class="crumbs">Iterlex <span>/</span> <b>Visão geral</b></div>
+              <div class="topbar__search">
+                <div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar imóvel, contrato ou pessoa" aria-label="Busca global"><kbd>⌘K</kbd></div>
+              </div>
+              <div class="topbar__actions">
+                <button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button>
+                <button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button>
+                <span class="topbar__divider"></span>
+                <button class="btn btn--quiet" type="button" style="height:32px"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Novo</button>
+                <div class="topbar__user"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+              </div>
+            </header>
+
+            <div class="app__content">
+              <div class="page-head">
+                <div>
+                  <p class="eyebrow">Terça-feira · 22 de outubro de 2026</p>
+                  <h3 class="was-h1">Bom dia, Marina.</h3>
+                  <p class="sub">4 pendências para hoje · 2 repasses aguardam sua aprovação · atualizado às 08h42</p>
+                </div>
+                <div class="page-head__actions page-actions">
+                  <button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-calendar"/></svg>Outubro 2026<svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></button>
+                  <button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-download"/></svg>Exportar</button>
+                  <button class="btn btn--primary" type="button"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Novo imóvel</button>
+                </div>
+              </div>
+
+              <div class="grid-4">
+                <div class="metric">
+                  <div class="metric__top"><span class="metric__label">Receita administrada</span><svg class="icon icon--sm metric__icon"><use href="#i-wallet"/></svg></div>
+                  <div class="metric__value">R$ 298.420</div>
+                  <div class="metric__bottom"><span class="metric__delta metric__delta--up"><svg class="icon" style="width:10px;height:10px"><use href="#i-arrow-up"/></svg>4,2%</span><span>vs. setembro</span></div>
+                  <div class="metric__bar" style="--p:86%"></div>
+                </div>
+                <div class="metric">
+                  <div class="metric__top"><span class="metric__label">Recebido no mês</span><svg class="icon icon--sm metric__icon"><use href="#i-receipt"/></svg></div>
+                  <div class="metric__value">R$ 254.870</div>
+                  <div class="metric__bottom"><span class="metric__delta metric__delta--up"><svg class="icon" style="width:10px;height:10px"><use href="#i-check"/></svg>84,9%</span><span>da carteira</span></div>
+                  <div class="metric__bar" style="--p:85%"></div>
+                </div>
+                <div class="metric">
+                  <div class="metric__top"><span class="metric__label">Inadimplência</span><svg class="icon icon--sm metric__icon"><use href="#i-alert"/></svg></div>
+                  <div class="metric__value">R$ 11.640</div>
+                  <div class="metric__bottom"><span class="metric__delta metric__delta--down"><svg class="icon" style="width:10px;height:10px"><use href="#i-arrow-down"/></svg>0,4 p.p.</span><span>3,9% da carteira</span></div>
+                  <div class="metric__bar metric__bar--warn" style="--p:26%"></div>
+                </div>
+                <div class="metric">
+                  <div class="metric__top"><span class="metric__label">Repasses a liberar</span><svg class="icon icon--sm metric__icon"><use href="#i-send"/></svg></div>
+                  <div class="metric__value">R$ 47.180</div>
+                  <div class="metric__bottom"><span class="metric__delta" style="color:var(--warning)">3 pendentes</span><span>14 proprietários</span></div>
+                  <div class="metric__bar" style="--p:52%"></div>
+                </div>
+              </div>
+
+              <div class="grid-main" style="margin-top:12px">
+                <section class="panel" aria-labelledby="chart-title">
+                  <div class="panel__head">
+                    <div><div class="panel__title" id="chart-title">Receita administrada</div><div class="panel__sub">Aluguéis recebidos e repasses liquidados · últimos 6 meses</div></div>
+                    <div class="row gap-2">
+                      <div class="chart__legend"><span><i class="chart__swatch"></i>Receita</span><span><i class="chart__swatch chart__swatch--brass"></i>Repasses</span></div>
+                      <div class="segmented"><button aria-pressed="true">6 meses</button><button aria-pressed="false">12 meses</button></div>
+                    </div>
+                  </div>
+                  <div class="chart">
+                    <div class="chart__area">
+                      <div class="chart__y"><span>R$ 300k</span><span>R$ 150k</span><span>R$ 0</span></div>
+                      <div class="chart__plot">
+                        <div class="chart__grid"><span></span><span></span><span></span></div>
+                        <div class="chart__group"><div class="chart__bar" style="height:78%"></div><div class="chart__bar chart__bar--brass" style="height:64%"></div></div>
+                        <div class="chart__group"><div class="chart__bar" style="height:81%"></div><div class="chart__bar chart__bar--brass" style="height:66%"></div></div>
+                        <div class="chart__group"><div class="chart__bar" style="height:86%"></div><div class="chart__bar chart__bar--brass" style="height:70%"></div></div>
+                        <div class="chart__group"><div class="chart__bar" style="height:89%"></div><div class="chart__bar chart__bar--brass" style="height:72%"></div></div>
+                        <div class="chart__group"><div class="chart__bar" style="height:93%"></div><div class="chart__bar chart__bar--brass" style="height:74%"></div></div>
+                        <div class="chart__group"><div class="chart__bar" style="height:97%"></div><div class="chart__bar chart__bar--brass" style="height:76%"></div></div>
+                      </div>
+                    </div>
+                    <div class="chart__x"><span>Mai</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Set</span><span>Out</span></div>
+                  </div>
+                </section>
+
+                <aside class="panel" aria-labelledby="today-title">
+                  <div class="panel__head">
+                    <div><div class="panel__title" id="today-title">Hoje</div><div class="panel__sub">Terça, 22 de outubro</div></div>
+                    <span class="badge badge--warning">4 pendências</span>
+                  </div>
+                  <div class="today">
+                    <div class="today__item"><span class="today__icon today__icon--warn"><svg class="icon icon--sm"><use href="#i-check-circle"/></svg></span><div><b>Vistoria de entrada</b><span>AL-1420 · Vila Samaha · Marina Costa</span></div><span class="today__time">09:00</span></div>
+                    <div class="today__item"><span class="today__icon"><svg class="icon icon--sm"><use href="#i-file"/></svg></span><div><b>Assinatura de contrato</b><span>LOC-2026-0142 · Rafael Nogueira</span></div><span class="today__time">11:30</span></div>
+                    <div class="today__item"><span class="today__icon today__icon--danger"><svg class="icon icon--sm"><use href="#i-send"/></svg></span><div><b>Repasses aguardando aprovação</b><span>3 proprietários · R$ 2.180 retidos</span></div><span class="today__time">até 14h</span></div>
+                    <div class="today__item"><span class="today__icon today__icon--ok"><svg class="icon icon--sm"><use href="#i-message"/></svg></span><div><b>Lead sem primeiro contato</b><span>Helena Duarte · site · há 24h</span></div><span class="today__time">16:30</span></div>
+                  </div>
+                  <div class="panel__foot"><span class="meta" style="font-size:9px">Sincronizado com a agenda</span><a class="panel__link" href="#">Abrir agenda <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                </aside>
+              </div>
+
+              <div class="dash-bottom">
+                <section class="panel" aria-labelledby="contracts-title">
+                  <div class="panel__head"><div><div class="panel__title" id="contracts-title">Contratos recentes</div><div class="panel__sub">Movimentações das últimas 48 horas</div></div><a class="panel__link" href="#">Ver todos <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                  <div>
+                    <div class="contract-row"><span class="contract-row__code">LOC-2026-0142</span><div><b>Rafael Nogueira · AL-1420</b><span>Vila Samaha · início 22 out 2026</span></div><span class="badge badge--success">Assinado</span><span class="contract-row__value">R$ 2.400</span></div>
+                    <div class="contract-row"><span class="contract-row__code">LOC-2026-0141</span><div><b>Beatriz Lima · PN-1188</b><span>Ponte Alta · início 01 nov 2026</span></div><span class="badge badge--warning">Aguardando</span><span class="contract-row__value">R$ 1.950</span></div>
+                    <div class="contract-row"><span class="contract-row__code">LOC-2026-0140</span><div><b>Fundo Adega · JT-0092</b><span>Centro · renovação 12 meses</span></div><span class="badge badge--info">Renovado</span><span class="contract-row__value">R$ 5.400</span></div>
+                    <div class="contract-row"><span class="contract-row__code">LOC-2025-0098</span><div><b>Clara Moreno · SR-0871</b><span>Santa Rita · rescisão solicitada</span></div><span class="badge badge--danger">Em rescisão</span><span class="contract-row__value">R$ 2.950</span></div>
+                  </div>
+                </section>
+
+                <section class="panel" aria-labelledby="feed-title">
+                  <div class="panel__head"><div><div class="panel__title" id="feed-title">Atividade</div><div class="panel__sub">Trilha de auditoria · tempo real</div></div><a class="panel__link" href="#">Abrir <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                  <div class="feed">
+                    <div class="feed__item"><span class="feed__dot"></span><div><p><b>Rafael Nogueira</b> conciliou o PIX de <b>LOC-2026-0142</b></p><time>há 4 min · R$ 2.400,00</time></div></div>
+                    <div class="feed__item"><span class="feed__dot"></span><div><p><b>Marina Costa</b> aprovou o repasse <b>RP-2026-0087</b></p><time>há 12 min · Helena Duarte</time></div></div>
+                    <div class="feed__item"><span class="feed__dot" style="background:var(--danger)"></span><div><p><b>Sistema</b> bloqueou acesso cross-tenant na API</p><time>há 38 min · org. 2 · tentativa registrada</time></div></div>
+                    <div class="feed__item"><span class="feed__dot"></span><div><p><b>Camila Torres</b> atualizou a publicação de <b>AL-1420</b></p><time>há 1h · site · sem alterações pendentes</time></div></div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">02.1</span><p>Os quatro indicadores do topo têm drill-down para cobranças, repasses e contratos. A atividade lateral é a mesma trilha de auditoria consultável em “Sistema”, sem uma segunda fonte de eventos.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="g2">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">02 · Portfólio</p>
+        <h2 class="board__title" id="g2">O imóvel é o registro central — o resto se relaciona a ele.</h2>
+        <p class="board__desc">Filtros, estados de publicação e responsáveis em uma única tabela. O mesmo registro alimenta o site, o contrato e a cobrança; a coluna “Contrato” evidencia o vínculo.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="900">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Imóveis</b> · desktop</span><span>1440 × 900 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen app">
+          <aside class="app__rail">
+            <div class="rail__brand"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Gestão</small></div></div>
+            <div class="rail__org"><span class="rail__org__avatar">IT</span><div><b>Iterlex Imóveis</b><span>Unidade Aparecida · matriz</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+            <nav class="rail__nav" aria-label="Navegação principal">
+              <div class="rail__label">Visão geral</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-grid"/></svg>Painel</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-calendar"/></svg>Minha agenda<span class="count">4</span></a>
+              <div class="rail__label">Operação</div>
+              <a class="rail__link is-active" href="#"><svg class="icon"><use href="#i-building"/></svg>Imóveis<span class="count">128</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-users"/></svg>Pessoas</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-file"/></svg>Contratos<span class="count">142</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-check-circle"/></svg>Vistorias<span class="count">6</span></a>
+              <div class="rail__label">Financeiro</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-receipt"/></svg>Cobranças</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Repasses<span class="count">14</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-refresh"/></svg>Conciliação</a>
+              <div class="rail__label">Relacionamento</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-message"/></svg>Atendimento<span class="count">7</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-target"/></svg>CRM</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-megaphone"/></svg>Campanhas</a>
+              <div class="rail__label">Sistema</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-chart"/></svg>Relatórios</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-shield"/></svg>Equipe e permissões</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-database"/></svg>Auditoria</a>
+            </nav>
+            <div class="rail__foot"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora · Aparecida</span></div><svg class="icon icon--sm"><use href="#i-logout"/></svg></div>
+          </aside>
+
+          <div class="app__body">
+            <header class="app__topbar">
+              <div class="crumbs">Operação <span>/</span> <b>Imóveis</b></div>
+              <div class="topbar__search"><div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar imóvel, contrato ou pessoa" aria-label="Busca global"><kbd>⌘K</kbd></div></div>
+              <div class="topbar__actions"><button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button><button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button><span class="topbar__divider"></span><button class="btn btn--quiet" type="button" style="height:32px"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Novo</button><div class="topbar__user"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div></div>
+            </header>
+
+            <div class="app__content">
+              <div class="page-head">
+                <div>
+                  <p class="eyebrow">Operação · portfólio</p>
+                  <h3 class="was-h1">Imóveis</h3>
+                  <p class="sub">128 imóveis na organização · 84 publicados · 4 rascunhos · última sincronização há 2 min</p>
+                </div>
+                <div class="page-head__actions page-actions">
+                  <button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-upload"/></svg>Importar</button>
+                  <button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-download"/></svg>Exportar</button>
+                  <button class="btn btn--primary" type="button"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Novo imóvel</button>
+                </div>
+              </div>
+
+              <div class="property-summary">
+                <div><b>84</b><span>Publicados</span></div>
+                <div><b>31</b><span>Alugados</span></div>
+                <div><b>13</b><span>Vazios</span></div>
+                <div><b>4</b><span>Rascunhos</span></div>
+                <div><b>R$ 298,4k</b><span>Receita mensal</span></div>
+                <div class="spacer"></div>
+                <div class="legend"><span class="legend__item"><i class="legend__swatch"></i>Publicado</span><span class="legend__item"><i class="legend__swatch legend__swatch--brass"></i>Alugado</span><span class="legend__item"><i class="legend__swatch legend__swatch--warn"></i>Pendente</span></div>
+              </div>
+
+              <section class="panel" aria-label="Tabela de imóveis">
+                <div class="toolbar">
+                  <div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar por código, endereço ou proprietário" aria-label="Buscar imóveis"></div>
+                  <select class="select" aria-label="Tipo de imóvel"><option>Todos os tipos</option><option>Apartamento</option><option>Casa</option><option>Cobertura</option><option>Comercial</option></select>
+                  <select class="select" aria-label="Situação"><option>Todas as situações</option><option>Publicado</option><option>Alugado</option><option>Rascunho</option></select>
+                  <select class="select" aria-label="Responsável"><option>Todos os responsáveis</option><option>Marina Costa</option><option>Camila Torres</option></select>
+                  <button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-filter"/></svg>Filtros</button>
+                  <div class="toolbar__spacer"></div>
+                  <div class="toolbar__right"><span class="meta" style="font-size:9px">1–9 de 128</span><div class="view-toggle" role="group" aria-label="Visualização"><span class="is-active" aria-label="Ver em lista"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-list"/></svg></span><span aria-label="Ver em grade"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-grid"/></svg></span></div></div>
+                </div>
+                <table class="admin-table">
+                  <thead><tr><th style="width:30px"><span class="checkbox"></span></th><th>Imóvel</th><th>Tipo</th><th>Proprietário</th><th>Situação</th><th class="num">Aluguel / venda</th><th>Contrato</th><th>Atualizado</th><th></th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="checkbox"></span></td><td><div class="prop-cell"><img src="assets/img/property-01.jpg" alt=""><div><b>Apartamento com vista para a basílica</b><span>AL-1420 · Vila Samaha</span></div></div></td><td>Apartamento</td><td><div class="person-cell"><span class="avatar">HD</span><b>Helena Duarte</b></div></td><td><span class="badge badge--brass">Alugado</span></td><td class="num strong">R$ 2.400 <span style="font-size:8px;color:var(--ink-3);font-weight:400">/mês</span></td><td class="muted-cell">LOC-2026-0142</td><td class="muted-cell">há 2h</td><td class="actions"><svg class="icon icon--sm"><use href="#i-more"/></svg></td></tr>
+                    <tr><td><span class="checkbox"></span></td><td><div class="prop-cell"><img src="assets/img/property-03.jpg" alt=""><div><b>Casa de dois pavimentos com terraço</b><span>SR-0871 · Santa Rita</span></div></div></td><td>Casa</td><td><div class="person-cell"><span class="avatar avatar--brass">HD</span><b>Helena Duarte</b></div></td><td><span class="badge badge--brass">Alugado</span></td><td class="num strong">R$ 2.950 <span style="font-size:8px;color:var(--ink-3);font-weight:400">/mês</span></td><td class="muted-cell">LOC-2025-0098</td><td class="muted-cell">há 1 dia</td><td class="actions"><svg class="icon icon--sm"><use href="#i-more"/></svg></td></tr>
+                    <tr><td><span class="checkbox"></span></td><td><div class="prop-cell"><img src="assets/img/property-02.jpg" alt=""><div><b>Casa de vila com jardim privativo</b><span>PZ-0345 · Vila Mariana</span></div></div></td><td>Casa</td><td><div class="person-cell"><span class="avatar">FN</span><b>Família Noronha</b></div></td><td><span class="badge badge--success">Publicado</span></td><td class="num strong">R$ 780.000</td><td class="muted-cell">—</td><td class="muted-cell">há 3 dias</td><td class="actions"><svg class="icon icon--sm"><use href="#i-more"/></svg></td></tr>
+                    <tr><td><span class="checkbox"></span></td><td><div class="prop-cell"><img src="assets/img/property-04.jpg" alt=""><div><b>Casa com quintal e varanda</b><span>PN-1188 · Ponte Alta</span></div></div></td><td>Casa</td><td><div class="person-cell"><span class="avatar">HD</span><b>Helena Duarte</b></div></td><td><span class="badge badge--brass">Alugado</span></td><td class="num strong">R$ 1.950 <span style="font-size:8px;color:var(--ink-3);font-weight:400">/mês</span></td><td class="muted-cell">LOC-2026-0121</td><td class="muted-cell">há 5 dias</td><td class="actions"><svg class="icon icon--sm"><use href="#i-more"/></svg></td></tr>
+                    <tr><td><span class="checkbox"></span></td><td><div class="prop-cell"><img src="assets/img/property-06.jpg" alt=""><div><b>Sala comercial em laje corporativa</b><span>JT-0092 · Centro</span></div></div></td><td>Comercial</td><td><div class="person-cell"><span class="avatar">FA</span><b>Fundo Adega</b></div></td><td><span class="badge badge--brass">Alugado</span></td><td class="num strong">R$ 5.400 <span style="font-size:8px;color:var(--ink-3);font-weight:400">/mês</span></td><td class="muted-cell">LOC-2025-0114</td><td class="muted-cell">há 1 semana</td><td class="actions"><svg class="icon icon--sm"><use href="#i-more"/></svg></td></tr>
+                    <tr><td><span class="checkbox"></span></td><td><div class="prop-cell"><img src="assets/img/detail.jpg" alt=""><div><b>Studio reformado com pé-direito alto</b><span>JD-0760 · Vila Samaha</span></div></div></td><td>Apartamento</td><td><div class="person-cell"><span class="avatar">HD</span><b>Helena Duarte</b></div></td><td><span class="badge badge--neutral">Rascunho</span></td><td class="num strong">R$ 1.650 <span style="font-size:8px;color:var(--ink-3);font-weight:400">/mês</span></td><td class="muted-cell">—</td><td class="muted-cell">há 1 semana</td><td class="actions"><svg class="icon icon--sm"><use href="#i-more"/></svg></td></tr>
+                    <tr><td><span class="checkbox"></span></td><td><div class="prop-cell"><img src="assets/img/property-05.jpg" alt=""><div><b>Casa térrea com quintal arborizado</b><span>VM-0902 · Vila Mariana</span></div></div></td><td>Casa</td><td><div class="person-cell"><span class="avatar">RS</span><b>Ricardo Salles</b></div></td><td><span class="badge badge--success">Publicado</span></td><td class="num strong">R$ 545.000</td><td class="muted-cell">—</td><td class="muted-cell">há 2 semanas</td><td class="actions"><svg class="icon icon--sm"><use href="#i-more"/></svg></td></tr>
+                    <tr><td><span class="checkbox"></span></td><td><div class="prop-cell"><img src="assets/img/property-04.jpg" alt=""><div><b>Apartamento garden com jardim privativo</b><span>IT-0433 · Centro</span></div></div></td><td>Apartamento</td><td><div class="person-cell"><span class="avatar">LP</span><b>Lucia Prado</b></div></td><td><span class="badge badge--info">Vendido</span></td><td class="num strong">R$ 465.000</td><td class="muted-cell">VEN-2026-0031</td><td class="muted-cell">há 3 semanas</td><td class="actions"><svg class="icon icon--sm"><use href="#i-more"/></svg></td></tr>
+                    <tr><td><span class="checkbox"></span></td><td><div class="prop-cell"><img src="assets/img/property-01.jpg" alt=""><div><b>Cobertura linear com terraço</b><span>MO-0104 · Itaguaçu</span></div></div></td><td>Cobertura</td><td><div class="person-cell"><span class="avatar">IA</span><b>Inventário Almeida</b></div></td><td><span class="badge badge--danger">Suspenso</span></td><td class="num strong">R$ 980.000</td><td class="muted-cell">—</td><td class="muted-cell">há 1 mês</td><td class="actions"><svg class="icon icon--sm"><use href="#i-more"/></svg></td></tr>
+                  </tbody>
+                </table>
+                <div class="pagination-bar"><span>Mostrando 1–9 de 128 imóveis</span><div class="pages"><span><svg class="icon icon--sm"><use href="#i-chevron-left"/></svg></span><span class="is-active">1</span><span>2</span><span>3</span><span>…</span><span>15</span><span><svg class="icon icon--sm"><use href="#i-chevron-right"/></svg></span></div></div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">02.2</span><p>A publicação no site é um estado do imóvel, não uma cópia. A coluna “Contrato” mostra o vínculo ativo; “Suspenso” exige justificativa e fica registrado na auditoria.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="g3">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">03 · Pessoas, permissões e auditoria</p>
+        <h2 class="board__title" id="g3">Acesso é uma decisão explícita, com rastro.</h2>
+        <p class="board__desc">Perfis definem o que pode ser feito; vínculos definem sobre o que. A matriz é aplicada no servidor e a trilha registra até tentativas bloqueadas entre organizações.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="1050">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Permissões</b> · desktop</span><span>1440 × 1050 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen app" style="height:1050px">
+          <aside class="app__rail">
+            <div class="rail__brand"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Gestão</small></div></div>
+            <div class="rail__org"><span class="rail__org__avatar">IT</span><div><b>Iterlex Imóveis</b><span>Unidade Aparecida · matriz</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+            <nav class="rail__nav" aria-label="Navegação principal">
+              <div class="rail__label">Visão geral</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-grid"/></svg>Painel</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-calendar"/></svg>Minha agenda<span class="count">4</span></a>
+              <div class="rail__label">Operação</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-building"/></svg>Imóveis<span class="count">128</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-users"/></svg>Pessoas</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-file"/></svg>Contratos<span class="count">142</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-check-circle"/></svg>Vistorias<span class="count">6</span></a>
+              <div class="rail__label">Financeiro</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-receipt"/></svg>Cobranças</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Repasses<span class="count">14</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-refresh"/></svg>Conciliação</a>
+              <div class="rail__label">Relacionamento</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-message"/></svg>Atendimento<span class="count">7</span></a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-target"/></svg>CRM</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-megaphone"/></svg>Campanhas</a>
+              <div class="rail__label">Sistema</div>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-chart"/></svg>Relatórios</a>
+              <a class="rail__link is-active" href="#"><svg class="icon"><use href="#i-shield"/></svg>Equipe e permissões</a>
+              <a class="rail__link" href="#"><svg class="icon"><use href="#i-database"/></svg>Auditoria</a>
+            </nav>
+            <div class="rail__foot"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora · Aparecida</span></div><svg class="icon icon--sm"><use href="#i-logout"/></svg></div>
+          </aside>
+
+          <div class="app__body">
+            <header class="app__topbar">
+              <div class="crumbs">Sistema <span>/</span> <b>Equipe e permissões</b></div>
+              <div class="topbar__search"><div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar pessoa ou perfil" aria-label="Buscar pessoa"><kbd>⌘K</kbd></div></div>
+              <div class="topbar__actions"><button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button><button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button><span class="topbar__divider"></span><button class="btn btn--quiet" type="button" style="height:32px"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Novo</button><div class="topbar__user"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div></div>
+            </header>
+
+            <div class="app__content">
+              <div class="page-head">
+                <div>
+                  <p class="eyebrow">Sistema · controle de acesso</p>
+                  <h3 class="was-h1">Equipe e permissões</h3>
+                  <p class="sub">14 pessoas · 5 perfis · 2FA obrigatório para perfis com acesso financeiro</p>
+                </div>
+                <div class="page-head__actions page-actions">
+                  <button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-download"/></svg>Exportar trilha</button>
+                  <button class="btn btn--primary" type="button"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Convidar pessoa</button>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:12px">
+                <section class="panel" aria-labelledby="team-title">
+                  <div class="panel__head"><div><div class="panel__title" id="team-title">Pessoas com acesso</div><div class="panel__sub">Equipe interna e vínculos externos autorizados</div></div><a class="panel__link" href="#">Ver todas <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                  <table class="admin-table team-table">
+                    <thead><tr><th>Pessoa</th><th>Perfil</th><th>Escopo</th><th>2FA</th><th>Último acesso</th><th>Situação</th></tr></thead>
+                    <tbody>
+                      <tr><td><div class="person-cell"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Acesso nominal · 2FA</span></div></div></td><td>Gestora</td><td class="muted-cell">Unidade Aparecida</td><td><span class="status-line status-line--ok"><span class="dot"></span>Ativo</span></td><td class="muted-cell">hoje · 08:42</td><td><span class="badge badge--success">Ativa</span></td></tr>
+                      <tr><td><div class="person-cell"><span class="avatar">RN</span><div><b>Rafael Nogueira</b><span>Acesso nominal · 2FA</span></div></div></td><td>Financeiro</td><td class="muted-cell">Matriz</td><td><span class="status-line status-line--ok"><span class="dot"></span>Ativo</span></td><td class="muted-cell">hoje · 08:10</td><td><span class="badge badge--success">Ativa</span></td></tr>
+                      <tr><td><div class="person-cell"><span class="avatar">CT</span><div><b>Camila Torres</b><span>Acesso nominal · 2FA</span></div></div></td><td>Corretora</td><td class="muted-cell">Carteira Aparecida</td><td><span class="status-line status-line--warn"><span class="dot"></span>Pendente</span></td><td class="muted-cell">ontem · 18:22</td><td><span class="badge badge--success">Ativa</span></td></tr>
+                      <tr><td><div class="person-cell"><span class="avatar">BS</span><div><b>Bruno Salles</b><span>Acesso nominal · 2FA</span></div></div></td><td>Atendimento</td><td class="muted-cell">Unidade Aparecida</td><td><span class="status-line status-line--ok"><span class="dot"></span>Ativo</span></td><td class="muted-cell">ontem · 17:03</td><td><span class="badge badge--success">Ativa</span></td></tr>
+                      <tr><td><div class="person-cell"><span class="avatar avatar--brass">HD</span><div><b>Helena Duarte</b><span>Portal do proprietário</span></div></div></td><td>Proprietária</td><td class="muted-cell">3 imóveis vinculados</td><td><span class="status-line status-line--ok"><span class="dot"></span>Ativo</span></td><td class="muted-cell">20 out · 21:14</td><td><span class="badge badge--outline">Externo</span></td></tr>
+                      <tr style="background:color-mix(in srgb,var(--danger-soft) 28%,transparent)"><td><div class="person-cell"><span class="avatar" style="background:var(--danger-soft);color:var(--danger);border-color:var(--danger-soft)">DR</span><div><b>Diego Ramos</b><span>Acesso suspenso</span></div></div></td><td>Corretor</td><td class="muted-cell">Carteira Itaguaçu</td><td><span class="status-line status-line--danger"><span class="dot"></span>Nunca</span></td><td class="muted-cell">19 out · 09:02</td><td><span class="badge badge--danger">Suspenso</span></td></tr>
+                    </tbody>
+                  </table>
+                  <div class="perm-footer"><span>2 pessoas com 2FA pendente · política aplicada no próximo login</span><a class="panel__link" href="#">Revisar política <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                </section>
+
+                <section class="panel permission-panel" aria-labelledby="matrix-title">
+                  <div class="panel__head"><div><div class="panel__title" id="matrix-title">Matriz de permissões</div><div class="panel__sub">Aplicada no servidor · por organização e vínculo</div></div><span class="badge badge--neutral">v3</span></div>
+                  <table class="admin-table role-matrix">
+                    <thead><tr><th>Permissão</th><th class="role-head">Admin</th><th class="role-head">Gestor</th><th class="role-head">Financ.</th><th class="role-head">Corretor</th><th class="role-head">Atend.</th></tr></thead>
+                    <tbody>
+                      <tr class="is-group"><td colspan="6">Imóveis</td></tr>
+                      <tr><td>Ver imóveis</td><td><span class="check-mini is-on"></span></td><td><span class="check-mini is-on"></span></td><td><span class="check-mini is-on"></span></td><td><span class="check-mini is-on"></span></td><td><span class="check-mini is-on"></span></td></tr>
+                      <tr><td>Criar e editar</td><td><span class="check-mini is-on"></span></td><td><span class="check-mini is-on"></span></td><td><span class="check-mini"></span></td><td><span class="check-mini is-on"></span></td><td><span class="check-mini"></span></td></tr>
+                      <tr><td>Publicar no site</td><td><span class="check-mini is-on"></span></td><td><span class="check-mini is-on"></span></td><td><span class="check-mini"></span></td><td><span class="check-mini"></span></td><td><span class="check-mini"></span></td></tr>
+                      <tr class="is-group"><td colspan="6">Contratos e locação</td></tr>
+                      <tr><td>Ver contratos</td><td><span class="check-mini is-on"></span></td><td><span class="check-mini is-on"></span></td><td><span class="check-mini is-on"></span></td><td><span class="check-mini is-on"></span></td><td><span class="check-mini is-on"></span></td></tr>
+                      <tr><td>Criar contrato</td><td><span class="check-mini is-on"></span></td><td><span class="check-mini is-on"></span></td><td><span class="check-mini"></span></td><td><span class="check-mini"></span></td><td><span class="check-mini"></span></td></tr>
+                      <tr><td>Encerrar / rescindir</td><td><span class="check-mini is-on"></span></td><td><span class="check-mini is-on"></span></td><td><span class="check-mini"></span></td><td><span class="check-mini"></span></td><td><span class="check-mini"></span></td></tr>
+                      <tr class="is-group"><td colspan="6">Financeiro</td></tr>
+                      <tr><td>Ver cobranças e repasses</td><td><span class="check-mini is-on"></span></td><td><span class="check-mini is-on"></span></td><td><span class="check-mini is-on"></span></td><td><span class="check-mini"></span></td><td><span class="check-mini"></span></td></tr>
+                      <tr><td>Aprovar repasse</td><td><span class="check-mini is-on"></span></td><td><span class="check-mini is-on"></span></td><td><span class="check-mini is-on"></span></td><td><span class="check-mini"></span></td><td><span class="check-mini"></span></td></tr>
+                      <tr><td>Conciliar pagamento</td><td><span class="check-mini is-on"></span></td><td><span class="check-mini"></span></td><td><span class="check-mini is-on"></span></td><td><span class="check-mini"></span></td><td><span class="check-mini"></span></td></tr>
+                      <tr class="is-group"><td colspan="6">Sistema</td></tr>
+                      <tr><td>Gerenciar pessoas</td><td><span class="check-mini is-on"></span></td><td><span class="check-mini is-on"></span></td><td><span class="check-mini"></span></td><td><span class="check-mini"></span></td><td><span class="check-mini"></span></td></tr>
+                      <tr><td>Consultar auditoria</td><td><span class="check-mini is-on"></span></td><td><span class="check-mini"></span></td><td><span class="check-mini"></span></td><td><span class="check-mini"></span></td><td><span class="check-mini"></span></td></tr>
+                    </tbody>
+                  </table>
+                  <div class="perm-footer"><div class="perm-legend"><span><i class="on"></i>concedido</span><span><i></i>sem acesso</span></div><a class="panel__link" href="#">Editar perfil <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                </section>
+              </div>
+
+              <section class="panel audit-panel" aria-labelledby="audit-title">
+                <div class="panel__head"><div><div class="panel__title" id="audit-title">Trilha de auditoria</div><div class="panel__sub">Eventos críticos · append-only · retenção de 5 anos</div></div><div class="row gap-2"><span class="badge badge--success">11.482 eventos</span><a class="panel__link" href="#">Filtros <svg class="icon icon--sm"><use href="#i-filter"/></svg></a></div></div>
+                <table class="admin-table">
+                  <thead><tr><th style="width:74px">Quando</th><th>Quem</th><th>Ação</th><th>Entidade / contexto</th><th>IP</th><th class="result">Resultado</th></tr></thead>
+                  <tbody>
+                    <tr><td class="muted-cell">há 12 min</td><td class="strong">Marina Costa</td><td>Aprovou repasse <b>RP-2026-0087</b></td><td>Helena Duarte · R$ 2.180,00</td><td class="ip">189.34.12.8</td><td class="result"><span class="badge badge--success">Sucesso</span></td></tr>
+                    <tr><td class="muted-cell">há 38 min</td><td class="strong">Sistema</td><td>Bloqueou tentativa cross-tenant</td><td>GET /api/contracts/9f2 · org. 2</td><td class="ip">45.171.88.3</td><td class="result"><span class="badge badge--danger">Bloqueado</span></td></tr>
+                    <tr><td class="muted-cell">há 1h</td><td class="strong">Rafael Nogueira</td><td>Conciliou pagamento PIX</td><td>LOC-2026-0142 · R$ 2.400,00</td><td class="ip">189.34.12.41</td><td class="result"><span class="badge badge--success">Sucesso</span></td></tr>
+                    <tr><td class="muted-cell">há 2h</td><td class="strong">Camila Torres</td><td>Atualizou publicação de imóvel</td><td>AL-1420 · site público</td><td class="ip">177.92.4.18</td><td class="result"><span class="badge badge--success">Sucesso</span></td></tr>
+                    <tr><td class="muted-cell">há 3h</td><td class="strong">Marina Costa</td><td>Alterou perfil de acesso</td><td>Camila Torres · Corretora</td><td class="ip">189.34.12.8</td><td class="result"><span class="badge badge--success">Sucesso</span></td></tr>
+                    <tr><td class="muted-cell">há 5h</td><td class="strong">Sistema</td><td>Reprocessou cobrança com idempotência</td><td>CB-2026-1182 · chave duplicada</td><td class="ip">—</td><td class="result"><span class="badge badge--warning">Ignorado</span></td></tr>
+                  </tbody>
+                </table>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">02.3</span><p>A matriz mostra o desenho de autorização, mas a decisão real ocorre em cada requisição: organização, vínculo e permissão. Tentativas entre organizações são registradas com resultado “bloqueado”, não silenciadas.</p></figcaption>
+    </figure>
+  </section>
+  <section class="board" aria-labelledby="g4">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">04 · Pessoas</p>
+        <h2 class="board__title" id="g4">Toda relação começa por uma pessoa, não por um cadastro.</h2>
+        <p class="board__desc">O mesmo registro atende proprietário, inquilino e lead. O papel muda com o vínculo, e o acesso nasce dele. Duplicar pessoa para cada função é o começo do erro.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="970">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Pessoas</b> · desktop</span><span>1440 × 970 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen app" style="height:970px">
+<aside class="app__rail">
+<div class="rail__brand"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Gestão</small></div></div>
+<div class="rail__org"><span class="rail__org__avatar">IT</span><div><b>Iterlex Imóveis</b><span>Unidade Aparecida · matriz</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+<nav class="rail__nav" aria-label="Navegação principal">
+<div class="rail__label">Visão geral</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-grid"/></svg>Painel</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-calendar"/></svg>Minha agenda<span class="count">4</span></a>
+<div class="rail__label">Operação</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-building"/></svg>Imóveis<span class="count">128</span></a>
+<a class="rail__link is-active" href="#"><svg class="icon"><use href="#i-users"/></svg>Pessoas</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-file"/></svg>Contratos<span class="count">142</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-check-circle"/></svg>Vistorias<span class="count">6</span></a>
+<div class="rail__label">Financeiro</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-receipt"/></svg>Cobranças</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Repasses<span class="count">14</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-refresh"/></svg>Conciliação</a>
+<div class="rail__label">Relacionamento</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-message"/></svg>Atendimento<span class="count">7</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-target"/></svg>CRM</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-megaphone"/></svg>Campanhas</a>
+<div class="rail__label">Sistema</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-chart"/></svg>Relatórios</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-shield"/></svg>Equipe e permissões</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-database"/></svg>Auditoria</a>
+</nav>
+<div class="rail__foot"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora · Aparecida</span></div><svg class="icon icon--sm"><use href="#i-logout"/></svg></div>
+</aside>
+          <div class="app__body">
+<header class="app__topbar">
+  <div class="crumbs">Operação <span>/</span> <b>Pessoas</b></div>
+  <div class="topbar__search"><div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar pessoa, imóvel ou contrato" aria-label="Busca global"><kbd>⌘K</kbd></div></div>
+  <div class="topbar__actions"><button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button><button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button><span class="topbar__divider"></span><button class="btn btn--quiet" type="button" style="height:32px"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Novo</button><div class="topbar__user"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div></div>
+</header>
+            <div class="app__content">
+              <div class="page-head">
+                <div>
+                  <p class="eyebrow">Operação · base de pessoas</p>
+                  <h3 class="was-h1">Quem está por trás de cada contrato.</h3>
+                  <p class="sub">342 pessoas · 128 proprietários, 142 inquilinos e 72 leads ativos · atualizado às 08h47</p>
+                </div>
+                <div class="page-head__actions page-actions"><button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-download"/></svg>Exportar</button>
+                  <button class="btn btn--primary" type="button"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Novo</button></div>
+              </div>
+
+              <div class="grid-4">
+                <div class="metric"><div class="metric__top"><span class="metric__label">Proprietários</span><svg class="icon icon--sm metric__icon"><use href="#i-home"/></svg></div><div class="metric__value">128</div><div class="metric__bottom"><span>3 novos neste mês</span></div><div class="metric__bar" style="--p:72%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Inquilinos</span><svg class="icon icon--sm metric__icon"><use href="#i-users"/></svg></div><div class="metric__value">142</div><div class="metric__bottom"><span>139 com contrato ativo</span></div><div class="metric__bar" style="--p:72%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Leads ativos</span><svg class="icon icon--sm metric__icon"><use href="#i-target"/></svg></div><div class="metric__value">72</div><div class="metric__bottom"><span class='metric__delta metric__delta--up'>+8 esta semana</span></div><div class="metric__bar" style="--p:72%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Cadastros a revisar</span><svg class="icon icon--sm metric__icon"><use href="#i-alert"/></svg></div><div class="metric__value">9</div><div class="metric__bottom"><span style='color:var(--warning)'>3 vencem hoje</span></div><div class="metric__bar" style="--p:72%"></div></div>
+              </div>
+
+              <div class="grid-main" style="margin-top:12px;align-items:start">
+                <section class="panel">
+                  <div class="panel__head"><div><div class="panel__title">Base de pessoas</div><div class="panel__sub">Proprietários, inquilinos e leads no mesmo cadastro</div></div><span class="badge badge--neutral">342 registros</span></div>
+                  <div class="toolbar">
+                    <div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Nome, CPF/CNPJ ou e-mail" aria-label="Buscar pessoa"></div>
+                    <select class="select" aria-label="Papel"><option>Todos os papéis</option><option>Proprietário</option><option>Inquilino</option><option>Lead</option></select>
+                    <select class="select" aria-label="Situação"><option>Todas as situações</option><option>Cadastro completo</option><option>Revisar</option></select>
+                    <div class="toolbar__spacer"></div>
+                    <button class="btn btn--quiet btn--sm" type="button"><svg class="icon icon--sm"><use href="#i-filter"/></svg>Filtros</button>
+                  </div>
+                  <table class="admin-table">
+                    <thead><tr><th>Pessoa</th><th>Papel</th><th>Vínculo</th><th>Imóvel / contrato</th><th>Último contato</th><th>Cadastro</th></tr></thead>
+                    <tbody>
+                      <tr><td><div class="person-cell"><span class="avatar">HD</span><div><b>Helena Duarte</b><span>***.109.884-**</span></div></div></td><td>Proprietária</td><td><span class="badge badge--brass">3 imóveis</span></td><td>AL-1420 · Vila Samaha</td><td class="muted-cell">hoje · 09:12</td><td><span class="badge badge--success">Completo</span></td></tr>
+                      <tr><td><div class="person-cell"><span class="avatar">RN</span><div><b>Rafael Nogueira</b><span>***.482.190-**</span></div></div></td><td>Inquilino</td><td>LOC-2026-0142</td><td>AL-1420 · Vila Samaha</td><td class="muted-cell">há 2h</td><td><span class="badge badge--success">Completo</span></td></tr>
+                      <tr><td><div class="person-cell"><span class="avatar">CM</span><div><b>Clara Moreno</b><span>***.771.204-**</span></div></div></td><td>Inquilina</td><td>LOC-2025-0098</td><td>SR-0871 · Santa Rita</td><td class="muted-cell">ontem · 17:40</td><td><span class="badge badge--warning">Revisar renda</span></td></tr>
+                      <tr><td><div class="person-cell"><span class="avatar">FA</span><div><b>Fundo Adega</b><span>CNPJ **.418.902/****</span></div></div></td><td>Locatário PJ</td><td>LOC-2025-0114</td><td>JT-0092 · Centro</td><td class="muted-cell">há 3 dias</td><td><span class="badge badge--success">Completo</span></td></tr>
+                      <tr><td><div class="person-cell"><span class="avatar">BL</span><div><b>Beatriz Lima</b><span>***.902.447-**</span></div></div></td><td>Inquilina</td><td>LOC-2026-0121</td><td>PN-1188 · Ponte Alta</td><td class="muted-cell">há 5 dias</td><td><span class="badge badge--danger">Pendente</span></td></tr>
+                      <tr><td><div class="person-cell"><span class="avatar">PM</span><div><b>Paulo Mendes</b><span>***.318.550-**</span></div></div></td><td>Inquilino</td><td>LOC-2026-0118</td><td>VM-0902 · Vila Mariana</td><td class="muted-cell">há 1 semana</td><td><span class="badge badge--success">Completo</span></td></tr>
+                    </tbody>
+                  </table>
+                  <div class="panel__foot"><span class="meta" style="font-size:9px">Mostrando 6 de 342 · ordenado por último contato</span><div class="pages"><span class="is-active">1</span><span>2</span><span>3</span><span>…</span><span>57</span></div></div>
+                </section>
+
+                <aside style="display:grid;gap:12px;align-content:start">
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Cadastros a revisar</div><div class="panel__sub">Documento, renda ou consentimento</div></div><span class="badge badge--warning">9</span></div>
+                    <div class="today">
+                      <div class="today__item"><span class="today__icon today__icon--danger"><svg class="icon icon--sm"><use href="#i-alert"/></svg></span><div><b>Beatriz Lima</b><span>Renda vencida · LOC-2026-0121</span></div><span class="today__time">hoje</span></div>
+                      <div class="today__item"><span class="today__icon today__icon--warn"><svg class="icon icon--sm"><use href="#i-file"/></svg></span><div><b>Clara Moreno</b><span>Comprovante incompleto</span></div><span class="today__time">2 d</span></div>
+                      <div class="today__item"><span class="today__icon"><svg class="icon icon--sm"><use href="#i-lock"/></svg></span><div><b>Lead site · 14 out</b><span>Consentimento sem finalidade</span></div><span class="today__time">4 d</span></div>
+                    </div>
+                    <div class="panel__foot"><span class="meta" style="font-size:8.5px">Revisão em lote disponível</span><a class="panel__link" href="#">Abrir fila <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                  </section>
+
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Origem dos contatos</div><div class="panel__sub">Últimos 30 dias</div></div></div>
+                    <div class="panel__body" style="display:grid;gap:8px">
+                      <div class="repasse-item" style="padding:0"><div><b>Site e portais</b><span>92 contatos</span></div><strong>41%</strong><span class="badge badge--success">+6</span></div>
+                      <div class="repasse-item" style="padding:0"><div><b>Indicação</b><span>61 contatos</span></div><strong>27%</strong><span class="badge badge--neutral">estável</span></div>
+                      <div class="repasse-item" style="padding:0"><div><b>WhatsApp</b><span>48 contatos</span></div><strong>21%</strong><span class="badge badge--warning">+2</span></div>
+                      <div class="repasse-item" style="padding:0;border-bottom:0"><div><b>Balcão</b><span>25 contatos</span></div><strong>11%</strong><span class="badge badge--neutral">—</span></div>
+                    </div>
+                  </section>
+
+                  <div class="scope-box" style="border:1px solid var(--line);background:var(--surface)">
+                    <p class="eyebrow">Consentimento</p>
+                    <h4 class="was-h3">Uma pessoa, um vínculo.</h4>
+                    <p>O acesso ao portal nasce do contrato ou da propriedade. Remover o vínculo revoga o acesso na mesma transação.</p>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">02.4</span><p>Proprietário, inquilino e lead compartilham o mesmo registro; o que muda é o vínculo. A coluna de cadastro expõe o que impede uma proposta de avançar, em vez de esconder a pendência no perfil.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="g5">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">05 · Vistorias</p>
+        <h2 class="board__title" id="g5">Vistoria não é opinião. É laudo com hora, foto e assinatura.</h2>
+        <p class="board__desc">A agenda mostra o imóvel, o responsável e o tipo de vistoria. O laudo só fecha quando o checklist está completo e o inquilino assina. O que falta aparece na tela, não no e-mail.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="920">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Vistorias</b> · desktop</span><span>1440 × 920 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen app" style="height:920px">
+<aside class="app__rail">
+<div class="rail__brand"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Gestão</small></div></div>
+<div class="rail__org"><span class="rail__org__avatar">IT</span><div><b>Iterlex Imóveis</b><span>Unidade Aparecida · matriz</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+<nav class="rail__nav" aria-label="Navegação principal">
+<div class="rail__label">Visão geral</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-grid"/></svg>Painel</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-calendar"/></svg>Minha agenda<span class="count">4</span></a>
+<div class="rail__label">Operação</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-building"/></svg>Imóveis<span class="count">128</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-users"/></svg>Pessoas</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-file"/></svg>Contratos<span class="count">142</span></a>
+<a class="rail__link is-active" href="#"><svg class="icon"><use href="#i-check-circle"/></svg>Vistorias<span class="count">6</span></a>
+<div class="rail__label">Financeiro</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-receipt"/></svg>Cobranças</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Repasses<span class="count">14</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-refresh"/></svg>Conciliação</a>
+<div class="rail__label">Relacionamento</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-message"/></svg>Atendimento<span class="count">7</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-target"/></svg>CRM</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-megaphone"/></svg>Campanhas</a>
+<div class="rail__label">Sistema</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-chart"/></svg>Relatórios</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-shield"/></svg>Equipe e permissões</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-database"/></svg>Auditoria</a>
+</nav>
+<div class="rail__foot"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora · Aparecida</span></div><svg class="icon icon--sm"><use href="#i-logout"/></svg></div>
+</aside>
+          <div class="app__body">
+<header class="app__topbar">
+  <div class="crumbs">Operação <span>/</span> <b>Vistorias</b></div>
+  <div class="topbar__search"><div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar pessoa, imóvel ou contrato" aria-label="Busca global"><kbd>⌘K</kbd></div></div>
+  <div class="topbar__actions"><button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button><button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button><span class="topbar__divider"></span><button class="btn btn--quiet" type="button" style="height:32px"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Novo</button><div class="topbar__user"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div></div>
+</header>
+            <div class="app__content">
+              <div class="page-head">
+                <div>
+                  <p class="eyebrow">Operação · vistorias</p>
+                  <h3 class="was-h1">O laudo começa antes da visita.</h3>
+                  <p class="sub">6 agendadas · 2 hoje · 1 laudo pendente · 98% com assinatura digital</p>
+                </div>
+                <div class="page-head__actions page-actions"><button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-download"/></svg>Exportar</button>
+                  <button class="btn btn--primary" type="button"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Nova vistoria</button></div>
+              </div>
+
+              <div class="grid-4">
+                <div class="metric"><div class="metric__top"><span class="metric__label">Vistorias agendadas</span><svg class="icon icon--sm metric__icon"><use href="#i-calendar"/></svg></div><div class="metric__value">6</div><div class="metric__bottom"><span>2 hoje · 4 nesta semana</span></div><div class="metric__bar" style="--p:72%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Laudos pendentes</span><svg class="icon icon--sm metric__icon"><use href="#i-file"/></svg></div><div class="metric__value">1</div><div class="metric__bottom"><span style='color:var(--warning)'>entrada AL-1420</span></div><div class="metric__bar" style="--p:72%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Assinatura digital</span><svg class="icon icon--sm metric__icon"><use href="#i-check-circle"/></svg></div><div class="metric__value">98%</div><div class="metric__bottom"><span class='metric__delta metric__delta--up'>+4 p.p. no mês</span></div><div class="metric__bar" style="--p:72%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Tempo médio</span><svg class="icon icon--sm metric__icon"><use href="#i-clock"/></svg></div><div class="metric__value">42 min</div><div class="metric__bottom"><span>da chegada ao laudo</span></div><div class="metric__bar" style="--p:72%"></div></div>
+              </div>
+
+              <div class="grid-main" style="margin-top:12px">
+                <section class="panel">
+                  <div class="panel__head"><div><div class="panel__title">Agenda de vistorias</div><div class="panel__sub">Entrada, saída e periódica · imóvel e responsável explícitos</div></div><a class="panel__link" href="#">Ver calendário <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                  <div class="toolbar">
+                    <select class="select" aria-label="Tipo"><option>Todos os tipos</option><option>Entrada</option><option>Saída</option><option>Periódica</option></select>
+                    <select class="select" aria-label="Responsável"><option>Toda a equipe</option><option>Marina Costa</option><option>Camila Torres</option></select>
+                    <div class="toolbar__spacer"></div>
+                    <span class="badge badge--neutral">6 agendadas</span>
+                  </div>
+                  <table class="admin-table">
+                    <thead><tr><th>Vistoria</th><th>Imóvel</th><th>Tipo</th><th>Responsável</th><th>Data</th><th>Status</th></tr></thead>
+                    <tbody>
+                      <tr><td class="strong">VS-2026-0481</td><td>AL-1420<br><span class="muted-cell">Vila Samaha · Aparecida</span></td><td>Entrada</td><td>Marina Costa</td><td class="muted-cell">hoje · 14h00</td><td><span class="badge badge--warning">Agendada</span></td></tr>
+                      <tr><td class="strong">VS-2026-0480</td><td>PN-1188<br><span class="muted-cell">Ponte Alta · Aparecida</span></td><td>Saída</td><td>Camila Torres</td><td class="muted-cell">hoje · 16h30</td><td><span class="badge badge--warning">Agendada</span></td></tr>
+                      <tr><td class="strong">VS-2026-0479</td><td>SR-0871<br><span class="muted-cell">Santa Rita · Aparecida</span></td><td>Periódica</td><td>Marina Costa</td><td class="muted-cell">24/10 · 09h00</td><td><span class="badge badge--neutral">Confirmada</span></td></tr>
+                      <tr><td class="strong">VS-2026-0478</td><td>JT-0092<br><span class="muted-cell">Centro · Aparecida</span></td><td>Entrada</td><td>Camila Torres</td><td class="muted-cell">24/10 · 11h00</td><td><span class="badge badge--success">Laudo emitido</span></td></tr>
+                      <tr><td class="strong">VS-2026-0477</td><td>PZ-0345<br><span class="muted-cell">Vila Mariana · Aparecida</span></td><td>Saída</td><td>Marina Costa</td><td class="muted-cell">25/10 · 15h00</td><td><span class="badge badge--neutral">Confirmada</span></td></tr>
+                      <tr><td class="strong">VS-2026-0476</td><td>AL-1420<br><span class="muted-cell">Vila Samaha · Aparecida</span></td><td>Periódica</td><td>Camila Torres</td><td class="muted-cell">28/10 · 10h00</td><td><span class="badge badge--danger">Reagendar</span></td></tr>
+                    </tbody>
+                  </table>
+                  <div class="panel__foot"><span class="meta" style="font-size:9px">Checklist de 48 itens · fotos com carimbo de tempo</span><a class="panel__link" href="#">Abrir modelo <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                </section>
+
+                <aside style="display:grid;gap:12px;align-content:start">
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Checklist padrão</div><div class="panel__sub">48 itens em 4 grupos</div></div><span class="badge badge--brass">v3</span></div>
+                    <div class="panel__body" style="display:grid;gap:9px">
+                      <div><div class="status-line status-line--ok"><span class="dot"></span>Estrutura e vedação <b style="margin-left:auto">12/12</b></div><div class="metric__bar" style="--p:100%;margin-top:5px"></div></div>
+                      <div><div class="status-line status-line--ok"><span class="dot"></span>Instalações elétricas <b style="margin-left:auto">10/10</b></div><div class="metric__bar" style="--p:100%;margin-top:5px"></div></div>
+                      <div><div class="status-line status-line--warn"><span class="dot"></span>Hidráulica e gás <b style="margin-left:auto">8/10</b></div><div class="metric__bar metric__bar--warn" style="--p:80%;margin-top:5px"></div></div>
+                      <div><div class="status-line status-line--muted"><span class="dot"></span>Acabamentos e mobiliário <b style="margin-left:auto">14/16</b></div><div class="metric__bar" style="--p:88%;margin-top:5px"></div></div>
+                    </div>
+                  </section>
+
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Pendências do laudo</div><div class="panel__sub">AL-1420 · entrada</div></div><span class="badge badge--warning">3</span></div>
+                    <div class="today">
+                      <div class="today__item"><span class="today__icon today__icon--warn"><svg class="icon icon--sm"><use href="#i-camera"/></svg></span><div><b>Falta foto do quadro elétrico</b><span>Item 22 do checklist</span></div><span class="today__time">1</span></div>
+                      <div class="today__item"><span class="today__icon today__icon--warn"><svg class="icon icon--sm"><use href="#i-file"/></svg></span><div><b>Assinatura do inquilino</b><span>Link enviado há 18 min</span></div><span class="today__time">2</span></div>
+                      <div class="today__item"><span class="today__icon today__icon--warn"><svg class="icon icon--sm"><use href="#i-alert"/></svg></span><div><b>Divergência de metragem</b><span>84 m² no contrato · 82 m² medidos</span></div><span class="today__time">3</span></div>
+                    </div>
+                    <div class="panel__foot"><span class="meta" style="font-size:8.5px">Laudo só fecha com os 48 itens</span><button class="btn btn--primary btn--sm" type="button">Retomar</button></div>
+                  </section>
+
+                  <div class="scope-box" style="border:1px solid var(--line);background:var(--surface)">
+                    <p class="eyebrow">Regra do laudo</p>
+                    <h4 class="was-h3">Foto sem hora não é prova.</h4>
+                    <p> Cada imagem carrega data, hora e responsável. A assinatura digital do inquilino fecha o documento.</p>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">02.5</span><p>O checklist padrão é o mesmo em qualquer vistoria; o que muda é o estado de cada item. A pendência do laudo fica visível até a assinatura, e a divergência de metragem não é corrigida por baixo do pano.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="g6">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">06 · Atendimento</p>
+        <h2 class="board__title" id="g6">Uma fila só, com dono e prazo.</h2>
+        <p class="board__desc">Site, WhatsApp, portal e telefone chegam na mesma caixa. O SLA começa no primeiro contato e só pausa quando a conversa está com o cliente. Resposta rápida não é desculpa para perder contexto.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="900">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Atendimento</b> · desktop</span><span>1440 × 900 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen app" style="height:900px">
+<aside class="app__rail">
+<div class="rail__brand"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Gestão</small></div></div>
+<div class="rail__org"><span class="rail__org__avatar">IT</span><div><b>Iterlex Imóveis</b><span>Unidade Aparecida · matriz</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+<nav class="rail__nav" aria-label="Navegação principal">
+<div class="rail__label">Visão geral</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-grid"/></svg>Painel</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-calendar"/></svg>Minha agenda<span class="count">4</span></a>
+<div class="rail__label">Operação</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-building"/></svg>Imóveis<span class="count">128</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-users"/></svg>Pessoas</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-file"/></svg>Contratos<span class="count">142</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-check-circle"/></svg>Vistorias<span class="count">6</span></a>
+<div class="rail__label">Financeiro</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-receipt"/></svg>Cobranças</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Repasses<span class="count">14</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-refresh"/></svg>Conciliação</a>
+<div class="rail__label">Relacionamento</div>
+<a class="rail__link is-active" href="#"><svg class="icon"><use href="#i-message"/></svg>Atendimento<span class="count">7</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-target"/></svg>CRM</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-megaphone"/></svg>Campanhas</a>
+<div class="rail__label">Sistema</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-chart"/></svg>Relatórios</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-shield"/></svg>Equipe e permissões</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-database"/></svg>Auditoria</a>
+</nav>
+<div class="rail__foot"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora · Aparecida</span></div><svg class="icon icon--sm"><use href="#i-logout"/></svg></div>
+</aside>
+          <div class="app__body">
+<header class="app__topbar">
+  <div class="crumbs">Operação <span>/</span> <b>Atendimento</b></div>
+  <div class="topbar__search"><div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar pessoa, imóvel ou contrato" aria-label="Busca global"><kbd>⌘K</kbd></div></div>
+  <div class="topbar__actions"><button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button><button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button><span class="topbar__divider"></span><button class="btn btn--quiet" type="button" style="height:32px"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Novo</button><div class="topbar__user"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div></div>
+</header>
+            <div class="app__content">
+              <div class="page-head">
+                <div>
+                  <p class="eyebrow">Relacionamento · atendimento</p>
+                  <h3 class="was-h1">Toda conversa tem um relógio.</h3>
+                  <p class="sub">7 abertas · 2 sem primeira resposta · tempo médio de 12 min · satisfação 4,7/5</p>
+                </div>
+                <div class="page-head__actions page-actions"><button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-download"/></svg>Exportar</button>
+                  <button class="btn btn--primary" type="button"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Nova conversa</button></div>
+              </div>
+
+              <div class="grid-4">
+                <div class="metric"><div class="metric__top"><span class="metric__label">Conversas abertas</span><svg class="icon icon--sm metric__icon"><use href="#i-message"/></svg></div><div class="metric__value">7</div><div class="metric__bottom"><span>3 aguardam resposta</span></div><div class="metric__bar" style="--p:72%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Sem primeira resposta</span><svg class="icon icon--sm metric__icon"><use href="#i-alert"/></svg></div><div class="metric__value">2</div><div class="metric__bottom"><span style='color:var(--danger)'>acima de 15 min</span></div><div class="metric__bar" style="--p:72%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Tempo médio</span><svg class="icon icon--sm metric__icon"><use href="#i-clock"/></svg></div><div class="metric__value">12 min</div><div class="metric__bottom"><span class='metric__delta metric__delta--up'>−3 min no mês</span></div><div class="metric__bar" style="--p:72%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Satisfação</span><svg class="icon icon--sm metric__icon"><use href="#i-star"/></svg></div><div class="metric__value">4,7/5</div><div class="metric__bottom"><span>38 avaliações · 30 dias</span></div><div class="metric__bar" style="--p:72%"></div></div>
+              </div>
+
+              <div class="grid-main" style="margin-top:12px">
+                <section class="panel">
+                  <div class="panel__head"><div><div class="panel__title">Fila de atendimento</div><div class="panel__sub">Site, WhatsApp, portal e telefone na mesma caixa</div></div><div class="segmented"><button aria-pressed="true">Abertas</button><button aria-pressed="false">Minhas</button><button aria-pressed="false">Resolvidas</button></div></div>
+                  <div class="toolbar">
+                    <div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar conversa ou pessoa" aria-label="Buscar conversa"></div>
+                    <select class="select" aria-label="Canal"><option>Todos os canais</option><option>WhatsApp</option><option>Portal</option><option>Telefone</option><option>Site</option></select>
+                    <div class="toolbar__spacer"></div>
+                    <span class="badge badge--warning">2 fora do SLA</span>
+                  </div>
+                  <div class="today">
+                    <div class="today__item"><span class="today__icon today__icon--danger"><svg class="icon icon--sm"><use href="#i-message"/></svg></span><div><b>Beatriz Lima · WhatsApp</b><span>“Consigo negociar o vencimento de novembro?”</span></div><span class="badge badge--danger">18 min</span></div>
+                    <div class="today__item"><span class="today__icon today__icon--warn"><svg class="icon icon--sm"><use href="#i-home"/></svg></span><div><b>Helena Duarte · Portal</b><span>“O repasse de outubro já foi confirmado?”</span></div><span class="badge badge--warning">9 min</span></div>
+                    <div class="today__item"><span class="today__icon"><svg class="icon icon--sm"><use href="#i-wrench"/></svg></span><div><b>Rafael Nogueira · Portal</b><span>“A vistoria de entrada está confirmada para hoje?”</span></div><span class="badge badge--neutral">4 min</span></div>
+                    <div class="today__item"><span class="today__icon"><svg class="icon icon--sm"><use href="#i-search"/></svg></span><div><b>Lead site · Apartamento Vila Samaha</b><span>“Ainda está disponível para visita no sábado?”</span></div><span class="badge badge--success">2 min</span></div>
+                    <div class="today__item"><span class="today__icon"><svg class="icon icon--sm"><use href="#i-phone"/></svg></span><div><b>Paulo Mendes · Telefone</b><span>“Preciso da segunda via do contrato de locação.”</span></div><span class="badge badge--neutral">1 h</span></div>
+                  </div>
+                  <div class="panel__foot"><span class="meta" style="font-size:9px">7 abertas · 2 sem primeira resposta</span><a class="panel__link" href="#">Abrir caixa <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                </section>
+
+                <aside style="display:grid;gap:12px;align-content:start">
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Por canal</div><div class="panel__sub">Conversas abertas agora</div></div></div>
+                    <div class="panel__body" style="display:grid;gap:9px">
+                      <div><div class="status-line"><span class="dot" style="background:var(--positive)"></span>WhatsApp <b style="margin-left:auto">4</b></div><div class="metric__bar" style="--p:57%;margin-top:5px"></div></div>
+                      <div><div class="status-line"><span class="dot" style="background:var(--brass)"></span>Portal <b style="margin-left:auto">2</b></div><div class="metric__bar" style="--p:29%;margin-top:5px"></div></div>
+                      <div><div class="status-line"><span class="dot" style="background:var(--warning)"></span>Telefone <b style="margin-left:auto">1</b></div><div class="metric__bar metric__bar--warn" style="--p:14%;margin-top:5px"></div></div>
+                    </div>
+                  </section>
+
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Respostas rápidas</div><div class="panel__sub">Macros aprovadas pela operação</div></div><a class="panel__link" href="#">Gerenciar</a></div>
+                    <div style="padding:3px 13px 8px">
+                      <div class="doc-row"><svg class="icon icon--sm"><use href="#i-file"/></svg><div><b>Status de repasse</b><span>Consulta + link do demonstrativo</span></div><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></div>
+                      <div class="doc-row"><svg class="icon icon--sm"><use href="#i-file"/></svg><div><b>Segunda via de cobrança</b><span>Boleto e PIX com validade</span></div><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></div>
+                      <div class="doc-row"><svg class="icon icon--sm"><use href="#i-file"/></svg><div><b>Agendar visita</b><span>Três horários + confirmação</span></div><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></div>
+                    </div>
+                  </section>
+
+                  <div class="scope-box" style="border:1px solid var(--line);background:var(--surface)">
+                    <p class="eyebrow">SLA visível</p>
+                    <h4 class="was-h3">Prazo é parte da resposta.</h4>
+                    <p>O relógio começa no primeiro contato e pausa só quando a conversa está com o cliente.</p>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">02.6</span><p>A fila reúne canais que hoje vivem em abas diferentes. O prazo é visível em cada conversa, e a resposta rápida carrega o vínculo com o contrato ou imóvel, não apenas um texto solto.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="g7">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">07 · Relatórios</p>
+        <h2 class="board__title" id="g7">Número sem origem não é relatório.</h2>
+        <p class="board__desc">Receita administrada, taxa, inadimplência e vacância na mesma leitura. Cada bloco abre a consulta que o originou, e o agendamento entrega o mesmo número fora da tela.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="900">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Relatórios</b> · desktop</span><span>1440 × 900 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen app" style="height:900px">
+<aside class="app__rail">
+<div class="rail__brand"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Gestão</small></div></div>
+<div class="rail__org"><span class="rail__org__avatar">IT</span><div><b>Iterlex Imóveis</b><span>Unidade Aparecida · matriz</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+<nav class="rail__nav" aria-label="Navegação principal">
+<div class="rail__label">Visão geral</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-grid"/></svg>Painel</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-calendar"/></svg>Minha agenda<span class="count">4</span></a>
+<div class="rail__label">Operação</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-building"/></svg>Imóveis<span class="count">128</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-users"/></svg>Pessoas</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-file"/></svg>Contratos<span class="count">142</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-check-circle"/></svg>Vistorias<span class="count">6</span></a>
+<div class="rail__label">Financeiro</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-receipt"/></svg>Cobranças</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Repasses<span class="count">14</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-refresh"/></svg>Conciliação</a>
+<div class="rail__label">Relacionamento</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-message"/></svg>Atendimento<span class="count">7</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-target"/></svg>CRM</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-megaphone"/></svg>Campanhas</a>
+<div class="rail__label">Sistema</div>
+<a class="rail__link is-active" href="#"><svg class="icon"><use href="#i-chart"/></svg>Relatórios</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-shield"/></svg>Equipe e permissões</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-database"/></svg>Auditoria</a>
+</nav>
+<div class="rail__foot"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora · Aparecida</span></div><svg class="icon icon--sm"><use href="#i-logout"/></svg></div>
+</aside>
+          <div class="app__body">
+<header class="app__topbar">
+  <div class="crumbs">Operação <span>/</span> <b>Relatórios</b></div>
+  <div class="topbar__search"><div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar pessoa, imóvel ou contrato" aria-label="Busca global"><kbd>⌘K</kbd></div></div>
+  <div class="topbar__actions"><button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button><button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button><span class="topbar__divider"></span><button class="btn btn--quiet" type="button" style="height:32px"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Novo</button><div class="topbar__user"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div></div>
+</header>
+            <div class="app__content">
+              <div class="page-head">
+                <div>
+                  <p class="eyebrow">Sistema · relatórios</p>
+                  <h3 class="was-h1">O que passou pela conta não é o que ficou.</h3>
+                  <p class="sub">298,4 mil de receita administrada · 8,1% de taxa média · 3,9% de inadimplência</p>
+                </div>
+                <div class="page-head__actions page-actions"><button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-download"/></svg>Exportar</button>
+                  <button class="btn btn--primary" type="button"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Novo relatório</button></div>
+              </div>
+
+              <div class="grid-4">
+                <div class="metric"><div class="metric__top"><span class="metric__label">Receita administrada</span><svg class="icon icon--sm metric__icon"><use href="#i-wallet"/></svg></div><div class="metric__value">R$ 298,4 mil</div><div class="metric__bottom"><span class='metric__delta metric__delta--up'>+4,2%</span></div><div class="metric__bar" style="--p:72%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Taxa média</span><svg class="icon icon--sm metric__icon"><use href="#i-percent"/></svg></div><div class="metric__value">8,1%</div><div class="metric__bottom"><span>sobre o aluguel</span></div><div class="metric__bar" style="--p:72%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Inadimplência</span><svg class="icon icon--sm metric__icon"><use href="#i-alert"/></svg></div><div class="metric__value">3,9%</div><div class="metric__bottom"><span class='metric__delta metric__delta--down'>−0,4 p.p.</span></div><div class="metric__bar" style="--p:72%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Vacância</span><svg class="icon icon--sm metric__icon"><use href="#i-building"/></svg></div><div class="metric__value">4,7%</div><div class="metric__bottom"><span>6 imóveis disponíveis</span></div><div class="metric__bar" style="--p:72%"></div></div>
+              </div>
+
+              <div class="grid-main" style="margin-top:12px">
+                <section class="panel">
+                  <div class="panel__head"><div><div class="panel__title">Receita e repasses</div><div class="panel__sub">Últimos 6 meses · valores liquidados</div></div><div class="segmented"><button aria-pressed="true">6 meses</button><button aria-pressed="false">12 meses</button></div></div>
+                  <div class="chart">
+                    <div class="chart__area">
+                      <div class="chart__y"><span>R$ 300k</span><span>R$ 150k</span><span>R$ 0</span></div>
+                      <div class="chart__plot">
+                        <div class="chart__grid"><span></span><span></span><span></span></div>
+                        <div class="chart__group"><div class="chart__bar" style="height:78%"></div><div class="chart__bar chart__bar--brass" style="height:64%"></div></div>
+                        <div class="chart__group"><div class="chart__bar" style="height:81%"></div><div class="chart__bar chart__bar--brass" style="height:66%"></div></div>
+                        <div class="chart__group"><div class="chart__bar" style="height:86%"></div><div class="chart__bar chart__bar--brass" style="height:70%"></div></div>
+                        <div class="chart__group"><div class="chart__bar" style="height:89%"></div><div class="chart__bar chart__bar--brass" style="height:72%"></div></div>
+                        <div class="chart__group"><div class="chart__bar" style="height:93%"></div><div class="chart__bar chart__bar--brass" style="height:74%"></div></div>
+                        <div class="chart__group"><div class="chart__bar" style="height:97%"></div><div class="chart__bar chart__bar--brass" style="height:76%"></div></div>
+                      </div>
+                    </div>
+                    <div class="chart__x"><span>Mai</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Set</span><span>Out</span></div>
+                  </div>
+                  <div class="panel__head" style="border-top:1px solid var(--line);border-bottom:0"><div><div class="panel__title">Relatórios salvos</div><div class="panel__sub">Cada número abre a consulta que o originou</div></div><a class="panel__link" href="#">Novo relatório <svg class="icon icon--sm"><use href="#i-plus"/></svg></a></div>
+                  <table class="admin-table report-table">
+                    <thead><tr><th>Relatório</th><th>Escopo</th><th>Atualizado</th><th>Formato</th><th></th></tr></thead>
+                    <tbody>
+                      <tr><td class="strong">Carteira por bairro</td><td>128 imóveis · Aparecida</td><td class="muted-cell">hoje · 08h00</td><td>PDF · XLSX</td><td class="actions"><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                      <tr><td class="strong">Repasses do mês</td><td>14 proprietários</td><td class="muted-cell">hoje · 07h40</td><td>PDF</td><td class="actions"><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                      <tr><td class="strong">Inadimplência por faixa</td><td>7 contratos</td><td class="muted-cell">ontem · 18h20</td><td>XLSX</td><td class="actions"><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                      <tr><td class="strong">Origem dos leads</td><td>72 leads ativos</td><td class="muted-cell">ontem · 17h10</td><td>PDF</td><td class="actions"><svg class="icon icon--sm"><use href="#i-download"/></svg></td></tr>
+                    </tbody>
+                  </table>
+                </section>
+
+                <aside style="display:grid;gap:12px;align-content:start">
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Agendamentos</div><div class="panel__sub">Entrega automática</div></div><span class="badge badge--success">3 ativos</span></div>
+                    <div class="today">
+                      <div class="today__item"><span class="today__icon"><svg class="icon icon--sm"><use href="#i-calendar"/></svg></span><div><b>Carteira por bairro</b><span>Toda segunda · 07h00</span></div><span class="today__time">PDF</span></div>
+                      <div class="today__item"><span class="today__icon"><svg class="icon icon--sm"><use href="#i-calendar"/></svg></span><div><b>Repasses do mês</b><span>Dia 1 · 08h00</span></div><span class="today__time">PDF</span></div>
+                      <div class="today__item"><span class="today__icon"><svg class="icon icon--sm"><use href="#i-calendar"/></svg></span><div><b>Inadimplência</b><span>Toda sexta · 17h00</span></div><span class="today__time">XLSX</span></div>
+                    </div>
+                  </section>
+
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Exportações recentes</div><div class="panel__sub">Com autor e horário</div></div></div>
+                    <div class="feed">
+                      <div class="feed__item"><span class="feed__dot"></span><div><p><b>Marina Costa</b> exportou <b>Carteira por bairro</b></p><time>hoje · 08h12 · PDF</time></div></div>
+                      <div class="feed__item"><span class="feed__dot"></span><div><p><b>Rafael Nogueira</b> exportou <b>Repasses do mês</b></p><time>ontem · 18h04 · PDF</time></div></div>
+                      <div class="feed__item"><span class="feed__dot"></span><div><p><b>Camila Torres</b> exportou <b>Origem dos leads</b></p><time>ontem · 16h41 · XLSX</time></div></div>
+                    </div>
+                  </section>
+
+                  <div class="scope-box" style="border:1px solid var(--line);background:var(--surface)">
+                    <p class="eyebrow">Definição</p>
+                    <h4 class="was-h3">Receita administrada não é receita da imobiliária.</h4>
+                    <p>O relatório separa o que passa pela conta do que fica como taxa. Somar os dois infla o resultado.</p>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">02.7</span><p>O relatório separa receita administrada de receita da imobiliária. Somar as duas infla o resultado. Cada número tem consulta de origem, autor e horário de atualização.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="g8">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">08 · Auditoria</p>
+        <h2 class="board__title" id="g8">Quem fez, o que mudou e de onde veio.</h2>
+        <p class="board__desc">A trilha registra ator, tenant, entidade e resultado, inclusive tentativas bloqueadas. Auditoria não é log de aplicação: é uma tabela append-only que sobrevive à correção da tela.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="920">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Auditoria</b> · desktop</span><span>1440 × 920 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen app" style="height:920px">
+<aside class="app__rail">
+<div class="rail__brand"><span class="rail__mark">I</span><div><strong>Iterlex</strong><small>Gestão</small></div></div>
+<div class="rail__org"><span class="rail__org__avatar">IT</span><div><b>Iterlex Imóveis</b><span>Unidade Aparecida · matriz</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+<nav class="rail__nav" aria-label="Navegação principal">
+<div class="rail__label">Visão geral</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-grid"/></svg>Painel</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-calendar"/></svg>Minha agenda<span class="count">4</span></a>
+<div class="rail__label">Operação</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-building"/></svg>Imóveis<span class="count">128</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-users"/></svg>Pessoas</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-file"/></svg>Contratos<span class="count">142</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-check-circle"/></svg>Vistorias<span class="count">6</span></a>
+<div class="rail__label">Financeiro</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-receipt"/></svg>Cobranças</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-wallet"/></svg>Repasses<span class="count">14</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-refresh"/></svg>Conciliação</a>
+<div class="rail__label">Relacionamento</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-message"/></svg>Atendimento<span class="count">7</span></a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-target"/></svg>CRM</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-megaphone"/></svg>Campanhas</a>
+<div class="rail__label">Sistema</div>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-chart"/></svg>Relatórios</a>
+<a class="rail__link" href="#"><svg class="icon"><use href="#i-shield"/></svg>Equipe e permissões</a>
+<a class="rail__link is-active" href="#"><svg class="icon"><use href="#i-database"/></svg>Auditoria</a>
+</nav>
+<div class="rail__foot"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora · Aparecida</span></div><svg class="icon icon--sm"><use href="#i-logout"/></svg></div>
+</aside>
+          <div class="app__body">
+<header class="app__topbar">
+  <div class="crumbs">Operação <span>/</span> <b>Auditoria</b></div>
+  <div class="topbar__search"><div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar pessoa, imóvel ou contrato" aria-label="Busca global"><kbd>⌘K</kbd></div></div>
+  <div class="topbar__actions"><button class="icon-btn" aria-label="Ajuda"><svg class="icon"><use href="#i-info"/></svg></button><button class="icon-btn" aria-label="Notificações"><svg class="icon"><use href="#i-bell"/></svg><span class="notif"></span></button><span class="topbar__divider"></span><button class="btn btn--quiet" type="button" style="height:32px"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Novo</button><div class="topbar__user"><span class="avatar">MC</span><div><b>Marina Costa</b><span>Gestora</span></div><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div></div>
+</header>
+            <div class="app__content">
+              <div class="page-head">
+                <div>
+                  <p class="eyebrow">Sistema · auditoria</p>
+                  <h3 class="was-h1">O rastro vale mais que a promessa.</h3>
+                  <p class="sub">1.284 eventos hoje · 3 acessos negados · 0 alterações sem autor · retenção de 5 anos</p>
+                </div>
+                <div class="page-head__actions page-actions"><button class="btn btn--quiet" type="button"><svg class="icon icon--sm"><use href="#i-download"/></svg>Exportar</button>
+                  <button class="btn btn--primary" type="button"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Exportar trilha</button></div>
+              </div>
+
+              <div class="grid-4">
+                <div class="metric"><div class="metric__top"><span class="metric__label">Eventos hoje</span><svg class="icon icon--sm metric__icon"><use href="#i-database"/></svg></div><div class="metric__value">1.284</div><div class="metric__bottom"><span>+18% vs. ontem</span></div><div class="metric__bar" style="--p:72%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Acessos negados</span><svg class="icon icon--sm metric__icon"><use href="#i-lock"/></svg></div><div class="metric__value">3</div><div class="metric__bottom"><span style='color:var(--danger)'>2 entre organizações</span></div><div class="metric__bar" style="--p:72%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Alterações sem autor</span><svg class="icon icon--sm metric__icon"><use href="#i-shield"/></svg></div><div class="metric__value">0</div><div class="metric__bottom"><span class='metric__delta metric__delta--up'>nenhuma</span></div><div class="metric__bar" style="--p:72%"></div></div>
+                <div class="metric"><div class="metric__top"><span class="metric__label">Retenção</span><svg class="icon icon--sm metric__icon"><use href="#i-clock"/></svg></div><div class="metric__value">5 anos</div><div class="metric__bottom"><span>política aprovada</span></div><div class="metric__bar" style="--p:72%"></div></div>
+              </div>
+
+              <div class="grid-main grid-main--audit" style="margin-top:12px">
+                <section class="panel audit-panel" style="margin-top:0">
+                  <div class="panel__head"><div><div class="panel__title">Trilha de auditoria</div><div class="panel__sub">Eventos imutáveis · origem, ator e resultado</div></div><span class="badge badge--neutral">tempo real</span></div>
+                  <div class="toolbar">
+                    <div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Ator, entidade ou IP" aria-label="Buscar evento"></div>
+                    <select class="select" aria-label="Resultado"><option>Todos os resultados</option><option>Sucesso</option><option>Bloqueado</option><option>Ignorado</option></select>
+                    <select class="select" aria-label="Período"><option>Hoje</option><option>7 dias</option><option>30 dias</option></select>
+                    <div class="toolbar__spacer"></div>
+                    <button class="btn btn--quiet btn--sm" type="button"><svg class="icon icon--sm"><use href="#i-download"/></svg>Exportar</button>
+                  </div>
+                  <table class="admin-table">
+                    <thead><tr><th>Quando</th><th>Ator</th><th>O que aconteceu</th><th>Entidade</th><th>IP</th><th class="result">Resultado</th></tr></thead>
+                    <tbody>
+                      <tr><td class="muted-cell">08h47</td><td class="strong">Marina Costa</td><td>Aprovou repasse RP-2026-0087</td><td>Helena Duarte · R$ 2.180,00</td><td class="ip">189.34.12.8</td><td class="result"><span class="badge badge--success">Sucesso</span></td></tr>
+                      <tr><td class="muted-cell">08h42</td><td class="strong">Sistema</td><td>Conciliou PIX de cobrança</td><td>CB-2026-1178 · R$ 2.950,00</td><td class="ip">—</td><td class="result"><span class="badge badge--success">Sucesso</span></td></tr>
+                      <tr><td class="muted-cell">08h31</td><td class="strong">Camila Torres</td><td>Publicou imóvel no site</td><td>AL-1420 · Vila Samaha</td><td class="ip">177.92.4.18</td><td class="result"><span class="badge badge--success">Sucesso</span></td></tr>
+                      <tr><td class="muted-cell">08h18</td><td class="strong">API · org. 2</td><td>Tentou ler contrato de outra organização</td><td>LOC-2026-0142 · tenant 1</td><td class="ip">191.36.88.4</td><td class="result"><span class="badge badge--danger">Bloqueado</span></td></tr>
+                      <tr><td class="muted-cell">08h03</td><td class="strong">Rafael Nogueira</td><td>Baixou demonstrativo de repasse</td><td>RP-2026-0087 · PDF</td><td class="ip">189.34.12.41</td><td class="result"><span class="badge badge--success">Sucesso</span></td></tr>
+                      <tr><td class="muted-cell">07h56</td><td class="strong">Sistema</td><td>Reprocessou webhook com idempotência</td><td>CB-2026-1182 · chave duplicada</td><td class="ip">—</td><td class="result"><span class="badge badge--warning">Ignorado</span></td></tr>
+                      <tr><td class="muted-cell">07h40</td><td class="strong">Marina Costa</td><td>Alterou permissão de acesso</td><td>Camila Torres · Corretora</td><td class="ip">189.34.12.8</td><td class="result"><span class="badge badge--success">Sucesso</span></td></tr>
+                      <tr><td class="muted-cell">07h12</td><td class="strong">API · org. 2</td><td>Tentou exportar lista de pessoas</td><td>Pessoas · tenant 1</td><td class="ip">191.36.88.4</td><td class="result"><span class="badge badge--danger">Bloqueado</span></td></tr>
+                    </tbody>
+                  </table>
+                  <div class="panel__foot"><span class="meta" style="font-size:9px">1.284 eventos hoje · retenção de 5 anos</span><a class="panel__link" href="#">Ver política <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></div>
+                </section>
+
+                <aside style="display:grid;gap:12px;align-content:start">
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Filtros salvos</div><div class="panel__sub">Investigações recorrentes</div></div><a class="panel__link" href="#">Novo</a></div>
+                    <div style="padding:3px 13px 8px">
+                      <div class="doc-row"><svg class="icon icon--sm"><use href="#i-lock"/></svg><div><b>Acessos negados</b><span>últimos 7 dias · 3 eventos</span></div><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></div>
+                      <div class="doc-row"><svg class="icon icon--sm"><use href="#i-shield"/></svg><div><b>Mudanças de permissão</b><span>últimos 30 dias · 12 eventos</span></div><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></div>
+                      <div class="doc-row"><svg class="icon icon--sm"><use href="#i-refresh"/></svg><div><b>Reprocessamentos</b><span>últimos 7 dias · 8 eventos</span></div><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></div>
+                    </div>
+                  </section>
+
+                  <section class="panel">
+                    <div class="panel__head"><div><div class="panel__title">Política de retenção</div><div class="panel__sub">Por tipo de dado</div></div></div>
+                    <div class="panel__body" style="display:grid;gap:8px">
+                      <div class="pt-receipt__line" style="display:flex;justify-content:space-between;font-size:10px"><span>Auditoria</span><b>5 anos</b></div>
+                      <div class="pt-receipt__line" style="display:flex;justify-content:space-between;font-size:10px"><span>Contratos</span><b>10 anos</b></div>
+                      <div class="pt-receipt__line" style="display:flex;justify-content:space-between;font-size:10px"><span>Documentos sigilosos</span><b>2 anos</b></div>
+                      <div class="pt-receipt__line" style="display:flex;justify-content:space-between;font-size:10px"><span>Logs técnicos</span><b>90 dias</b></div>
+                    </div>
+                  </section>
+
+                  <div class="scope-box" style="border:1px solid var(--line);background:var(--surface)">
+                    <p class="eyebrow">Imutável por desenho</p>
+                    <h4 class="was-h3">Auditoria não é um log de aplicação.</h4>
+                    <p>É uma tabela append-only, com ator, tenant, entidade e resultado. Nada é editado; correções entram como novo evento.</p>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">02.8</span><p>A tentativa entre organizações aparece com resultado bloqueado, não desaparece. A política de retenção é explícita por tipo de dado, e a correção de qualquer registro entra como novo evento.</p></figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer class="review-footer">
+  <span><span class="dir">Frente anterior</span><a href="01-site.html"><svg class="icon icon--sm"><use href="#i-arrow-left"/></svg>01 · Site imobiliário</a></span>
+  <a href="03-locacao-financeiro.html"><span><span class="dir">Próxima frente</span>03 · Locação e financeiro</span><svg class="icon"><use href="#i-arrow-right"/></svg></a>
+</footer>
+
+<script src="assets/icons.js"></script>
+<script src="assets/canvas.js"></script>
+<script src="assets/tenant-core.js"></script>
+<script src="assets/tenant.js"></script>
+</body>
+</html>

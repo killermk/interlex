@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="publicado-para-ver" content="02/12/2026 12:19 (Brasília), GitHub Pages, commit 2941d8d">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("present") === "1") document.documentElement.classList.add("is-presenting");
+  if (params.get("embed") === "1") document.documentElement.classList.add("tenant-embed");
+})();
+</script>
+
+<link rel="icon" href="assets/favicon.svg?v=20261201" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=20261201" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="favicon.ico?v=20261201">
+<link rel="apple-touch-icon" href="assets/favicon-180.png?v=20261201">
+<title>01 · Site imobiliário — iMoview</title>
+<meta name="description" content="Canvas da frente 01: site imobiliário Iterlex.">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/canvas.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/tenant.css">
+<style>
+  /* ---------- Estrutura do site ---------- */
+  .site { background: var(--base); color: var(--ink); }
+  .site-topline {
+    height: 32px;
+    background: var(--deep);
+    color: var(--deep-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 56px;
+    font-size: var(--text-2xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .site-topline span { display: inline-flex; align-items: center; gap: 7px; }
+  .site-topline .dot { background: var(--brass); }
+
+  .site-head {
+    height: 84px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 0 56px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-logo {
+    display: grid;
+    gap: 1px;
+    flex: 0 0 auto;
+    line-height: 1;
+  }
+  .site-logo strong {
+    font-family: var(--font-display);
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: 0.19em;
+    line-height: 0.95;
+  }
+  .site-logo small {
+    font-size: 8px;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    padding-left: 2px;
+  }
+  .site-nav { display: flex; align-items: center; gap: 26px; }
+  .site-nav a {
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+    padding: 6px 0;
+    border-bottom: 1px solid transparent;
+    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+  .site-nav a:hover { color: var(--ink); border-color: var(--brass); }
+  .site-head__actions { margin-left: auto; display: flex; align-items: center; gap: 18px; }
+  .site-head__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Hero ---------- */
+  .site-hero {
+    display: grid;
+    grid-template-columns: 1.04fr 0.96fr;
+    min-height: 552px;
+    background: var(--surface);
+  }
+  .site-hero__copy {
+    padding: 58px 64px 104px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .site-hero .was-h1 {
+    font-size: 4.35rem;
+    max-width: 14.5ch;
+    margin-top: var(--s-4);
+    color: var(--ink);
+  }
+  .site-hero .lede { margin-top: var(--s-5); max-width: 47ch; }
+  .site-hero__signature {
+    display: flex;
+    gap: 44px;
+    margin-top: var(--s-7);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--line);
+    max-width: 560px;
+  }
+  .site-hero__signature div { display: grid; gap: 3px; }
+  .site-hero__signature strong {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: lining-nums;
+  }
+  .site-hero__signature span {
+    font-size: var(--text-2xs);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .site-hero__media {
+    position: relative;
+    min-height: 552px;
+    overflow: hidden;
+    background: var(--surface-sunken);
+  }
+  .site-hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.82) contrast(1.02);
+  }
+  .site-hero__caption {
+    position: absolute;
+    top: 22px;
+    left: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 11px;
+    background: rgba(18, 36, 30, 0.82);
+    color: var(--deep-ink);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    backdrop-filter: blur(6px);
+  }
+  .site-hero__caption strong { font-weight: 500; color: #fffdf8; }
+  .site-hero__index {
+    position: absolute;
+    top: 22px;
+    right: 24px;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: rgba(255, 253, 248, 0.9);
+    letter-spacing: 0.08em;
+    text-shadow: 0 1px 12px rgba(0,0,0,.3);
+  }
+
+  /* ---------- Busca ---------- */
+  .site-search {
+    position: relative;
+    z-index: 3;
+    width: 1200px;
+    max-width: calc(100% - 112px);
+    margin: -60px auto 0;
+    background: var(--surface-raised);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r);
+    box-shadow: var(--shadow-overlay);
+  }
+  .site-search__tabs {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 0 22px;
+    border-bottom: 1px solid var(--line);
+    height: 48px;
+  }
+  .site-search__tabs button {
+    height: 48px;
+    font-size: var(--text-sm);
+    color: var(--ink-3);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    font-weight: 550;
+  }
+  .site-search__tabs button.is-active { color: var(--ink); border-color: var(--accent); }
+  .site-search__code { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--ink-3); font-size: var(--text-xs); }
+  .site-search__form {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr 1fr auto;
+    gap: 0;
+    align-items: end;
+    padding: 18px 22px 20px;
+  }
+  .site-search__field { padding: 0 18px; border-left: 1px solid var(--line); }
+  .site-search__field:first-child { padding-left: 0; border-left: 0; }
+  .site-search__field .label { margin-bottom: 7px; display: block; }
+  .site-search__input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 26px;
+    color: var(--ink);
+  }
+  .site-search__input input {
+    border: 0;
+    outline: 0;
+    background: transparent;
+    width: 100%;
+    font-size: var(--text-base);
+  }
+  .site-search__input input::placeholder { color: var(--ink-3); }
+  .site-search__input select {
+    border: 0;
+    outline: 0;
+    background: transparent;
+    width: 100%;
+    font-size: var(--text-base);
+    color: var(--ink-2);
+    appearance: none;
+  }
+  .site-search__form .btn { height: 44px; padding: 0 22px; margin-left: 18px; }
+  .site-search__quick {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 22px 16px;
+    font-size: var(--text-xs);
+    color: var(--ink-3);
+  }
+  .site-search__quick .chip {
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 4px 7px;
+    color: var(--ink-2);
+    background: var(--surface);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.03em;
+  }
+
+  /* ---------- Curadoria ---------- */
+  .site-featured { padding: 62px 56px 64px; }
+  .site-section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--s-5);
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .site-section-head .was-h2 {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 380;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-top: 6px;
+  }
+  .property-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding-top: 26px; }
+  .property-card { min-width: 0; }
+  .property-card__media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--surface-sunken);
+  }
+  .property-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 420ms var(--ease-out);
+  }
+  .property-card:hover .property-card__media img { transform: scale(1.025); }
+  .property-card__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(255, 253, 248, 0.94);
+    color: var(--ink);
+    border: 0;
+  }
+  .property-card__fav {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 253, 248, 0.9);
+    border-radius: 50%;
+    color: var(--ink-2);
+  }
+  .property-card__body { padding-top: 15px; }
+  .property-card__loc { display: flex; align-items: center; gap: 5px; font-size: var(--text-2xs); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-3); }
+  .property-card__title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-top: 5px;
+  }
+  .property-card__specs {
+    display: flex;
+    gap: 14px;
+    margin-top: 10px;
+    font-size: var(--text-xs);
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .property-card__specs span { display: inline-flex; align-items: center; gap: 4px; }
+  .property-card__foot {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--s-4);
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .property-card__price { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .property-card__price small { display: block; font-size: var(--text-2xs); font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-3); margin-top: 2px; }
+  .property-card__link { font-size: var(--text-xs); color: var(--accent); display: inline-flex; align-items: center; gap: 5px; padding-bottom: 2px; border-bottom: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+
+  /* ---------- CTA ---------- */
+  .site-cta {
+    margin: 0 56px;
+    background: var(--deep);
+    color: var(--deep-ink);
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 64px;
+    align-items: center;
+    padding: 40px 44px;
+    position: relative;
+  }
+  .site-cta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 44px;
+    right: 44px;
+    height: 1px;
+    background: var(--brass);
+    opacity: 0.5;
+  }
+  .site-cta .was-h2 {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 360;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    max-width: 20ch;
+    margin-top: 8px;
+  }
+  .site-cta p { color: var(--deep-muted); font-size: var(--text-sm); margin-top: 10px; max-width: 48ch; }
+  .site-cta__actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+  /* ---------- Rodapé ---------- */
+  .site-footer {
+    margin-top: 56px;
+    background: var(--deep);
+    color: var(--deep-muted);
+    padding: 38px 56px 24px;
+  }
+  .site-footer__top { display: flex; justify-content: space-between; gap: 64px; padding-bottom: 28px; border-bottom: 1px solid var(--deep-line); }
+  .site-footer .site-logo strong { color: var(--deep-ink); }
+  .site-footer .site-logo small { color: var(--deep-muted); }
+  .site-footer__cols { display: flex; gap: 64px; }
+  .site-footer__col { display: grid; gap: 6px; align-content: start; }
+  .site-footer__col b { color: var(--deep-ink); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 4px; font-weight: 600; }
+  .site-footer__col a, .site-footer__col span { font-size: 12px; color: var(--deep-muted); }
+  .site-footer__bottom { display: flex; justify-content: space-between; gap: var(--s-5); padding-top: 18px; font-size: 12px; color: var(--deep-muted); }
+
+  /* ---------- Listagem ---------- */
+  .listing-head { padding: 30px 56px 26px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .breadcrumb { display: flex; align-items: center; gap: 7px; font-size: var(--text-xs); color: var(--ink-3); }
+  .breadcrumb .sep { color: var(--line-strong); }
+  .listing-head__row { display: flex; align-items: end; justify-content: space-between; gap: var(--s-5); margin-top: 12px; }
+  .listing-head .was-h1 { font-family: var(--font-display); font-size: 2.5rem; font-weight: 380; letter-spacing: -0.03em; line-height: 1.05; }
+  .listing-head__count { font-size: var(--text-sm); color: var(--ink-2); margin-top: 8px; }
+  .listing-head__search { display: flex; align-items: center; gap: 10px; width: 420px; }
+  .listing-body { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 40px; padding: 26px 56px 56px; align-items: start; }
+  .filters { border-top: 1px solid var(--line-strong); }
+  .filter-block { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  .filter-block__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+  .filter-block .was-h3 { font-size: var(--text-xs); font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+  .filter-list { display: grid; gap: 9px; margin-top: 13px; }
+  .filter-opt { display: flex; align-items: center; gap: 9px; font-size: var(--text-sm); color: var(--ink-2); }
+  .filter-opt .count { margin-left: auto; font-size: var(--text-2xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .filters__clear { font-size: var(--text-xs); color: var(--accent); border-bottom: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+  .filter-cta { background: var(--surface); border: 1px solid var(--line); padding: 16px; margin-top: 18px; }
+  .filter-cta .was-h4 { font-family: var(--font-display); font-size: 1.125rem; font-weight: 450; line-height: 1.15; margin-bottom: 5px; }
+  .filter-cta p { font-size: var(--text-xs); color: var(--ink-3); line-height: 1.5; margin-bottom: 10px; }
+
+  .results-toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding-bottom: 14px; border-bottom: 1px solid var(--line-strong); }
+  .active-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .active-chip { display: inline-flex; align-items: center; gap: 6px; height: 25px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: 2px; font-size: var(--text-2xs); color: var(--ink-2); background: var(--surface); }
+  .active-chip button { color: var(--ink-3); display: inline-flex; }
+  .sort { display: flex; align-items: center; gap: 8px; font-size: var(--text-xs); color: var(--ink-3); white-space: nowrap; }
+  .sort select { border: 0; background: transparent; font-size: var(--text-xs); color: var(--ink); font-weight: 550; }
+  .result-list { display: grid; gap: 0; }
+  .result-card {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) auto;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: stretch;
+  }
+  .result-card__media { position: relative; overflow: hidden; background: var(--surface-sunken); min-height: 150px; }
+  .result-card__media img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  .result-card__media .badge { position: absolute; top: 10px; left: 10px; }
+  .result-card__body { padding: 3px 0; min-width: 0; }
+  .result-card__eyebrow { display: flex; align-items: center; gap: 6px; font-size: var(--text-2xs); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-3); }
+  .result-card .was-h3 { font-family: var(--font-display); font-size: 1.375rem; font-weight: 420; letter-spacing: -0.015em; line-height: 1.2; margin-top: 4px; }
+  .result-card__specs { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 11px; font-size: var(--text-xs); color: var(--ink-2); }
+  .result-card__specs span { display: inline-flex; align-items: center; gap: 4px; }
+  .result-card__note { font-size: var(--text-xs); color: var(--ink-3); margin-top: 10px; display: flex; align-items: center; gap: 5px; }
+  .result-card__price { text-align: right; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; padding: 3px 0; min-width: 150px; }
+  .result-card__price strong { font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .result-card__price small { display: block; font-size: var(--text-2xs); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-3); margin-top: 2px; }
+  .result-card__price .btn { height: 30px; font-size: var(--text-xs); }
+  .results-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 22px; }
+  .pagination { display: flex; gap: 3px; }
+  .pagination button { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 2px; font-size: var(--text-xs); color: var(--ink-2); background: var(--surface); }
+  .pagination button.is-active { background: var(--deep); border-color: var(--deep); color: var(--deep-ink); }
+
+  /* ---------- Detalhe ---------- */
+  .detail-gallery { display: grid; grid-template-columns: 1.65fr 0.85fr; gap: 3px; height: 430px; background: var(--line); }
+  .detail-gallery__main { position: relative; overflow: hidden; }
+  .detail-gallery__main img, .detail-gallery__side img { width: 100%; height: 100%; object-fit: cover; }
+  .detail-gallery__side { display: grid; grid-template-rows: 1fr 1fr; gap: 3px; }
+  .detail-gallery__side div { position: relative; overflow: hidden; }
+  .detail-gallery__main .badge { position: absolute; top: 18px; left: 18px; }
+  .detail-gallery__count { position: absolute; right: 16px; bottom: 16px; height: 32px; padding: 0 10px; background: rgba(18,36,30,.82); color: var(--deep-ink); font-size: var(--text-2xs); letter-spacing: .06em; display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,253,248,.18); }
+  .detail-summary { padding: 24px 56px 22px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .detail-summary__row { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-top: 12px; }
+  .detail-summary .was-h1 { font-family: var(--font-display); font-size: 2.5rem; font-weight: 380; letter-spacing: -0.03em; line-height: 1.03; }
+  .detail-summary__addr { display: flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--ink-2); margin-top: 8px; }
+  .detail-summary__price { text-align: right; flex: 0 0 auto; }
+  .detail-summary__price strong { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .detail-summary__price span { display: block; font-size: var(--text-2xs); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-top: 2px; }
+  .detail-summary__actions { display: flex; gap: 8px; margin-top: 12px; justify-content: flex-end; }
+  .detail-body { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 56px; padding: 28px 56px 64px; align-items: start; }
+  .detail-tabs { display: flex; gap: 26px; border-bottom: 1px solid var(--line); }
+  .detail-tabs button { padding-bottom: 13px; font-size: var(--text-sm); color: var(--ink-3); }
+  .detail-tabs button.is-active { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--accent); margin-bottom: -1px; }
+  .detail-section { padding: 24px 0 26px; border-bottom: 1px solid var(--line); }
+  .detail-section .was-h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 420; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .detail-section p { font-size: var(--text-sm); color: var(--ink-2); line-height: 1.7; max-width: 70ch; }
+  .detail-section p + p { margin-top: 10px; }
+  .spec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 6px; }
+  .spec-item { background: var(--surface); padding: 14px; display: grid; gap: 4px; }
+  .spec-item .icon { color: var(--ink-3); }
+  .spec-item strong { font-size: var(--text-base); font-weight: 550; margin-top: 4px; }
+  .spec-item span { font-size: var(--text-2xs); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .feature-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 24px; margin-top: 4px; }
+  .feature-list li { display: flex; align-items: center; gap: 7px; font-size: var(--text-sm); color: var(--ink-2); }
+  .feature-list .icon { color: var(--positive); }
+  .detail-map { position: relative; height: 330px; margin-top: 16px; background: var(--surface-sunken); border: 1px solid var(--line-strong); overflow: hidden; }
+  .detail-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(1) sepia(.16) contrast(1.02) brightness(1.02); }
+  .detail-map__stamp { position: absolute; left: 14px; top: 14px; display: flex; align-items: center; gap: 9px; background: rgba(18,36,30,.92); color: var(--deep-ink); padding: 9px 12px; backdrop-filter: blur(6px); }
+  .detail-map__stamp .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--brass); flex: 0 0 auto; }
+  .detail-map__stamp b { display: block; font-size: 9px; font-weight: 550; letter-spacing: .04em; }
+  .detail-map__stamp span { display: block; font-size: 8px; color: var(--deep-muted); margin-top: 2px; letter-spacing: .06em; text-transform: uppercase; }
+  .detail-section__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .detail-section__maplink { display: inline-flex; align-items: center; gap: 5px; font-size: 8.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; white-space: nowrap; }
+  .detail-section__maplink:hover { color: var(--accent); border-color: var(--accent); }
+  .detail-distances { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line-strong); border-top: 0; }
+  .detail-distance { padding: 13px 15px 14px; border-left: 1px solid var(--line); }
+  .detail-distance:first-child { border-left: 0; }
+  .detail-distance span { display: block; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .detail-distance b { display: block; margin-top: 5px; font-family: var(--font-display); font-size: 1.12rem; font-weight: 420; letter-spacing: -.01em; color: var(--ink); }
+  .detail-distance small { display: block; margin-top: 3px; font-size: 8px; color: var(--ink-3); letter-spacing: .03em; }
+  .detail-map__note { margin-top: 8px; font-size: 8px; color: var(--ink-3); letter-spacing: .02em; }
+
+  .contact-card { position: sticky; top: 20px; background: var(--surface-raised); border: 1px solid var(--line-strong); padding: 22px; }
+  .contact-card__agent { display: flex; gap: 12px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .contact-card__agent strong { display: block; font-size: var(--text-sm); font-weight: 600; }
+  .contact-card__agent span { font-size: var(--text-xs); color: var(--ink-3); }
+  .contact-card .was-h3 { font-family: var(--font-display); font-size: 1.375rem; font-weight: 420; margin: 16px 0 4px; }
+  .contact-card p { font-size: var(--text-xs); color: var(--ink-3); line-height: 1.55; }
+  .contact-form { display: grid; gap: 10px; margin-top: 14px; }
+  .contact-form .input, .contact-form .textarea { height: 36px; font-size: var(--text-sm); background: var(--surface); }
+  .contact-form .textarea { height: 70px; }
+  .contact-form .btn { margin-top: 2px; }
+  .consent { display: flex; gap: 7px; align-items: flex-start; font-size: var(--text-2xs); color: var(--ink-3); line-height: 1.45; }
+  .consent .checkbox { width: 13px; height: 13px; margin-top: 1px; }
+  .verified { display: flex; gap: 8px; padding: 12px; background: var(--positive-soft); color: var(--positive); margin-top: 14px; font-size: var(--text-xs); line-height: 1.45; }
+  .contact-card__phone { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 10px; font-size: var(--text-xs); color: var(--ink-2); }
+
+  /* ---------- Mobile ---------- */
+  .m-site { height: 100%; overflow: hidden; background: var(--base); position: relative; }
+  .m-site__head { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .m-site__logo { font-family: var(--font-display); font-size: 15px; letter-spacing: .2em; font-weight: 500; }
+  .m-site__icon { width: 30px; height: 30px; display: grid; place-items: center; color: var(--ink-2); }
+  .m-hero { position: relative; height: 338px; overflow: hidden; }
+  .m-hero img { width: 100%; height: 100%; object-fit: cover; }
+  .m-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,36,30,.06) 30%, rgba(18,36,30,.78) 100%); }
+  .m-hero__copy { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 18px; color: #fffdf8; }
+  .m-hero__copy .eyebrow { color: rgba(255,253,248,.7); }
+  .m-hero__copy .was-h1 { font-family: var(--font-display); font-size: 30px; line-height: 1.02; font-weight: 380; letter-spacing: -.02em; margin-top: 6px; }
+  .m-hero__copy p { font-size: 11px; color: rgba(255,253,248,.75); margin-top: 7px; }
+  .m-search { margin: -22px 18px 0; position: relative; z-index: 3; background: var(--surface-raised); border: 1px solid var(--line-strong); padding: 12px; box-shadow: var(--shadow-overlay); }
+  .m-search__tabs { display: flex; gap: 14px; font-size: 11px; color: var(--ink-3); padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+  .m-search__tabs b { color: var(--ink); font-weight: 600; }
+  .m-search__field { display: flex; align-items: center; gap: 7px; padding-top: 10px; color: var(--ink-3); font-size: 12px; }
+  .m-list { padding: 24px 18px 80px; }
+  .m-list__head { display: flex; align-items: end; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--line-strong); }
+  .m-list__head .was-h2 { font-family: var(--font-display); font-size: 22px; font-weight: 420; letter-spacing: -.02em; }
+  .m-list__head a { font-size: 10px; color: var(--accent); }
+  .m-card { display: grid; grid-template-columns: 116px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .m-card img { width: 116px; height: 92px; object-fit: cover; }
+  .m-card__loc { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .m-card .was-h3 { font-family: var(--font-display); font-size: 16px; font-weight: 450; line-height: 1.15; margin-top: 3px; }
+  .m-card__price { font-size: 12px; font-weight: 600; margin-top: 8px; }
+  .m-card__specs { font-size: 9px; color: var(--ink-3); margin-top: 3px; }
+  .m-tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 62px; background: var(--surface); border-top: 1px solid var(--line); display: flex; justify-content: space-around; padding: 9px 8px 0; }
+  .m-tab { display: grid; justify-items: center; gap: 3px; font-size: 9px; color: var(--ink-3); }
+  .m-tab.is-active { color: var(--accent); }
+  .m-detail__hero { position: relative; height: 300px; overflow: hidden; }
+  .m-detail__hero img { width: 100%; height: 100%; object-fit: cover; }
+  .m-detail__nav { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; }
+  .m-detail__nav .round { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,253,248,.92); display: grid; place-items: center; }
+  .m-detail__body { padding: 18px 18px 100px; }
+  .m-detail__body .was-h1 { font-family: var(--font-display); font-size: 26px; font-weight: 380; letter-spacing: -.02em; line-height: 1.05; margin-top: 4px; }
+  .m-detail__addr { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--ink-3); margin-top: 6px; }
+  .m-detail__price { font-size: 22px; font-weight: 600; margin-top: 14px; }
+  .m-detail__price span { display: block; font-size: 9px; font-weight: 500; color: var(--ink-3); text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; }
+  .m-specs { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; margin-top: 14px; }
+  .m-specs div { display: grid; justify-items: center; gap: 3px; font-size: 9px; color: var(--ink-3); border-left: 1px solid var(--line); }
+  .m-specs div:first-child { border-left: 0; }
+  .m-specs b { font-size: 12px; color: var(--ink); font-weight: 600; }
+  .m-agent { display: flex; gap: 10px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .m-agent strong { display: block; font-size: 12px; }
+  .m-agent span { font-size: 10px; color: var(--ink-3); }
+  .m-fixed-cta { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 18px 16px; background: var(--surface); border-top: 1px solid var(--line); display: flex; gap: 8px; }
+
+  .site .btn--sm { height: 32px; }
+  .site a:hover { color: var(--accent); }
+
+  /* ---------- Localização ---------- */
+  .site-location { margin: 0 56px; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); border: 1px solid var(--line-strong); background: var(--surface); }
+  .site-location__map { position: relative; min-height: 480px; background: var(--surface-sunken); overflow: hidden; }
+  .site-location__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(1) sepia(.16) contrast(1.02) brightness(1.02); }
+  .site-location__stamp { position: absolute; left: 18px; top: 18px; display: flex; align-items: center; gap: 9px; background: rgba(18,36,30,.9); color: var(--deep-ink); padding: 9px 12px; backdrop-filter: blur(6px); }
+  .site-location__stamp .dot { background: var(--brass); flex: 0 0 auto; }
+  .site-location__stamp b { display: block; font-size: 9px; font-weight: 550; letter-spacing: .04em; }
+  .site-location__stamp span { display: block; font-size: 8px; color: var(--deep-muted); margin-top: 2px; letter-spacing: .06em; text-transform: uppercase; }
+  .site-location__maplink { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 5px; background: var(--surface); border: 1px solid var(--line-strong); padding: 7px 9px; font-size: 8.5px; color: var(--ink-2); letter-spacing: .04em; }
+  .site-location__card { background: var(--deep); color: var(--deep-ink); padding: 30px 32px 26px; display: flex; flex-direction: column; }
+  .site-location__card .was-h2 { font-family: var(--font-display); font-size: 1.85rem; font-weight: 380; line-height: 1.12; letter-spacing: -.025em; margin-top: 8px; color: var(--deep-ink); }
+  .site-location__addr { font-size: 10px; line-height: 1.65; color: var(--deep-muted); margin-top: 12px; letter-spacing: .03em; }
+  .site-location__contact { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--deep-line); }
+  .site-location__contact a, .site-location__contact span { display: inline-flex; align-items: center; gap: 6px; font-size: 9px; color: var(--deep-ink); }
+  .site-distances { padding-top: 14px; }
+  .site-distance { display: flex; align-items: baseline; gap: 8px; padding: 4px 0; font-size: 9px; color: var(--deep-muted); }
+  .site-distance i { flex: 1; border-bottom: 1px dotted rgba(255,253,248,.22); transform: translateY(-2px); }
+  .site-distance b { color: var(--deep-ink); font-weight: 550; font-variant-numeric: tabular-nums; }
+  .site-location__neigh { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 16px; }
+  .site-location__neigh span { border: 1px solid var(--deep-line); padding: 3px 6px; font-size: 7.5px; letter-spacing: .05em; color: var(--deep-muted); }
+
+  /* ---------- Lançamentos ---------- */
+  .launch-section { padding: 28px 56px 40px; }
+  .launch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .launch-card { border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; }
+  .launch-card--wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.02fr 1fr; }
+  .launch-card__media { position: relative; overflow: hidden; background: var(--surface-sunken); min-height: 220px; }
+  .launch-card--wide .launch-card__media { min-height: 340px; }
+  .launch-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .launch-card__media .badge { position: absolute; top: 12px; left: 12px; }
+  .launch-card__body { padding: 20px 22px 18px; display: flex; flex-direction: column; }
+  .launch-card__body .was-h2 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 400; letter-spacing: -.025em; line-height: 1.08; margin-top: 5px; }
+  .launch-card__desc { font-size: 10px; color: var(--ink-2); line-height: 1.6; margin-top: 8px; max-width: 52ch; }
+  .launch-specs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 14px; }
+  .launch-specs div { background: var(--surface); padding: 9px 10px; }
+  .launch-specs span { display: block; font-size: 7.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .launch-specs b { display: block; font-size: 9.5px; font-weight: 550; margin-top: 3px; }
+  .launch-progress { height: 3px; background: var(--surface-sunken); margin-top: 14px; }
+  .launch-progress span { display: block; height: 3px; background: var(--brass); }
+  .launch-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .launch-card__foot > span { font-size: 8.5px; color: var(--ink-3); }
+  .launch-band { margin-top: 26px; background: var(--deep); color: var(--deep-ink); padding: 26px 30px 28px; display: grid; grid-template-columns: .85fr 1.6fr; gap: 40px; }
+  .launch-band .was-h2 { font-family: var(--font-display); font-size: 1.9rem; font-weight: 380; letter-spacing: -.025em; line-height: 1.1; margin-top: 7px; }
+  .launch-band__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .launch-band__cols span { font-family: var(--font-display); font-size: 11px; color: var(--brass-soft); }
+  .launch-band__cols b { display: block; font-size: 10px; font-weight: 600; margin-top: 5px; color: var(--deep-ink); }
+  .launch-band__cols p { font-size: 8.5px; color: var(--deep-muted); line-height: 1.55; margin-top: 4px; }
+  .launch-note { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; padding: 12px 14px; border: 1px solid var(--line); background: var(--surface); }
+  .launch-note .icon { color: var(--ink-3); margin-top: 1px; }
+  .launch-note p { font-size: 9px; color: var(--ink-3); line-height: 1.55; }
+
+  /* ---------- Sobre ---------- */
+  .about-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 70px; padding: 26px 56px 42px; align-items: end; }
+  .about-hero .was-h1 { font-family: var(--font-display); font-size: 3.5rem; font-weight: 370; letter-spacing: -.035em; line-height: 1.02; margin-top: 10px; max-width: 15ch; }
+  .about-hero__text { padding-bottom: 4px; }
+  .about-lede { font-family: var(--font-display); font-size: 1.25rem; font-weight: 420; line-height: 1.35; letter-spacing: -.01em; }
+  .about-hero__text p + p { font-size: 10px; color: var(--ink-2); line-height: 1.7; margin-top: 12px; }
+  .about-hero__text .link-arrow { margin-top: 16px; display: inline-flex; }
+  .about-numbers { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); margin: 0 56px; }
+  .about-numbers div { padding: 18px 22px; border-left: 1px solid var(--line); }
+  .about-numbers div:first-child { border-left: 0; padding-left: 0; }
+  .about-numbers strong { display: block; font-family: var(--font-display); font-size: 2.6rem; font-weight: 380; letter-spacing: -.035em; line-height: 1; font-variant-numeric: lining-nums; }
+  .about-numbers span { display: block; font-size: 8px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); margin-top: 7px; }
+  .about-method { margin-top: 42px; background: var(--deep); color: var(--deep-ink); padding: 34px 56px 38px; display: grid; grid-template-columns: .8fr 1.6fr; gap: 60px; }
+  .about-method .was-h2 { font-family: var(--font-display); font-size: 2.1rem; font-weight: 370; line-height: 1.08; letter-spacing: -.025em; margin-top: 8px; max-width: 14ch; }
+  .about-method__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .about-method__grid span { font-family: var(--font-display); font-size: 11px; color: var(--brass-soft); }
+  .about-method__grid .was-h3 { font-size: 10px; font-weight: 600; letter-spacing: .02em; margin-top: 8px; color: var(--deep-ink); }
+  .about-method__grid p { font-size: 8.5px; line-height: 1.6; color: var(--deep-muted); margin-top: 5px; }
+  .about-city { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; padding: 44px 56px 8px; align-items: start; }
+  .about-city .was-h2 { font-family: var(--font-display); font-size: 2.3rem; font-weight: 380; line-height: 1.08; letter-spacing: -.03em; margin-top: 8px; }
+  .about-city__text { font-size: 10px; color: var(--ink-2); line-height: 1.7; margin-top: 12px; max-width: 54ch; }
+  .about-city__copy .link-arrow { display: inline-flex; margin-top: 14px; }
+  .about-city__stats { border-top: 1px solid var(--line-strong); }
+  .about-city__stats div { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .about-city__stats span { font-size: 8.5px; color: var(--ink-3); letter-spacing: .03em; }
+  .about-city__stats b { font-family: var(--font-display); font-size: 15px; font-weight: 450; font-variant-numeric: tabular-nums; }
+  .about-team { padding: 38px 56px 6px; }
+  .about-team__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding-top: 24px; }
+  .about-person { display: flex; gap: 14px; align-items: flex-start; border-top: 1px solid var(--line); padding-top: 16px; }
+  .about-person__initials { width: 44px; height: 44px; border: 1px solid var(--line-strong); display: grid; place-items: center; font-family: var(--font-display); font-size: 14px; color: var(--ink-2); flex: 0 0 auto; }
+  .about-person b { display: block; font-size: 10.5px; font-weight: 600; }
+  .about-person > div > span { display: block; font-size: 8.5px; color: var(--ink-3); margin-top: 2px; }
+  .about-person p { font-size: 8.5px; color: var(--ink-3); line-height: 1.55; margin-top: 6px; }
+
+  /* ---------- Contato ---------- */
+  .contact-hero { padding: 24px 56px 26px; border-bottom: 1px solid var(--line); }
+  .contact-hero .was-h1 { font-family: var(--font-display); font-size: 3.5rem; font-weight: 370; letter-spacing: -.035em; line-height: 1.02; margin-top: 8px; }
+  .contact-hero__sub { font-size: 11px; color: var(--ink-2); line-height: 1.65; max-width: 62ch; margin-top: 10px; }
+  .contact-layout { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, .68fr); gap: 34px; padding: 28px 56px 30px; align-items: start; }
+  .contact-form-card { border: 1px solid var(--line-strong); background: var(--surface); padding: 24px 26px 22px; }
+  .contact-form-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .contact-form-card__head .was-h2 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 420; letter-spacing: -.02em; }
+  .contact-form-card__head p { font-size: 9px; color: var(--ink-3); margin-top: 4px; }
+  .contact-form--page { gap: 13px; margin-top: 16px; }
+  .contact-form--page label:not(.consent) { display: block; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; margin-bottom: 5px; }
+  .contact-form--page .input, .contact-form--page .textarea { height: 38px; font-size: 10.5px; background: var(--base); width: 100%; }
+  .contact-form--page .textarea { height: 92px; padding-top: 10px; }
+  .contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+  .contact-form__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 4px; }
+  .contact-form__foot > span { display: inline-flex; align-items: center; gap: 6px; font-size: 8px; color: var(--ink-3); }
+  .contact-side { display: grid; gap: 14px; }
+  .contact-block { border-top: 1px solid var(--line-strong); padding-top: 13px; }
+  .contact-block .was-h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 420; line-height: 1.12; letter-spacing: -.02em; margin-top: 6px; }
+  .contact-block > p { font-size: 9px; color: var(--ink-3); line-height: 1.6; margin-top: 7px; }
+  .contact-links { display: grid; gap: 7px; margin-top: 12px; }
+  .contact-links a { display: inline-flex; align-items: center; gap: 7px; min-height: 24px; padding-block: 3px; font-size: 9.5px; color: var(--ink-2); }
+  .contact-map { position: relative; height: 210px; border: 1px solid var(--line); overflow: hidden; background: var(--surface-sunken); }
+  .contact-map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) sepia(.16) contrast(1.02); }
+  .contact-map__tag { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; background: rgba(18,36,30,.9); color: var(--deep-ink); padding: 6px 8px; font-size: 8px; }
+  .contact-map__tag .dot { background: var(--brass); }
+  .contact-block--hours { border-top-color: var(--line); }
+  .contact-hours { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dotted var(--line-strong); font-size: 9px; color: var(--ink-2); }
+  .contact-hours b { font-weight: 550; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .contact-block__note { font-size: 8px; color: var(--ink-3); line-height: 1.55; margin-top: 9px; }
+  .contact-note { display: flex; gap: 8px; align-items: flex-start; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 14%, transparent); padding: 10px 11px; }
+  .contact-note .icon { color: var(--accent); margin-top: 1px; }
+  .contact-note p { font-size: 8.5px; color: var(--accent); line-height: 1.55; }
+  .contact-distances { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0 56px; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); }
+  .contact-distances div { padding: 12px 14px; border-left: 1px solid var(--line); }
+  .contact-distances div:first-child { border-left: 0; padding-left: 0; }
+  .contact-distances span { display: block; font-size: 7.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+  .contact-distances b { display: block; font-family: var(--font-display); font-size: 16px; font-weight: 450; margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Mobile favoritos e conta ---------- */
+  .m-fav-head { padding: 20px 18px 14px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .m-fav-head .was-h1 { font-family: var(--font-display); font-size: 28px; font-weight: 400; letter-spacing: -.02em; margin-top: 3px; }
+  .m-fav-head p:last-child { font-size: 9.5px; color: var(--ink-3); margin-top: 4px; }
+  .m-fav-list { padding: 4px 18px 0; }
+  .m-fav { display: grid; grid-template-columns: 96px 1fr auto; gap: 11px; padding: 13px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .m-fav img { width: 96px; height: 78px; object-fit: cover; }
+  .m-fav .was-h3 { font-family: var(--font-display); font-size: 15px; font-weight: 440; line-height: 1.15; margin-top: 3px; }
+  .m-fav .m-card__price { font-size: 12px; margin-top: 6px; }
+  .m-fav .m-card__price span { font-size: 9px; font-weight: 500; color: var(--ink-3); }
+  .m-fav__note { display: flex; align-items: center; gap: 5px; font-size: 8.5px; color: var(--ink-3); margin-top: 3px; }
+  .m-fav__note .dot { background: var(--positive); }
+  .m-fav__heart { width: 26px; height: 26px; display: grid; place-items: center; color: var(--accent); }
+  .m-fav-empty { margin: 16px 18px 90px; border: 1px dashed var(--line-strong); padding: 13px; display: flex; gap: 9px; align-items: flex-start; }
+  .m-fav-empty .icon { color: var(--ink-3); }
+  .m-fav-empty p { font-size: 9px; color: var(--ink-3); line-height: 1.5; }
+  .m-account-head { display: flex; gap: 12px; align-items: center; padding: 20px 18px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .m-account__avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--deep); color: var(--deep-ink); display: grid; place-items: center; font-family: var(--font-display); font-size: 16px; }
+  .m-account-head .was-h1 { font-family: var(--font-display); font-size: 22px; font-weight: 420; letter-spacing: -.02em; margin-top: 2px; }
+  .m-account-head p:last-child { font-size: 9px; color: var(--ink-3); margin-top: 2px; }
+  .m-account-card { margin: 14px 18px 0; background: var(--deep); color: var(--deep-ink); padding: 14px; display: grid; grid-template-columns: 1.1fr .7fr auto; gap: 12px; align-items: center; }
+  .m-account-card span { display: block; font-size: 7.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--deep-muted); }
+  .m-account-card b { display: block; font-family: var(--font-display); font-size: 19px; font-weight: 420; margin-top: 3px; color: var(--deep-ink); }
+  .m-account-card .btn { height: 29px; font-size: 8.5px; }
+  .m-account-menu { margin: 16px 18px 0; border-top: 1px solid var(--line); }
+  .m-account-menu a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 10.5px; color: var(--ink-2); }
+  .m-account-menu a > span:first-child { display: inline-flex; align-items: center; gap: 9px; }
+  .m-account-menu a > span:last-child { font-size: 9px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .m-account-foot { padding: 16px 18px 90px; }
+  .m-account-foot p { font-size: 8px; color: var(--ink-3); text-align: center; margin-top: 9px; }
+
+  /* Piso de legibilidade — texto que carrega decisão em 12px */
+  .property-card__price small,
+  .result-card__price small,
+  .result-card__price .btn,
+  .detail-summary__price span,
+  .m-detail__price span,
+  .result-card__note,
+  .launch-specs b,
+  .launch-card__foot > span,
+  .m-fav__note,
+  .m-account-card .btn,
+  .site-search__quick .chip,
+  .active-chip { font-size: 12px; }
+</style>
+<script>
+(function () {
+  var icon = document.createElement("link");
+  icon.rel = "icon";
+  icon.type = "image/svg+xml";
+  icon.href = "assets/favicon.svg?v=" + Date.now();
+  document.head.appendChild(icon);
+})();
+</script>
+</head>
+<body class="review-body">
+<header class="reviewbar">
+  <div class="reviewbar__inner">
+    <a class="reviewbar__brand" href="index.html">
+      <span class="reviewbar__wordmark">iMoview</span>
+      <span class="reviewbar__sub">Design review · Fase 0</span>
+    </a>
+    <nav class="reviewbar__nav" aria-label="Frentes do ecossistema">
+      <a href="index.html"><span class="idx">00</span> Visão geral</a>
+      <a href="01-site.html" aria-current="page"><span class="idx">01</span> Site</a>
+      <a href="02-gestao.html"><span class="idx">02</span> Gestão</a>
+      <a href="03-locacao-financeiro.html"><span class="idx">03</span> Locação · Financeiro</a>
+      <a href="04-portal.html"><span class="idx">04</span> Portal</a>
+      <a href="05-app.html"><span class="idx">05</span> App · PWA</a>
+      <a href="06-crm.html"><span class="idx">06</span> CRM</a>
+      <a href="07-arquitetura.html"><span class="idx">07</span> Arquitetura</a>
+    </nav>
+    <div class="reviewbar__status"><span class="dot"></span> Em aprovação</div>
+  </div>
+</header>
+
+<main class="review-main">
+  <header class="front-head">
+    <div class="front-head__index">01</div>
+    <div>
+      <p class="eyebrow eyebrow--on-dark" style="color:var(--brass-soft)">Frente 01 · Site imobiliário</p>
+      <h1 class="front-head__title">O catálogo como uma revista. A operação por trás, invisível.</h1>
+      <p class="front-head__lede">Em Aparecida, o site não mantém um cadastro paralelo: cada imóvel publicado é o mesmo registro que alimenta contrato, cobrança e repasse. A camada visual é editorial; a camada de dados é única.</p>
+    </div>
+    <div class="front-head__meta">
+      <span class="stamp"><span class="dot"></span> Conceito · 12 telas</span>
+      <dl><dt>Superfície</dt><dd>Site público + captação</dd></dl>
+      <dl><dt>Integração</dt><dd>Cadastro único · CRM</dd></dl>
+      <dl><dt>Responsivo</dt><dd>1440 · 390</dd></dl>
+    </div>
+  </header>
+
+    <section class="board" aria-labelledby="b1">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">01 · Página inicial</p>
+        <h2 class="board__title" id="b1">Uma entrada que estabelece confiança antes do preço.</h2>
+        <p class="board__desc">Hero editorial, busca ampla e curadoria curta. O endereço real e a distância aos marcos de Aparecida fazem parte da proposta, não são rodapé.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame frame--tall" data-frame-w="1440" data-frame-h="2580">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Home</b> · desktop</span><span>1440 × 2580 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen site" style="height:2580px">
+<div class="site-topline">
+  <span><span class="dot"></span> Aparecida · Vale do Paraíba</span>
+  <span>Atendimento de segunda a sábado · 9h às 18h</span>
+  <span>(12) 3105-7199</span>
+</div>
+<header class="site-head">
+  <a class="site-logo" href="#"><strong>ITERLEX</strong><small>Imobiliária</small></a>
+  <nav class="site-nav" aria-label="Navegação principal">
+    <a href="#">Comprar</a>
+    <a href="#">Alugar</a>
+    <a href="#">Lançamentos</a>
+    <a href="#">Sobre</a>
+    <a href="#">Contato</a>
+  </nav>
+  <div class="site-head__actions">
+    <a class="site-head__phone" href="tel:+551231057199"><svg class="icon icon--sm"><use href="#i-phone"/></svg>(12) 3105-7199</a>
+    <a class="btn btn--quiet btn--sm" href="#"><svg class="icon icon--sm"><use href="#i-user"/></svg>Área do cliente</a>
+  </div>
+</header>
+
+          <section class="site-hero">
+            <div class="site-hero__copy">
+              <p class="eyebrow eyebrow--accent">Aparecida · Vale do Paraíba</p>
+              <h3 class="display was-h1">A casa certa começa por quem conhece o lugar.</h3>
+              <p class="lede">Curadoria de imóveis, administração de locação e uma relação que continua depois da assinatura. Da Vila Samaha ao Itaguaçu, a Iterlex acompanha o bairro antes de abrir a porta.</p>
+              <div class="site-hero__signature">
+                <div><strong>128</strong><span>imóveis na carteira</span></div>
+                <div><strong>142</strong><span>contratos administrados</span></div>
+                <div><strong>1984</strong><span>origem do registro local</span></div>
+              </div>
+            </div>
+            <div class="site-hero__media">
+              <img src="assets/img/hero.jpg" alt="Casa contemporânea com jardim e iluminação noturna" width="1200" height="900">
+              <span class="site-hero__index">01 / 04</span>
+              <div class="site-hero__caption"><span><strong>Vila Samaha</strong> · Aparecida</span><span>Casa com jardim · 320 m²</span></div>
+            </div>
+          </section>
+
+          <div class="site-search" role="search" aria-label="Buscar imóveis">
+            <div class="site-search__tabs">
+              <button type="button" class="is-active">Comprar</button>
+              <button type="button">Alugar</button>
+              <button type="button">Lançamentos</button>
+              <span class="site-search__code"><svg class="icon icon--sm"><use href="#i-search"/></svg>Buscar por código</span>
+            </div>
+            <form class="site-search__form">
+              <div class="site-search__field">
+                <label class="label" for="q">Onde você quer morar</label>
+                <div class="site-search__input"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg><input id="q" placeholder="Bairro, endereço ou código do imóvel"></div>
+              </div>
+              <div class="site-search__field">
+                <label class="label" for="tipo">Tipo de imóvel</label>
+                <div class="site-search__input"><select id="tipo"><option>Apartamento</option><option>Casa</option><option>Cobertura</option><option>Comercial</option></select><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+              </div>
+              <div class="site-search__field">
+                <label class="label" for="faixa">Faixa de preço</label>
+                <div class="site-search__input"><select id="faixa"><option>Até R$ 500 mil</option><option>R$ 500 a 900 mil</option><option>Acima de R$ 900 mil</option></select><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+              </div>
+              <button class="btn btn--primary" type="button">Buscar imóveis <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></button>
+            </form>
+            <div class="site-search__quick">
+              <span>Buscas frequentes</span>
+              <span class="chip">Vila Samaha</span><span class="chip">Ponte Alta</span><span class="chip">Santa Rita</span><span class="chip">2+ quartos</span><span class="chip">Pet friendly</span>
+            </div>
+          </div>
+
+          <section class="site-featured">
+            <div class="site-section-head">
+              <div>
+                <p class="eyebrow">Curadoria Iterlex</p>
+                <h4 class="was-h2">Poucos imóveis. Todos verificados.</h4>
+              </div>
+              <a class="link-arrow" href="#">Ver catálogo completo · 128 imóveis <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+            <div class="property-grid">
+              <article class="property-card">
+                <div class="property-card__media">
+                  <img src="assets/img/property-06.jpg" alt="Fachada de casa em Vila Samaha" width="1200" height="900">
+                  <span class="badge badge--neutral property-card__badge">Exclusividade</span>
+                  <button class="property-card__fav" type="button" aria-label="Favoritar imóvel"><svg class="icon icon--sm"><use href="#i-heart"/></svg></button>
+                </div>
+                <div class="property-card__body">
+                  <p class="property-card__loc"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg>Vila Samaha · Aparecida</p>
+                  <h5 class="property-card__title was-h3">Casa de vila com jardim privativo</h5>
+                  <div class="property-card__specs">
+                    <span><svg class="icon icon--sm"><use href="#i-bed"/></svg>4 quartos</span>
+                    <span><svg class="icon icon--sm"><use href="#i-ruler"/></svg>320 m²</span>
+                    <span><svg class="icon icon--sm"><use href="#i-car"/></svg>3 vagas</span>
+                  </div>
+                  <div class="property-card__foot">
+                    <div class="property-card__price">R$ 780.000<small>Venda</small></div>
+                    <a class="property-card__link" href="#">Ver imóvel <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
+                  </div>
+                </div>
+              </article>
+              <article class="property-card">
+                <div class="property-card__media">
+                  <img src="assets/img/property-01.jpg" alt="Sala de estar de apartamento na Vila Samaha" width="1200" height="900">
+                  <span class="badge badge--success property-card__badge">Novo na Iterlex</span>
+                  <button class="property-card__fav" type="button" aria-label="Favoritar imóvel"><svg class="icon icon--sm"><use href="#i-heart"/></svg></button>
+                </div>
+                <div class="property-card__body">
+                  <p class="property-card__loc"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg>Vila Samaha · Aparecida</p>
+                  <h5 class="property-card__title was-h3">Apartamento com vista para a basílica</h5>
+                  <div class="property-card__specs">
+                    <span><svg class="icon icon--sm"><use href="#i-bed"/></svg>3 quartos</span>
+                    <span><svg class="icon icon--sm"><use href="#i-ruler"/></svg>96 m²</span>
+                    <span><svg class="icon icon--sm"><use href="#i-car"/></svg>2 vagas</span>
+                  </div>
+                  <div class="property-card__foot">
+                    <div class="property-card__price">R$ 465.000<small>Venda</small></div>
+                    <a class="property-card__link" href="#">Ver imóvel <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
+                  </div>
+                </div>
+              </article>
+              <article class="property-card">
+                <div class="property-card__media">
+                  <img src="assets/img/property-03.jpg" alt="Sala de casa em Santa Rita" width="1200" height="900">
+                  <span class="badge badge--warning property-card__badge">Para alugar</span>
+                  <button class="property-card__fav" type="button" aria-label="Favoritar imóvel"><svg class="icon icon--sm"><use href="#i-heart"/></svg></button>
+                </div>
+                <div class="property-card__body">
+                  <p class="property-card__loc"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg>Santa Rita · Aparecida</p>
+                  <h5 class="property-card__title was-h3">Casa com quintal e varanda</h5>
+                  <div class="property-card__specs">
+                    <span><svg class="icon icon--sm"><use href="#i-bed"/></svg>3 quartos</span>
+                    <span><svg class="icon icon--sm"><use href="#i-ruler"/></svg>132 m²</span>
+                    <span><svg class="icon icon--sm"><use href="#i-car"/></svg>2 vagas</span>
+                  </div>
+                  <div class="property-card__foot">
+                    <div class="property-card__price">R$ 2.950<small>Aluguel · por mês</small></div>
+                    <a class="property-card__link" href="#">Ver imóvel <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="site-location" aria-labelledby="loc-title">
+            <div class="site-location__map">
+              <iframe title="Mapa da Iterlex na Rua Deputado Oliveira Braga, 374, Aparecida" src="https://www.openstreetmap.org/export/embed.html?bbox=-45.2377%2C-22.8517%2C-45.2218%2C-22.8397&amp;layer=mapnik&amp;marker=-22.8456923%2C-45.2297478"></iframe>
+              <div class="site-location__stamp">
+                <span class="dot"></span>
+                <div><b>Rua Deputado Oliveira Braga, 374</b><span>Vila Samaha · Aparecida, SP</span></div>
+              </div>
+              <a class="site-location__maplink" href="https://www.openstreetmap.org/?mlat=-22.8456923&amp;mlon=-45.2297478#map=17/-22.84569/-45.22975" target="_blank" rel="noopener">Abrir no mapa <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+            <div class="site-location__card">
+              <p class="eyebrow" style="color:var(--brass-soft)">O endereço</p>
+              <h4 class="was-h2" id="loc-title">No centro de Aparecida, a 190 metros da Basílica Histórica.</h4>
+              <p class="site-location__addr">Rua Deputado Oliveira Braga, 374<br>Vila Samaha · Ponte Alta<br>Aparecida · SP · 12570-000</p>
+              <div class="site-location__contact">
+                <a href="tel:+551231057199"><svg class="icon icon--sm"><use href="#i-phone"/></svg>(12) 3105-7199</a>
+                <span><svg class="icon icon--sm"><use href="#i-clock"/></svg>Seg a sáb · 9h às 18h</span>
+              </div>
+              <div class="site-distances">
+                <p class="eyebrow" style="color:var(--brass-soft)">Distâncias reais</p>
+                <div class="site-distance"><span>Basílica Histórica</span><i></i><b>190 m</b></div>
+                <div class="site-distance"><span>Santuário Nacional</span><i></i><b>720 m</b></div>
+                <div class="site-distance"><span>Morro do Cruzeiro</span><i></i><b>850 m</b></div>
+                <div class="site-distance"><span>Porto Itaguaçu</span><i></i><b>2,9 km</b></div>
+                <div class="site-distance"><span>Rodovia Dutra</span><i></i><b>3,1 km</b></div>
+              </div>
+              <div class="site-location__neigh">
+                <span>Vila Samaha</span><span>Ponte Alta</span><span>Santa Rita</span><span>Vila Mariana</span><span>Centro</span><span>Itaguaçu</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="site-cta">
+            <div>
+              <p class="eyebrow eyebrow--on-dark">Para proprietários</p>
+              <h4 class="was-h2">Seu imóvel merece uma administração à altura.</h4>
+              <p>Vistoria, cobrança, repasse e atendimento ao inquilino em um só lugar. Você acompanha tudo pelo Portal do Cliente.</p>
+            </div>
+            <div class="site-cta__actions">
+              <button class="btn btn--on-dark" type="button">Anunciar imóvel</button>
+              <button class="btn btn--primary" type="button">Falar com a Iterlex <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></button>
+            </div>
+          </section>
+
+<footer class="site-footer">
+  <div class="site-footer__top">
+    <div>
+      <a class="site-logo" href="#"><strong>ITERLEX</strong><small>Imobiliária</small></a>
+      <p style="font-size:12px;color:var(--deep-muted);margin-top:10px;max-width:34ch;line-height:1.6">Rua Deputado Oliveira Braga, 374<br>Vila Samaha · Ponte Alta<br>Aparecida · SP · 12570-000</p>
+    </div>
+    <div class="site-footer__cols">
+      <div class="site-footer__col"><b>Imóveis</b><a href="#">Comprar</a><a href="#">Alugar</a><a href="#">Lançamentos</a></div>
+      <div class="site-footer__col"><b>Iterlex</b><a href="#">Sobre</a><a href="#">Contato</a><a href="#">Trabalhe conosco</a></div>
+      <div class="site-footer__col"><b>Atendimento</b><a href="tel:+551231057199">(12) 3105-7199</a><span>Seg a sáb · 9h às 18h</span><a href="#">Portal do cliente</a></div>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <span>© 2026 Iterlex Imobiliária · Aparecida, SP · Todos os direitos reservados</span>
+    <span>Política de privacidade · Termos de uso · LGPD</span>
+  </div>
+</footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">01.1</span><p>A busca é o primeiro ponto de integração com o CRM: origem, filtros e imóvel consultado geram um registro de interesse sem criar um cadastro paralelo. A seção de localização usa o endereço real e o mapa do OpenStreetMap.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="b2">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">02 · Catálogo</p>
+        <h2 class="board__title" id="b2">Filtrar sem esconder o que importa.</h2>
+        <p class="board__desc">Filtros à esquerda, resultados com leitura horizontal e estados de busca visíveis. O mesmo componente atende venda e locação em Aparecida, mudando apenas o contexto.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="1570">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Catálogo</b> · desktop</span><span>1440 × 1570 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen site" style="height:1570px">
+          <div class="site-topline">
+            <span><span class="dot"></span> Aparecida · Vale do Paraíba · desde 1984</span>
+            <span>Atendimento de segunda a sábado · 9h às 18h</span>
+            <span>(12) 3105-7199</span>
+          </div>
+          <header class="site-head" style="height:76px">
+            <a class="site-logo" href="#"><strong>ITERLEX</strong><small>Imobiliária</small></a>
+            <nav class="site-nav" aria-label="Navegação principal"><a href="#" style="color:var(--ink);border-color:var(--brass)">Comprar</a><a href="#">Alugar</a><a href="#">Lançamentos</a><a href="#">Sobre</a><a href="#">Contato</a></nav>
+            <div class="site-head__actions"><a class="site-head__phone" href="tel:+551231057199"><svg class="icon icon--sm"><use href="#i-phone"/></svg>(12) 3105-7199</a><a class="btn btn--quiet btn--sm" href="#"><svg class="icon icon--sm"><use href="#i-user"/></svg>Área do cliente</a></div>
+          </header>
+
+          <section class="listing-head">
+            <div class="breadcrumb"><a href="#">Início</a><span class="sep">/</span><a href="#">Comprar</a><span class="sep">/</span><span>Aparecida</span></div>
+            <div class="listing-head__row">
+              <div>
+                <h3 class="was-h1">Imóveis para comprar em Aparecida</h3>
+                <p class="listing-head__count"><strong>128 imóveis</strong> com curadoria ativa · atualizado hoje às 9h40</p>
+              </div>
+              <div class="listing-head__search">
+                <div class="search" style="flex:1"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Buscar por bairro, endereço ou código" aria-label="Buscar imóveis"></div>
+                <button class="btn btn--quiet" type="button" aria-label="Ver no mapa"><svg class="icon"><use href="#i-map-pin"/></svg>Mapa</button>
+              </div>
+            </div>
+          </section>
+
+          <div class="listing-body">
+            <aside class="filters" aria-label="Filtros de busca">
+              <div class="filter-block" style="padding-top:0">
+                <div class="filter-block__head"><h4 class="was-h3">Filtros</h4><a class="filters__clear" href="#">Limpar todos</a></div>
+              </div>
+              <div class="filter-block">
+                <div class="filter-block__head"><h4 class="was-h3">Tipo de imóvel</h4><svg class="icon icon--sm"><use href="#i-minus"/></svg></div>
+                <div class="filter-list">
+                  <label class="filter-opt"><span class="checkbox checkbox--checked"></span>Apartamento<span class="count">74</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>Casa<span class="count">38</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>Cobertura<span class="count">6</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>Comercial<span class="count">10</span></label>
+                </div>
+              </div>
+              <div class="filter-block">
+                <div class="filter-block__head"><h4 class="was-h3">Bairro</h4><svg class="icon icon--sm"><use href="#i-minus"/></svg></div>
+                <div class="filter-list">
+                  <label class="filter-opt"><span class="checkbox checkbox--checked"></span>Vila Samaha<span class="count">34</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>Ponte Alta<span class="count">28</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>Santa Rita<span class="count">22</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>Vila Mariana<span class="count">18</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>Centro<span class="count">15</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>Itaguaçu<span class="count">11</span></label>
+                </div>
+              </div>
+              <div class="filter-block">
+                <div class="filter-block__head"><h4 class="was-h3">Faixa de preço</h4><svg class="icon icon--sm"><use href="#i-minus"/></svg></div>
+                <div class="filter-list">
+                  <label class="filter-opt"><span class="checkbox"></span>Até R$ 380 mil<span class="count">34</span></label>
+                  <label class="filter-opt"><span class="checkbox checkbox--checked"></span>R$ 380 a 550 mil<span class="count">52</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>R$ 550 a 780 mil<span class="count">30</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>Acima de R$ 780 mil<span class="count">12</span></label>
+                </div>
+              </div>
+              <div class="filter-block">
+                <div class="filter-block__head"><h4 class="was-h3">Quartos</h4><svg class="icon icon--sm"><use href="#i-minus"/></svg></div>
+                <div class="filter-list" style="grid-template-columns:repeat(4,1fr);gap:5px">
+                  <button class="btn btn--quiet btn--sm" type="button">1</button>
+                  <button class="btn btn--quiet btn--sm" type="button">2</button>
+                  <button class="btn btn--primary btn--sm" type="button">3+</button>
+                  <button class="btn btn--quiet btn--sm" type="button">4+</button>
+                </div>
+              </div>
+              <div class="filter-cta">
+                <h5 class="was-h4">Receba antes de todo mundo.</h5>
+                <p>Novos imóveis no seu e-mail, uma vez por semana.</p>
+                <div class="field"><input class="input" placeholder="seu@email.com" aria-label="Seu e-mail" style="height:34px;font-size:12px"><button class="btn btn--primary btn--block btn--sm" type="button">Quero receber</button></div>
+              </div>
+            </aside>
+
+            <section aria-label="Resultados">
+              <div class="results-toolbar">
+                <div class="active-chips">
+                  <span class="active-chip">Apartamento <button type="button" aria-label="Remover filtro"><svg class="icon icon--sm"><use href="#i-x"/></svg></button></span>
+                  <span class="active-chip">Vila Samaha <button type="button" aria-label="Remover filtro"><svg class="icon icon--sm"><use href="#i-x"/></svg></button></span>
+                  <span class="active-chip">R$ 380 a 550 mil <button type="button" aria-label="Remover filtro"><svg class="icon icon--sm"><use href="#i-x"/></svg></button></span>
+                  <span class="active-chip">3+ quartos <button type="button" aria-label="Remover filtro"><svg class="icon icon--sm"><use href="#i-x"/></svg></button></span>
+                </div>
+                <label class="sort">Ordenar por
+                  <select aria-label="Ordenar resultados"><option>Relevância</option><option>Menor preço</option><option>Maior preço</option><option>Mais recentes</option></select>
+                  <svg class="icon icon--sm"><use href="#i-chevron-down"/></svg>
+                </label>
+              </div>
+
+              <div class="result-list">
+                <article class="result-card">
+                  <div class="result-card__media"><img src="assets/img/property-01.jpg" alt="Sala de apartamento na Vila Samaha"><span class="badge badge--success">Novo</span></div>
+                  <div class="result-card__body">
+                    <p class="result-card__eyebrow"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg>Vila Samaha · Rua Barão do Rio Branco</p>
+                    <h4 class="was-h3">Apartamento com vista para a basílica</h4>
+                    <div class="result-card__specs"><span><svg class="icon icon--sm"><use href="#i-bed"/></svg>3 quartos</span><span><svg class="icon icon--sm"><use href="#i-bath"/></svg>2 banheiros</span><span><svg class="icon icon--sm"><use href="#i-ruler"/></svg>96 m²</span><span><svg class="icon icon--sm"><use href="#i-car"/></svg>2 vagas</span></div>
+                    <p class="result-card__note"><svg class="icon icon--sm"><use href="#i-check-circle"/></svg>Documentação verificada · aceita financiamento</p>
+                  </div>
+                  <div class="result-card__price"><div><strong>R$ 465.000</strong><small>Venda</small></div><button class="btn btn--quiet btn--sm" type="button">Agendar visita</button></div>
+                </article>
+                <article class="result-card">
+                  <div class="result-card__media"><img src="assets/img/property-03.jpg" alt="Sala de casa em Santa Rita"><span class="badge badge--neutral">Exclusividade</span></div>
+                  <div class="result-card__body">
+                    <p class="result-card__eyebrow"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg>Santa Rita · Avenida Getúlio Vargas</p>
+                    <h4 class="was-h3">Casa com quintal, varanda e churrasqueira</h4>
+                    <div class="result-card__specs"><span><svg class="icon icon--sm"><use href="#i-bed"/></svg>3 quartos</span><span><svg class="icon icon--sm"><use href="#i-bath"/></svg>2 banheiros</span><span><svg class="icon icon--sm"><use href="#i-ruler"/></svg>132 m²</span><span><svg class="icon icon--sm"><use href="#i-car"/></svg>2 vagas</span></div>
+                    <p class="result-card__note"><svg class="icon icon--sm"><use href="#i-check-circle"/></svg>Vistoria de entrada concluída · pet friendly</p>
+                  </div>
+                  <div class="result-card__price"><div><strong>R$ 545.000</strong><small>Venda</small></div><button class="btn btn--quiet btn--sm" type="button">Agendar visita</button></div>
+                </article>
+                <article class="result-card">
+                  <div class="result-card__media"><img src="assets/img/detail.jpg" alt="Detalhe de sala com pé-direito alto"><span class="badge badge--brass">Curadoria</span></div>
+                  <div class="result-card__body">
+                    <p class="result-card__eyebrow"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg>Centro · Rua José Bonifácio</p>
+                    <h4 class="was-h3">Sobrado reformado a duas quadras do Santuário</h4>
+                    <div class="result-card__specs"><span><svg class="icon icon--sm"><use href="#i-bed"/></svg>3 quartos</span><span><svg class="icon icon--sm"><use href="#i-bath"/></svg>2 banheiros</span><span><svg class="icon icon--sm"><use href="#i-ruler"/></svg>140 m²</span><span><svg class="icon icon--sm"><use href="#i-car"/></svg>1 vaga</span></div>
+                    <p class="result-card__note"><svg class="icon icon--sm"><use href="#i-check-circle"/></svg>Projeto de reforma aprovado · sem pendências</p>
+                  </div>
+                  <div class="result-card__price"><div><strong>R$ 498.000</strong><small>Venda</small></div><button class="btn btn--quiet btn--sm" type="button">Agendar visita</button></div>
+                </article>
+                <article class="result-card">
+                  <div class="result-card__media"><img src="assets/img/property-04.jpg" alt="Sala de apartamento na Ponte Alta"><span class="badge badge--success">Novo</span></div>
+                  <div class="result-card__body">
+                    <p class="result-card__eyebrow"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg>Ponte Alta · Rua São Benedito</p>
+                    <h4 class="was-h3">Apartamento reformado com acesso rápido à Dutra</h4>
+                    <div class="result-card__specs"><span><svg class="icon icon--sm"><use href="#i-bed"/></svg>2 quartos</span><span><svg class="icon icon--sm"><use href="#i-bath"/></svg>1 banheiro</span><span><svg class="icon icon--sm"><use href="#i-ruler"/></svg>68 m²</span><span><svg class="icon icon--sm"><use href="#i-car"/></svg>1 vaga</span></div>
+                    <p class="result-card__note"><svg class="icon icon--sm"><use href="#i-check-circle"/></svg>Condomínio com portaria · pronto para morar</p>
+                  </div>
+                  <div class="result-card__price"><div><strong>R$ 298.000</strong><small>Venda</small></div><button class="btn btn--quiet btn--sm" type="button">Agendar visita</button></div>
+                </article>
+              </div>
+
+              <div class="results-bottom">
+                <span class="meta">Mostrando 1–12 de 128 imóveis</span>
+                <div class="pagination"><button type="button" aria-label="Página anterior"><svg class="icon icon--sm"><use href="#i-chevron-left"/></svg></button><button class="is-active">1</button><button>2</button><button>3</button><button>…</button><button>11</button><button aria-label="Próxima página"><svg class="icon icon--sm"><use href="#i-chevron-right"/></svg></button></div>
+              </div>
+            </section>
+          </div>
+<footer class="site-footer">
+  <div class="site-footer__top">
+    <div>
+      <a class="site-logo" href="#"><strong>ITERLEX</strong><small>Imobiliária</small></a>
+      <p style="font-size:12px;color:var(--deep-muted);margin-top:10px;max-width:34ch;line-height:1.6">Rua Deputado Oliveira Braga, 374<br>Vila Samaha · Ponte Alta<br>Aparecida · SP · 12570-000</p>
+    </div>
+    <div class="site-footer__cols">
+      <div class="site-footer__col"><b>Imóveis</b><a href="#">Comprar</a><a href="#">Alugar</a><a href="#">Lançamentos</a></div>
+      <div class="site-footer__col"><b>Iterlex</b><a href="#">Sobre</a><a href="#">Contato</a><a href="#">Trabalhe conosco</a></div>
+      <div class="site-footer__col"><b>Atendimento</b><a href="tel:+551231057199">(12) 3105-7199</a><span>Seg a sáb · 9h às 18h</span><a href="#">Portal do cliente</a></div>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <span>© 2026 Iterlex Imobiliária · Aparecida, SP · Todos os direitos reservados</span>
+    <span>Política de privacidade · Termos de uso · LGPD</span>
+  </div>
+</footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">01.2</span><p>Estados cobertos: filtros ativos removíveis, ordenação, paginação, resultado vazio (documentado no sistema) e captura de e-mail. Nenhum filtro é aplicado apenas no cliente. A consulta nasce no servidor com escopo da organização.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="b3">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">03 · Detalhe do imóvel</p>
+        <h2 class="board__title" id="b3">Informação suficiente para uma decisão séria.</h2>
+        <p class="board__desc">Galeria, fatos verificáveis, distâncias reais no mapa e uma única ação principal: agendar visita. O formulário alimenta o CRM e respeita o consentimento LGPD.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="2300">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Imóvel</b> · desktop</span><span>1440 × 2300 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen site" style="height:2300px">
+          <div class="site-topline">
+            <span><span class="dot"></span> Aparecida · Vale do Paraíba · desde 1984</span>
+            <span>Atendimento de segunda a sábado · 9h às 18h</span>
+            <span>(12) 3105-7199</span>
+          </div>
+          <header class="site-head" style="height:76px">
+            <a class="site-logo" href="#"><strong>ITERLEX</strong><small>Imobiliária</small></a>
+            <nav class="site-nav" aria-label="Navegação principal"><a href="#" style="color:var(--ink);border-color:var(--brass)">Comprar</a><a href="#">Alugar</a><a href="#">Lançamentos</a><a href="#">Sobre</a><a href="#">Contato</a></nav>
+            <div class="site-head__actions"><a class="site-head__phone" href="tel:+551231057199"><svg class="icon icon--sm"><use href="#i-phone"/></svg>(12) 3105-7199</a><a class="btn btn--quiet btn--sm" href="#"><svg class="icon icon--sm"><use href="#i-user"/></svg>Área do cliente</a></div>
+          </header>
+
+          <section class="detail-gallery" aria-label="Galeria do imóvel">
+            <div class="detail-gallery__main">
+              <img src="assets/img/property-06.jpg" alt="Fachada da casa de vila na Vila Samaha">
+              <span class="badge badge--brass">Exclusividade Iterlex</span>
+              <button class="detail-gallery__count" type="button"><svg class="icon icon--sm"><use href="#i-camera"/></svg>18 fotos</button>
+            </div>
+            <div class="detail-gallery__side">
+              <div><img src="assets/img/detail.jpg" alt="Detalhe da sala com pé-direito alto"></div>
+              <div><img src="assets/img/property-02.jpg" alt="Jardim e área externa da casa"></div>
+            </div>
+          </section>
+
+          <section class="detail-summary">
+            <div class="breadcrumb"><a href="#">Início</a><span class="sep">/</span><a href="#">Comprar</a><span class="sep">/</span><a href="#">Vila Samaha</a><span class="sep">/</span><span>VS-0210</span></div>
+            <div class="detail-summary__row">
+              <div>
+                <h3 class="was-h1">Casa de vila com jardim privativo</h3>
+                <p class="detail-summary__addr"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg>Rua Monte Carmelo, 210 · Vila Samaha · Aparecida</p>
+              </div>
+              <div>
+                <div class="detail-summary__price"><strong>R$ 780.000</strong><span>Venda · R$ 2.437/m²</span></div>
+                <div class="detail-summary__actions">
+                  <button class="btn btn--quiet btn--sm" type="button"><svg class="icon icon--sm"><use href="#i-heart"/></svg>Salvar</button>
+                  <button class="btn btn--quiet btn--sm" type="button"><svg class="icon icon--sm"><use href="#i-send"/></svg>Compartilhar</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="detail-body">
+            <div>
+              <nav class="detail-tabs" aria-label="Seções do imóvel">
+                <button class="is-active" type="button">Sobre o imóvel</button>
+                <button type="button">Características</button>
+                <button type="button">Localização</button>
+                <button type="button">Documentos</button>
+              </nav>
+              <section class="detail-section">
+                <div class="spec-grid">
+                  <div class="spec-item"><svg class="icon"><use href="#i-bed"/></svg><strong>4</strong><span>Quartos</span></div>
+                  <div class="spec-item"><svg class="icon"><use href="#i-bath"/></svg><strong>3</strong><span>Banheiros</span></div>
+                  <div class="spec-item"><svg class="icon"><use href="#i-ruler"/></svg><strong>320 m²</strong><span>Área útil</span></div>
+                  <div class="spec-item"><svg class="icon"><use href="#i-car"/></svg><strong>3</strong><span>Vagas</span></div>
+                </div>
+              </section>
+              <section class="detail-section">
+                <h4 class="was-h2">Uma casa de vila a 190 metros da Basílica Histórica.</h4>
+                <p>Casa de 320 m² em rua sem saída na Vila Samaha, com jardim privativo, churrasqueira e três vagas. A planta preserva a sala em dois ambientes, a cozinha ampla e a circulação independente para os quartos.</p>
+                <p>A reforma de 2023 manteve o piso de madeira da sala e atualizou instalações elétrica e hidráulica. O imóvel está pronto para morar, com matrícula conferida e sem pendências de condomínio. O centro, o Santuário Nacional e a Dutra ficam a poucos minutos.</p>
+              </section>
+              <section class="detail-section">
+                <h4 class="was-h2">O que este imóvel oferece</h4>
+                <ul class="feature-list">
+                  <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Jardim privativo com churrasqueira</li>
+                  <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Rua sem saída, pouco tráfego</li>
+                  <li><svg class="icon icon--sm"><use href="#i-check"/></svg>3 vagas, sendo 2 cobertas</li>
+                  <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Reforma concluída em 2023</li>
+                  <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Documentação e matrícula verificadas</li>
+                  <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Aceita financiamento bancário</li>
+                </ul>
+              </section>
+              <section class="detail-section" style="border-bottom:0">
+                <div class="detail-section__head">
+                  <h4 class="was-h2">Localização</h4>
+                  <a class="detail-section__maplink" href="https://www.openstreetmap.org/?mlat=-22.8460779&amp;mlon=-45.2302254#map=17/-22.84608/-45.23023" target="_blank" rel="noopener">Abrir no mapa <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></a>
+                </div>
+                <p>Na Vila Samaha, entre a Basílica Histórica e o Santuário Nacional. A 190 metros da Basílica, 720 metros do Santuário, 850 metros do Morro do Cruzeiro e 3,1 km da Rodovia Dutra.</p>
+                <div class="detail-map">
+                  <iframe title="Mapa do imóvel na Rua Monte Carmelo, 210, Vila Samaha, Aparecida" src="https://www.openstreetmap.org/export/embed.html?bbox=-45.2370%2C-22.8509%2C-45.2235%2C-22.8413&amp;layer=mapnik&amp;marker=-22.8460779%2C-45.2302254"></iframe>
+                  <div class="detail-map__stamp">
+                    <span class="dot"></span>
+                    <div><b>Rua Monte Carmelo, 210</b><span>Vila Samaha · Aparecida, SP</span></div>
+                  </div>
+                </div>
+                <div class="detail-distances">
+                  <div class="detail-distance"><span>Basílica Histórica</span><b>190 m</b><small>a pé</small></div>
+                  <div class="detail-distance"><span>Santuário Nacional</span><b>720 m</b><small>a pé</small></div>
+                  <div class="detail-distance"><span>Morro do Cruzeiro</span><b>850 m</b><small>a pé</small></div>
+                  <div class="detail-distance"><span>Rodovia Dutra</span><b>3,1 km</b><small>de carro</small></div>
+                </div>
+                <p class="detail-map__note">Distâncias em linha reta a partir do imóvel. Mapa © OpenStreetMap.</p>
+              </section>
+            </div>
+
+            <aside class="contact-card" aria-label="Falar com a Iterlex">
+              <div class="contact-card__agent">
+                <span class="avatar avatar--lg">MC</span>
+                <div><strong>Marina Costa</strong><span>Gestora de carteira · unidade Aparecida</span></div>
+              </div>
+              <h5 class="was-h3">Agende uma visita</h5>
+              <p>Escolha um horário e receba a confirmação por WhatsApp. Sem compromisso.</p>
+              <form class="contact-form">
+                <input class="input" placeholder="Seu nome" aria-label="Seu nome">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input class="input" placeholder="E-mail" aria-label="E-mail"><input class="input" placeholder="WhatsApp" aria-label="WhatsApp"></div>
+                <div style="display:grid;grid-template-columns:1fr auto;gap:8px"><input class="input" placeholder="Data preferida" aria-label="Data preferida"><select class="select" aria-label="Período" style="height:36px;font-size:12px"><option>Manhã</option><option>Tarde</option></select></div>
+                <textarea class="textarea" placeholder="Alguma pergunta sobre o imóvel?" aria-label="Mensagem"></textarea>
+                <label class="consent"><span class="checkbox"></span><span>Autorizo a Iterlex a entrar em contato sobre este imóvel e li a política de privacidade.</span></label>
+                <button class="btn btn--primary btn--block" type="button">Solicitar visita <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></button>
+              </form>
+              <div class="contact-card__phone"><svg class="icon icon--sm"><use href="#i-phone"/></svg>ou ligue (12) 3105-7199</div>
+              <div class="verified"><svg class="icon"><use href="#i-shield"/></svg><span>Documentação do imóvel e matrícula verificadas pela Iterlex. Código VS-0210.</span></div>
+            </aside>
+          </div>
+
+          <footer class="site-footer">
+  <div class="site-footer__top">
+    <div>
+      <a class="site-logo" href="#"><strong>ITERLEX</strong><small>Imobiliária</small></a>
+      <p style="font-size:12px;color:var(--deep-muted);margin-top:10px;max-width:34ch;line-height:1.6">Rua Deputado Oliveira Braga, 374<br>Vila Samaha · Ponte Alta<br>Aparecida · SP · 12570-000</p>
+    </div>
+    <div class="site-footer__cols">
+      <div class="site-footer__col"><b>Imóveis</b><a href="#">Comprar</a><a href="#">Alugar</a><a href="#">Lançamentos</a></div>
+      <div class="site-footer__col"><b>Iterlex</b><a href="#">Sobre</a><a href="#">Contato</a><a href="#">Trabalhe conosco</a></div>
+      <div class="site-footer__col"><b>Atendimento</b><a href="tel:+551231057199">(12) 3105-7199</a><span>Seg a sáb · 9h às 18h</span><a href="#">Portal do cliente</a></div>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <span>© 2026 Iterlex Imobiliária · Aparecida, SP · Todos os direitos reservados</span>
+    <span>Política de privacidade · Termos de uso · LGPD</span>
+  </div>
+</footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">01.3</span><p>O CTA de visita cria uma oportunidade no CRM, ligada ao imóvel e à origem do site. O consentimento é registrado com data, versão do texto e finalidade. O mapa declara distâncias reais, não uma ilustração genérica.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="b4">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">04 · Mobile</p>
+        <h2 class="board__title" id="b4">A mesma curadoria, com o polegar no comando.</h2>
+        <p class="board__desc">Três telas de referência: entrada, imóvel e busca em Aparecida. O site é responsivo por desenho; o PWA da frente 05 aprofunda a experiência instalada.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <div class="frames frames--phones">
+      <figure class="frame frame--phone" data-frame-w="390" data-frame-h="844">
+        <div class="frame__bar"><span><span class="frame__dot"></span><b>Home</b> · mobile</span><span>390 × 844</span></div>
+        <div class="frame__viewport">
+          <div class="screen screen--phone m-site">
+            <header class="m-site__head">
+              <button class="m-site__icon" aria-label="Menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+              <span class="m-site__logo">ITERLEX</span>
+              <button class="m-site__icon" aria-label="Favoritos"><svg class="icon"><use href="#i-heart"/></svg></button>
+            </header>
+            <div class="m-hero">
+              <img src="assets/img/property-02.jpg" alt="Casa com jardim em Aparecida">
+              <div class="m-hero__copy">
+                <p class="eyebrow">Aparecida · Vale do Paraíba</p>
+                <h3 class="was-h1">A casa certa começa por quem conhece o lugar.</h3>
+                <p>Curadoria, locação e administração em um só lugar.</p>
+              </div>
+            </div>
+            <div class="m-search">
+              <div class="m-search__tabs"><b>Comprar</b><span>Alugar</span><span>Lançamentos</span></div>
+              <div class="m-search__field"><svg class="icon icon--sm"><use href="#i-search"/></svg>Bairro, endereço ou código</div>
+            </div>
+            <div class="m-list">
+              <div class="m-list__head"><h4 class="was-h2">Selecionados</h4><a href="#">Ver todos</a></div>
+              <article class="m-card">
+                <img src="assets/img/property-06.jpg" alt="Casa de vila com jardim">
+                <div><p class="m-card__loc">Vila Samaha</p><h5 class="was-h3">Casa de vila com jardim privativo</h5><p class="m-card__price">R$ 780.000</p><p class="m-card__specs">4 quartos · 320 m² · 3 vagas</p></div>
+              </article>
+              <article class="m-card">
+                <img src="assets/img/property-03.jpg" alt="Casa com quintal e varanda">
+                <div><p class="m-card__loc">Santa Rita</p><h5 class="was-h3">Casa com quintal e varanda</h5><p class="m-card__price">R$ 2.950 <span style="font-size:9px;color:var(--ink-3)">/mês</span></p><p class="m-card__specs">3 quartos · 132 m² · 2 vagas</p></div>
+              </article>
+              <article class="m-card" style="border-bottom:0">
+                <img src="assets/img/property-01.jpg" alt="Apartamento na Vila Samaha">
+                <div><p class="m-card__loc">Vila Samaha</p><h5 class="was-h3">Apartamento com vista para a basílica</h5><p class="m-card__price">R$ 465.000</p><p class="m-card__specs">3 quartos · 96 m² · 2 vagas</p></div>
+              </article>
+            </div>
+            <nav class="m-tabbar" aria-label="Navegação móvel">
+              <span class="m-tab is-active"><svg class="icon"><use href="#i-home"/></svg>Início</span>
+              <span class="m-tab"><svg class="icon"><use href="#i-search"/></svg>Buscar</span>
+              <span class="m-tab"><svg class="icon"><use href="#i-heart"/></svg>Favoritos</span>
+              <span class="m-tab"><svg class="icon"><use href="#i-user"/></svg>Conta</span>
+            </nav>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="frame frame--phone" data-frame-w="390" data-frame-h="844">
+        <div class="frame__bar"><span><span class="frame__dot"></span><b>Imóvel</b> · mobile</span><span>390 × 844</span></div>
+        <div class="frame__viewport">
+          <div class="screen screen--phone m-site">
+            <div class="m-detail__hero">
+              <img src="assets/img/property-06.jpg" alt="Fachada da casa de vila">
+              <div class="m-detail__nav">
+                <span class="round"><svg class="icon"><use href="#i-arrow-left"/></svg></span>
+                <span class="round"><svg class="icon"><use href="#i-heart"/></svg></span>
+              </div>
+            </div>
+            <div class="m-detail__body">
+              <div style="display:flex;gap:6px;align-items:center"><span class="badge badge--brass">Exclusividade</span><span class="badge badge--neutral">VS-0210</span></div>
+              <h3 class="was-h1">Casa de vila com jardim privativo</h3>
+              <p class="m-detail__addr"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg>Rua Monte Carmelo, 210 · Vila Samaha</p>
+              <p class="m-detail__price">R$ 780.000<span>Venda · R$ 2.437/m²</span></p>
+              <div class="m-specs">
+                <div><svg class="icon icon--sm"><use href="#i-bed"/></svg><b>4</b>quartos</div>
+                <div><svg class="icon icon--sm"><use href="#i-bath"/></svg><b>3</b>banheiros</div>
+                <div><svg class="icon icon--sm"><use href="#i-ruler"/></svg><b>320</b>m² úteis</div>
+                <div><svg class="icon icon--sm"><use href="#i-car"/></svg><b>3</b>vagas</div>
+              </div>
+              <p style="font-size:12px;line-height:1.55;color:var(--ink-2);margin-top:14px">Rua sem saída na Vila Samaha, a 190 m da Basílica Histórica. Jardim, churrasqueira e documentação verificada.</p>
+              <div class="m-agent"><span class="avatar">MC</span><div><strong>Marina Costa</strong><span>Gestora de carteira · responde em ~5 min</span></div></div>
+            </div>
+            <div class="m-fixed-cta"><button class="btn btn--quiet" type="button" aria-label="Ligar"><svg class="icon"><use href="#i-phone"/></svg></button><button class="btn btn--primary grow" type="button">Agendar visita <svg class="icon icon--sm"><use href="#i-calendar"/></svg></button></div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="frame frame--phone" data-frame-w="390" data-frame-h="844">
+        <div class="frame__bar"><span><span class="frame__dot"></span><b>Busca</b> · mobile</span><span>390 × 844</span></div>
+        <div class="frame__viewport">
+          <div class="screen screen--phone m-site"><h3 class="sr-only">Busca · mobile390 × 844</h3>
+            <header class="m-site__head" style="justify-content:flex-start;gap:12px">
+              <span class="m-site__icon"><svg class="icon"><use href="#i-arrow-left"/></svg></span>
+              <span style="font-size:13px;font-weight:600">Comprar em Aparecida</span>
+            </header>
+            <div style="padding:14px 18px 0">
+              <div class="search" style="height:38px"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Vila Samaha, Ponte Alta…" aria-label="Buscar por bairro"></div>
+              <div style="display:flex;gap:6px;overflow:hidden;margin-top:10px">
+                <span class="badge badge--success">Apartamento</span><span class="badge badge--neutral">3+ quartos</span><span class="badge badge--outline">Até R$ 550 mil</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-bottom:9px;border-bottom:1px solid var(--line-strong)"><span style="font-size:11px;color:var(--ink-3)">128 imóveis</span><span style="font-size:11px;font-weight:600">Relevância</span></div>
+            </div>
+            <div style="padding:0 18px">
+              <article style="padding:14px 0;border-bottom:1px solid var(--line)">
+                <img src="assets/img/property-01.jpg" alt="Apartamento na Vila Samaha" style="width:100%;height:150px;object-fit:cover">
+                <p style="font-size:11px;color:var(--ink-3);margin-top:9px;display:flex;align-items:center;gap:5px"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg>Vila Samaha · Rua Barão do Rio Branco</p>
+                <h4 class="was-h3" style="font-family:var(--font-display);font-size:18px;font-weight:420;margin-top:2px">Apartamento com vista para a basílica</h4>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span style="font-size:12px;font-weight:600">R$ 465.000</span><span style="font-size:9px;color:var(--ink-3)">3 q · 96 m² · 2 vagas</span></div>
+              </article>
+              <article style="padding:14px 0;border-bottom:1px solid var(--line)">
+                <img src="assets/img/property-03.jpg" alt="Casa em Santa Rita" style="width:100%;height:120px;object-fit:cover">
+                <p style="font-size:11px;color:var(--ink-3);margin-top:9px;display:flex;align-items:center;gap:5px"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg>Santa Rita · Avenida Getúlio Vargas</p>
+                <h4 class="was-h3" style="font-family:var(--font-display);font-size:18px;font-weight:420;margin-top:2px">Casa com quintal e varanda</h4>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span style="font-size:12px;font-weight:600">R$ 545.000</span><span style="font-size:9px;color:var(--ink-3)">3 q · 132 m² · 2 vagas</span></div>
+              </article>
+            </div>
+            <div class="m-fixed-cta"><button class="btn btn--primary btn--block" type="button"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg>Ver os 128 no mapa</button></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+    <div class="notes">
+      <div class="note"><span class="note__mark">01</span><div><h3>Cadastro único</h3><p>Publicar, editar e despublicar no site altera o mesmo registro usado pela gestão. Não existe “imóvel do site”.</p></div></div>
+      <div class="note"><span class="note__mark">02</span><div><h3>Captação com contexto</h3><p>Formulários registram imóvel, origem, filtros e consentimento. O corretor recebe o lead com o histórico, não só um telefone.</p></div></div>
+      <div class="note"><span class="note__mark">03</span><div><h3>Performance e SEO</h3><p>Páginas renderizadas no servidor, URLs canônicas, dados estruturados de imóvel e imagens responsivas. Acessibilidade AA como padrão.</p></div></div>
+    </div>
+  </section>
+
+<section class="board" aria-labelledby="b5">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">05 · Alugar</p>
+        <h2 class="board__title" id="b5">Alugar é escolher onde a rotina vai acontecer.</h2>
+        <p class="board__desc">Mesma estrutura do catálogo de venda, com filtros e linguagem de locação. O valor mensal aparece com garantia e IPTU declarados, sem surpresa na assinatura.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="1710">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Alugar</b> · desktop</span><span>1440 × 1710 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen site" style="height:1710px">
+<div class="site-topline">
+  <span><span class="dot"></span> Aparecida · Vale do Paraíba</span>
+  <span>Atendimento de segunda a sábado · 9h às 18h</span>
+  <span>(12) 3105-7199</span>
+</div>
+<header class="site-head">
+  <a class="site-logo" href="#"><strong>ITERLEX</strong><small>Imobiliária</small></a>
+  <nav class="site-nav" aria-label="Navegação principal">
+    <a href="#">Comprar</a>
+    <a href="#">Alugar</a>
+    <a href="#">Lançamentos</a>
+    <a href="#">Sobre</a>
+    <a href="#">Contato</a>
+  </nav>
+  <div class="site-head__actions">
+    <a class="site-head__phone" href="tel:+551231057199"><svg class="icon icon--sm"><use href="#i-phone"/></svg>(12) 3105-7199</a>
+    <a class="btn btn--quiet btn--sm" href="#"><svg class="icon icon--sm"><use href="#i-user"/></svg>Área do cliente</a>
+  </div>
+</header>
+          <section class="listing-head">
+            <div class="breadcrumb">Início <span class="sep">/</span> <b>Alugar</b></div>
+            <div class="listing-head__row">
+              <div>
+                <p class="eyebrow eyebrow--accent">Locação residencial</p>
+                <h3 class="was-h1">Para alugar em Aparecida.</h3>
+                <p class="listing-head__count">38 imóveis disponíveis · 12 aceitam pet · atualizado hoje às 09h</p>
+              </div>
+              <div class="listing-head__search">
+                <div class="site-search__input" style="border:1px solid var(--line-strong);background:var(--surface);height:38px;padding:0 12px;width:100%"><svg class="icon icon--sm"><use href="#i-search"/></svg><input placeholder="Bairro ou código do imóvel" aria-label="Buscar imóvel para alugar"></div>
+              </div>
+            </div>
+          </section>
+
+          <div class="listing-body">
+            <aside class="filters" aria-label="Filtros de locação">
+              <div class="filter-block">
+                <div class="filter-block__head"><h4 class="was-h3">Aluguel mensal</h4></div>
+                <div class="filter-list">
+                  <label class="filter-opt"><span class="checkbox"></span>Até R$ 1.500 <span class="count">9</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>R$ 1.500 a 2.500 <span class="count">17</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>R$ 2.500 a 3.500 <span class="count">8</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>Acima de R$ 3.500 <span class="count">4</span></label>
+                </div>
+              </div>
+              <div class="filter-block">
+                <div class="filter-block__head"><h4 class="was-h3">Bairro</h4><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></div>
+                <div class="filter-list">
+                  <label class="filter-opt"><span class="checkbox"></span>Vila Samaha <span class="count">11</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>Ponte Alta <span class="count">8</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>Santa Rita <span class="count">6</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>Vila Mariana <span class="count">5</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>Centro <span class="count">5</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>Itaguaçu <span class="count">3</span></label>
+                </div>
+              </div>
+              <div class="filter-block">
+                <div class="filter-block__head"><h4 class="was-h3">Quartos</h4></div>
+                <div class="filter-list" style="grid-template-columns:repeat(4,1fr);gap:6px">
+                  <span class="active-chip" style="justify-content:center">1</span><span class="active-chip" style="justify-content:center">2</span><span class="active-chip" style="justify-content:center">3</span><span class="active-chip" style="justify-content:center">4+</span>
+                </div>
+              </div>
+              <div class="filter-block">
+                <div class="filter-block__head"><h4 class="was-h3">Garantia</h4></div>
+                <div class="filter-list">
+                  <label class="filter-opt"><span class="checkbox"></span>Seguro-fiança <span class="count">21</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>Título de capitalização <span class="count">9</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>Fiador <span class="count">6</span></label>
+                  <label class="filter-opt"><span class="checkbox"></span>Sem garantia <span class="count">2</span></label>
+                </div>
+              </div>
+              <div class="filter-cta">
+                <h5 class="was-h4">Não sabe por onde começar?</h5>
+                <p>Conte como é a sua rotina. A gente monta uma lista curta com o que faz sentido.</p>
+                <button class="btn btn--primary btn--sm" type="button" style="width:100%">Falar com a Iterlex</button>
+              </div>
+              <button class="filters__clear" type="button" style="margin-top:16px">Limpar filtros</button>
+            </aside>
+
+            <div>
+              <div class="results-toolbar">
+                <div class="active-chips"><span class="active-chip">Alugar <button aria-label="Remover filtro">×</button></span><span class="active-chip">Até R$ 3.500 <button aria-label="Remover filtro">×</button></span><span style="font-size:var(--text-xs);color:var(--ink-3);margin-left:6px">38 resultados</span></div>
+                <label class="sort">Ordenar por <select><option>Mais recentes</option><option>Menor aluguel</option><option>Maior área</option></select></label>
+              </div>
+
+              <div class="result-list">
+                <article class="result-card">
+                  <div class="result-card__media"><img src="assets/img/property-01.jpg" alt="Sala do apartamento AL-1420 na Vila Samaha" width="440" height="300"><span class="badge badge--success">Novo</span></div>
+                  <div class="result-card__body">
+                    <p class="result-card__eyebrow"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg>Vila Samaha · Aparecida</p>
+                    <h4 class="was-h3">Apartamento com vista para a basílica</h4>
+                    <div class="result-card__specs"><span><svg class="icon icon--sm"><use href="#i-bed"/></svg>2 quartos</span><span><svg class="icon icon--sm"><use href="#i-ruler"/></svg>84 m²</span><span><svg class="icon icon--sm"><use href="#i-car"/></svg>1 vaga</span><span><svg class="icon icon--sm"><use href="#i-shield"/></svg>Seguro-fiança</span></div>
+                    <p class="result-card__note"><svg class="icon icon--sm"><use href="#i-info"/></svg>Condomínio R$ 320 · IPTU R$ 98/mês · pronto para morar</p>
+                  </div>
+                  <div class="result-card__price"><div><strong>R$ 2.400</strong><small>por mês</small></div><button class="btn btn--quiet" type="button">Agendar visita</button></div>
+                </article>
+                <article class="result-card">
+                  <div class="result-card__media"><img src="assets/img/property-03.jpg" alt="Sala da casa SR-0871 em Santa Rita" width="440" height="300"><span class="badge badge--warning">Pet friendly</span></div>
+                  <div class="result-card__body">
+                    <p class="result-card__eyebrow"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg>Santa Rita · Aparecida</p>
+                    <h4 class="was-h3">Casa com quintal, varanda e churrasqueira</h4>
+                    <div class="result-card__specs"><span><svg class="icon icon--sm"><use href="#i-bed"/></svg>3 quartos</span><span><svg class="icon icon--sm"><use href="#i-ruler"/></svg>132 m²</span><span><svg class="icon icon--sm"><use href="#i-car"/></svg>2 vagas</span><span><svg class="icon icon--sm"><use href="#i-shield"/></svg>Fiador</span></div>
+                    <p class="result-card__note"><svg class="icon icon--sm"><use href="#i-info"/></svg>IPTU R$ 142/mês · aceita pet de pequeno porte</p>
+                  </div>
+                  <div class="result-card__price"><div><strong>R$ 2.950</strong><small>por mês</small></div><button class="btn btn--quiet" type="button">Agendar visita</button></div>
+                </article>
+                <article class="result-card">
+                  <div class="result-card__media"><img src="assets/img/property-04.jpg" alt="Cozinha de apartamento na Ponte Alta" width="440" height="300"></div>
+                  <div class="result-card__body">
+                    <p class="result-card__eyebrow"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg>Ponte Alta · Aparecida</p>
+                    <h4 class="was-h3">Apartamento reformado perto da Dutra</h4>
+                    <div class="result-card__specs"><span><svg class="icon icon--sm"><use href="#i-bed"/></svg>2 quartos</span><span><svg class="icon icon--sm"><use href="#i-ruler"/></svg>68 m²</span><span><svg class="icon icon--sm"><use href="#i-car"/></svg>1 vaga</span><span><svg class="icon icon--sm"><use href="#i-shield"/></svg>Título</span></div>
+                    <p class="result-card__note"><svg class="icon icon--sm"><use href="#i-info"/></svg>Condomínio R$ 210 · IPTU R$ 74/mês · acesso rápido à Dutra</p>
+                  </div>
+                  <div class="result-card__price"><div><strong>R$ 1.850</strong><small>por mês</small></div><button class="btn btn--quiet" type="button">Agendar visita</button></div>
+                </article>
+                <article class="result-card">
+                  <div class="result-card__media"><img src="assets/img/property-05.jpg" alt="Fachada de casa em Itaguaçu" width="440" height="300"><span class="badge badge--neutral">Exclusividade</span></div>
+                  <div class="result-card__body">
+                    <p class="result-card__eyebrow"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg>Itaguaçu · Aparecida</p>
+                    <h4 class="was-h3">Casa térrea com pátio e árvore antiga</h4>
+                    <div class="result-card__specs"><span><svg class="icon icon--sm"><use href="#i-bed"/></svg>3 quartos</span><span><svg class="icon icon--sm"><use href="#i-ruler"/></svg>110 m²</span><span><svg class="icon icon--sm"><use href="#i-car"/></svg>2 vagas</span><span><svg class="icon icon--sm"><use href="#i-shield"/></svg>Seguro-fiança</span></div>
+                    <p class="result-card__note"><svg class="icon icon--sm"><use href="#i-info"/></svg>IPTU R$ 118/mês · a 2,9 km do Porto Itaguaçu</p>
+                  </div>
+                  <div class="result-card__price"><div><strong>R$ 2.200</strong><small>por mês</small></div><button class="btn btn--quiet" type="button">Agendar visita</button></div>
+                </article>
+                <article class="result-card">
+                  <div class="result-card__media"><img src="assets/img/property-02.jpg" alt="Área externa de casa na Vila Mariana" width="440" height="300"></div>
+                  <div class="result-card__body">
+                    <p class="result-card__eyebrow"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg>Vila Mariana · Aparecida</p>
+                    <h4 class="was-h3">Sobrado com varanda e vista para o vale</h4>
+                    <div class="result-card__specs"><span><svg class="icon icon--sm"><use href="#i-bed"/></svg>3 quartos</span><span><svg class="icon icon--sm"><use href="#i-ruler"/></svg>148 m²</span><span><svg class="icon icon--sm"><use href="#i-car"/></svg>2 vagas</span><span><svg class="icon icon--sm"><use href="#i-shield"/></svg>Fiador</span></div>
+                    <p class="result-card__note"><svg class="icon icon--sm"><use href="#i-info"/></svg>IPTU R$ 156/mês · rua sem saída · disponível em novembro</p>
+                  </div>
+                  <div class="result-card__price"><div><strong>R$ 3.200</strong><small>por mês</small></div><button class="btn btn--quiet" type="button">Agendar visita</button></div>
+                </article>
+              </div>
+
+              <div class="results-bottom">
+                <span style="font-size:var(--text-xs);color:var(--ink-3)">Mostrando 5 de 38 imóveis</span>
+                <div class="pagination"><button class="is-active">1</button><button>2</button><button>3</button><button>4</button><button aria-label="Próxima página"><svg class="icon icon--sm"><use href="#i-chevron-right"/></svg></button></div>
+              </div>
+            </div>
+          </div>
+<footer class="site-footer">
+  <div class="site-footer__top">
+    <div>
+      <a class="site-logo" href="#"><strong>ITERLEX</strong><small>Imobiliária</small></a>
+      <p style="font-size:12px;color:var(--deep-muted);margin-top:10px;max-width:34ch;line-height:1.6">Rua Deputado Oliveira Braga, 374<br>Vila Samaha · Ponte Alta<br>Aparecida · SP · 12570-000</p>
+    </div>
+    <div class="site-footer__cols">
+      <div class="site-footer__col"><b>Imóveis</b><a href="#">Comprar</a><a href="#">Alugar</a><a href="#">Lançamentos</a></div>
+      <div class="site-footer__col"><b>Iterlex</b><a href="#">Sobre</a><a href="#">Contato</a><a href="#">Trabalhe conosco</a></div>
+      <div class="site-footer__col"><b>Atendimento</b><a href="tel:+551231057199">(12) 3105-7199</a><span>Seg a sáb · 9h às 18h</span><a href="#">Portal do cliente</a></div>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <span>© 2026 Iterlex Imobiliária · Aparecida, SP · Todos os direitos reservados</span>
+    <span>Política de privacidade · Termos de uso · LGPD</span>
+  </div>
+</footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">01.5</span><p>Locação usa o mesmo catálogo, com filtros próprios. O card declara condomínio, IPTU e garantia antes da visita, para que o valor mensal não mude na proposta.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="b6">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">06 · Lançamentos</p>
+        <h2 class="board__title" id="b6">O que ainda está no papel também tem endereço.</h2>
+        <p class="board__desc">Data de entrega, número de unidades, metragem e preço de saída declarados. O stand de vendas vira uma oportunidade no CRM, com origem e consentimento.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="1780">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Lançamentos</b> · desktop</span><span>1440 × 1780 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen site" style="height:1780px">
+<div class="site-topline">
+  <span><span class="dot"></span> Aparecida · Vale do Paraíba</span>
+  <span>Atendimento de segunda a sábado · 9h às 18h</span>
+  <span>(12) 3105-7199</span>
+</div>
+<header class="site-head">
+  <a class="site-logo" href="#"><strong>ITERLEX</strong><small>Imobiliária</small></a>
+  <nav class="site-nav" aria-label="Navegação principal">
+    <a href="#">Comprar</a>
+    <a href="#">Alugar</a>
+    <a href="#">Lançamentos</a>
+    <a href="#">Sobre</a>
+    <a href="#">Contato</a>
+  </nav>
+  <div class="site-head__actions">
+    <a class="site-head__phone" href="tel:+551231057199"><svg class="icon icon--sm"><use href="#i-phone"/></svg>(12) 3105-7199</a>
+    <a class="btn btn--quiet btn--sm" href="#"><svg class="icon icon--sm"><use href="#i-user"/></svg>Área do cliente</a>
+  </div>
+</header>
+          <section class="listing-head">
+            <div class="breadcrumb">Início <span class="sep">/</span> <b>Lançamentos</b></div>
+            <div class="listing-head__row">
+              <div>
+                <p class="eyebrow eyebrow--accent">Pré-lançamento e obras</p>
+                <h3 class="was-h1">O que está por vir, com data e endereço.</h3>
+                <p class="listing-head__count">4 empreendimentos em Aparecida · 2 com entrega em 2027 · plantas disponíveis</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="launch-section">
+            <div class="launch-grid">
+              <article class="launch-card launch-card--wide">
+                <div class="launch-card__media">
+                  <img src="assets/img/property-02.jpg" alt="Fachada do empreendimento Vila Samaha Residence" width="900" height="620">
+                  <span class="badge badge--on-dark">Em obras · 62%</span>
+                </div>
+                <div class="launch-card__body">
+                  <p class="eyebrow">Vila Samaha · Rua Monte Carmelo</p>
+                  <h4 class="was-h2">Vila Samaha Residence</h4>
+                  <p class="launch-card__desc">Apartamentos de 68 a 112 m², varanda, bicicletário e salão de festas. A 420 metros da Basílica Histórica.</p>
+                  <div class="launch-specs">
+                    <div><span>Entrega</span><b>Março de 2027</b></div>
+                    <div><span>Unidades</span><b>48</b></div>
+                    <div><span>Metragem</span><b>68 a 112 m²</b></div>
+                    <div><span>Condomínio</span><b>A partir de R$ 420 mil</b></div>
+                  </div>
+                  <div class="launch-progress"><span style="width:62%"></span></div>
+                  <div class="launch-card__foot"><span>Estrutura concluída · acabamento em andamento</span><button class="btn btn--primary btn--sm" type="button">Receber tabela <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></button></div>
+                </div>
+              </article>
+
+              <article class="launch-card">
+                <div class="launch-card__media">
+                  <img src="assets/img/property-04.jpg" alt="Área de lazer do Residencial Ponte Alta" width="700" height="520">
+                  <span class="badge badge--on-dark">Pré-lançamento</span>
+                </div>
+                <div class="launch-card__body">
+                  <p class="eyebrow">Ponte Alta · Rua São Benedito</p>
+                  <h4 class="was-h2">Residencial Ponte Alta</h4>
+                  <p class="launch-card__desc">Casas geminadas de 96 m² com quintal privativo, em rua tranquila a 3 km da Dutra.</p>
+                  <div class="launch-specs" style="grid-template-columns:repeat(2,1fr)">
+                    <div><span>Entrega</span><b>Agosto de 2027</b></div>
+                    <div><span>Unidades</span><b>24</b></div>
+                    <div><span>Metragem</span><b>96 m²</b></div>
+                    <div><span>Condomínio</span><b>A partir de R$ 380 mil</b></div>
+                  </div>
+                  <div class="launch-progress"><span style="width:18%"></span></div>
+                  <div class="launch-card__foot"><span>Terreamento aprovado · obras em novembro</span><button class="btn btn--quiet btn--sm" type="button">Receber tabela</button></div>
+                </div>
+              </article>
+
+              <article class="launch-card">
+                <div class="launch-card__media">
+                  <img src="assets/img/property-06.jpg" alt="Fachada do Edifício Itaguaçu" width="700" height="520">
+                  <span class="badge badge--on-dark">Pré-lançamento</span>
+                </div>
+                <div class="launch-card__body">
+                  <p class="eyebrow">Itaguaçu · Avenida Getúlio Vargas</p>
+                  <h4 class="was-h2">Edifício Itaguaçu</h4>
+                  <p class="launch-card__desc">Apartamentos de 54 a 74 m², térreo comercial e acesso direto ao eixo do santuário.</p>
+                  <div class="launch-specs" style="grid-template-columns:repeat(2,1fr)">
+                    <div><span>Entrega</span><b>Novembro de 2027</b></div>
+                    <div><span>Unidades</span><b>32</b></div>
+                    <div><span>Metragem</span><b>54 a 74 m²</b></div>
+                    <div><span>Condomínio</span><b>A partir de R$ 310 mil</b></div>
+                  </div>
+                  <div class="launch-progress"><span style="width:9%"></span></div>
+                  <div class="launch-card__foot"><span>Estudo de viabilidade concluído</span><button class="btn btn--quiet btn--sm" type="button">Receber tabela</button></div>
+                </div>
+              </article>
+            </div>
+
+            <div class="launch-band">
+              <div>
+                <p class="eyebrow eyebrow--on-dark">Por que comprar na planta com a Iterlex</p>
+                <h4 class="was-h2">Antes do concreto, o documento.</h4>
+              </div>
+              <div class="launch-band__cols">
+                <div><span>01</span><b>Matrícula verificada</b><p>Cada unidade tem matrícula e quadro de áreas conferidos antes de entrar na tabela.</p></div>
+                <div><span>02</span><b>Entrega com marco</b><p>O cronograma aparece com percentual de obra e responsável técnico, não só com a palavra “breve”.</p></div>
+                <div><span>03</span><b>Do stand ao contrato</b><p>A proposta vira oportunidade no CRM e o contrato nasce do mesmo cadastro, sem retipar dado.</p></div>
+              </div>
+            </div>
+
+            <div class="launch-note"><svg class="icon icon--sm"><use href="#i-info"/></svg><p><b>Valores de referência.</b> Preços de saída sujeitos a alteração até a assinatura do contrato. Cada anúncio informa a data da última atualização da tabela.</p></div>
+          </section>
+<footer class="site-footer">
+  <div class="site-footer__top">
+    <div>
+      <a class="site-logo" href="#"><strong>ITERLEX</strong><small>Imobiliária</small></a>
+      <p style="font-size:12px;color:var(--deep-muted);margin-top:10px;max-width:34ch;line-height:1.6">Rua Deputado Oliveira Braga, 374<br>Vila Samaha · Ponte Alta<br>Aparecida · SP · 12570-000</p>
+    </div>
+    <div class="site-footer__cols">
+      <div class="site-footer__col"><b>Imóveis</b><a href="#">Comprar</a><a href="#">Alugar</a><a href="#">Lançamentos</a></div>
+      <div class="site-footer__col"><b>Iterlex</b><a href="#">Sobre</a><a href="#">Contato</a><a href="#">Trabalhe conosco</a></div>
+      <div class="site-footer__col"><b>Atendimento</b><a href="tel:+551231057199">(12) 3105-7199</a><span>Seg a sáb · 9h às 18h</span><a href="#">Portal do cliente</a></div>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <span>© 2026 Iterlex Imobiliária · Aparecida, SP · Todos os direitos reservados</span>
+    <span>Política de privacidade · Termos de uso · LGPD</span>
+  </div>
+</footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">01.6</span><p>Lançamento não é vitrine de render: é compromisso com data, metragem e documento. O percentual de obra e a última atualização da tabela ficam visíveis no card.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="b7">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">07 · Sobre</p>
+        <h2 class="board__title" id="b7">Uma imobiliária de Aparecida, não um escritório de passagem.</h2>
+        <p class="board__desc">Origem, jeito de trabalhar e presença local com dados públicos da cidade. A página não inventa prêmios: explica o método e mostra onde a empresa está.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="1790">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Sobre</b> · desktop</span><span>1440 × 1790 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen site" style="height:1790px">
+<div class="site-topline">
+  <span><span class="dot"></span> Aparecida · Vale do Paraíba</span>
+  <span>Atendimento de segunda a sábado · 9h às 18h</span>
+  <span>(12) 3105-7199</span>
+</div>
+<header class="site-head">
+  <a class="site-logo" href="#"><strong>ITERLEX</strong><small>Imobiliária</small></a>
+  <nav class="site-nav" aria-label="Navegação principal">
+    <a href="#">Comprar</a>
+    <a href="#">Alugar</a>
+    <a href="#">Lançamentos</a>
+    <a href="#">Sobre</a>
+    <a href="#">Contato</a>
+  </nav>
+  <div class="site-head__actions">
+    <a class="site-head__phone" href="tel:+551231057199"><svg class="icon icon--sm"><use href="#i-phone"/></svg>(12) 3105-7199</a>
+    <a class="btn btn--quiet btn--sm" href="#"><svg class="icon icon--sm"><use href="#i-user"/></svg>Área do cliente</a>
+  </div>
+</header>
+          <section class="about-hero">
+            <div>
+              <div class="breadcrumb">Início <span class="sep">/</span> <b>Sobre</b></div>
+              <p class="eyebrow eyebrow--accent" style="margin-top:20px">A Iterlex</p>
+              <h3 class="was-h1">Conhecer o bairro é parte do contrato.</h3>
+            </div>
+            <div class="about-hero__text">
+              <p class="about-lede">A Iterlex nasceu em Aparecida e trabalha com o que a cidade tem de mais estável: gente que mora, trabalha e recebe visita. O cadastro local é antigo; a operação, todos os dias, começa de novo.</p>
+              <p>A empresa administra locação, intermedeia compra e venda e acompanha o imóvel depois da assinatura. Vistoria com laudo, cobrança conciliada e repasse com comprovante são o mesmo processo visto de três ângulos.</p>
+              <a class="link-arrow" href="#">Falar com a equipe <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+          </section>
+
+          <div class="about-numbers">
+            <div><strong>1984</strong><span>origem do registro local</span></div>
+            <div><strong>128</strong><span>imóveis na carteira</span></div>
+            <div><strong>142</strong><span>contratos administrados</span></div>
+            <div><strong>6</strong><span>bairros de atuação</span></div>
+          </div>
+
+          <section class="about-method">
+            <div class="about-method__head">
+              <p class="eyebrow eyebrow--on-dark">Como trabalhamos</p>
+              <h4 class="was-h2">Três coisas que não terceirizamos.</h4>
+            </div>
+            <div class="about-method__grid">
+              <div><span>01</span><h5 class="was-h3">Cadastro único</h5><p>O imóvel publicado é o mesmo registro que sustenta contrato, cobrança e repasse. Não existe planilha paralela para “resolver depois”.</p></div>
+              <div><span>02</span><h5 class="was-h3">Vistoria com laudo</h5><p>Foto sem hora não é prova. Cada item do checklist tem responsável, data e assinatura de quem entrega e de quem recebe.</p></div>
+              <div><span>03</span><h5 class="was-h3">Repasse com lastro</h5><p>O valor só sai depois de cobrança confirmada e conciliação bancária. O proprietário vê a composição, não só o crédito.</p></div>
+            </div>
+          </section>
+
+          <section class="about-city">
+            <div class="about-city__copy">
+              <p class="eyebrow">Aparecida, em números públicos</p>
+              <h4 class="was-h2">32.569 pessoas.<br>Uma cidade que recebe o país.</h4>
+              <p class="about-city__text">Sede do Santuário Nacional, Aparecida combina uma economia de serviços com bairros residenciais estáveis. O mercado de locação sente o calendário religioso e a rotina de quem mora aqui o ano inteiro.</p>
+              <a class="link-arrow" href="#">Conhecer os bairros atendidos <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
+            </div>
+            <div class="about-city__stats">
+              <div><span>População · Censo 2022</span><b>32.569</b></div>
+              <div><span>Área territorial</span><b>120,89 km²</b></div>
+              <div><span>IDH municipal</span><b>0,755</b></div>
+              <div><span>PIB per capita · 2021</span><b>R$ 28.750</b></div>
+              <div><span>Distância de São Paulo</span><b>180 km</b></div>
+              <div><span>Região imediata</span><b>Guaratinguetá</b></div>
+            </div>
+          </section>
+
+          <section class="about-team">
+            <div class="site-section-head">
+              <div><p class="eyebrow">Quem atende</p><h4 class="was-h2">Gente que conhece o endereço.</h4></div>
+              <a class="link-arrow" href="#">Trabalhe com a gente <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+            <div class="about-team__grid">
+              <div class="about-person"><span class="about-person__initials">MC</span><div><b>Marina Costa</b><span>Gestão de carteira e repasses</span><p>Atende proprietários, acompanha contratos e responde pelo fechamento financeiro.</p></div></div>
+              <div class="about-person"><span class="about-person__initials">CT</span><div><b>Camila Torres</b><span>Locação e atendimento</span><p>Visitas, cadastro e relacionamento com inquilinos. Segunda a sábado, no balcão ou no imóvel.</p></div></div>
+              <div class="about-person"><span class="about-person__initials">RN</span><div><b>Rafael Nogueira</b><span>Financeiro e conciliação</span><p>Cobrança, conciliação bancária e liberação de repasses com as travas do sistema.</p></div></div>
+            </div>
+          </section>
+
+          <section class="site-cta">
+            <div>
+              <p class="eyebrow eyebrow--on-dark">Visite a Iterlex</p>
+              <h4 class="was-h2">O cadastro é digital. O café é na Rua Deputado Oliveira Braga.</h4>
+              <p>Estamos a 190 metros da Basílica Histórica, no coração de Aparecida. Atendimento de segunda a sábado, das 9h às 18h.</p>
+            </div>
+            <div class="site-cta__actions">
+              <button class="btn btn--on-dark" type="button">Como chegar</button>
+              <button class="btn btn--primary" type="button">Falar com a Iterlex <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></button>
+            </div>
+          </section>
+<footer class="site-footer">
+  <div class="site-footer__top">
+    <div>
+      <a class="site-logo" href="#"><strong>ITERLEX</strong><small>Imobiliária</small></a>
+      <p style="font-size:12px;color:var(--deep-muted);margin-top:10px;max-width:34ch;line-height:1.6">Rua Deputado Oliveira Braga, 374<br>Vila Samaha · Ponte Alta<br>Aparecida · SP · 12570-000</p>
+    </div>
+    <div class="site-footer__cols">
+      <div class="site-footer__col"><b>Imóveis</b><a href="#">Comprar</a><a href="#">Alugar</a><a href="#">Lançamentos</a></div>
+      <div class="site-footer__col"><b>Iterlex</b><a href="#">Sobre</a><a href="#">Contato</a><a href="#">Trabalhe conosco</a></div>
+      <div class="site-footer__col"><b>Atendimento</b><a href="tel:+551231057199">(12) 3105-7199</a><span>Seg a sáb · 9h às 18h</span><a href="#">Portal do cliente</a></div>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <span>© 2026 Iterlex Imobiliária · Aparecida, SP · Todos os direitos reservados</span>
+    <span>Política de privacidade · Termos de uso · LGPD</span>
+  </div>
+</footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">01.7</span><p>A página institucional troca prêmio genérico por método verificável e dados públicos da cidade. O endereço real aparece no fecho, não escondido no rodapé.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="b8">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">08 · Contato</p>
+        <h2 class="board__title" id="b8">Falar com a Iterlex é fácil. Ser respondido também.</h2>
+        <p class="board__desc">Formulário com finalidade declarada, telefone real, endereço e mapa. O consentimento é registrado com data e versão do texto, não é uma caixa decorativa.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <figure class="frame" data-frame-w="1440" data-frame-h="1390">
+      <div class="frame__bar"><span><span class="frame__dot"></span><b>Contato</b> · desktop</span><span>1440 × 1390 · conceito</span></div>
+      <div class="frame__viewport">
+        <div class="screen site" style="height:1390px">
+<div class="site-topline">
+  <span><span class="dot"></span> Aparecida · Vale do Paraíba</span>
+  <span>Atendimento de segunda a sábado · 9h às 18h</span>
+  <span>(12) 3105-7199</span>
+</div>
+<header class="site-head">
+  <a class="site-logo" href="#"><strong>ITERLEX</strong><small>Imobiliária</small></a>
+  <nav class="site-nav" aria-label="Navegação principal">
+    <a href="#">Comprar</a>
+    <a href="#">Alugar</a>
+    <a href="#">Lançamentos</a>
+    <a href="#">Sobre</a>
+    <a href="#">Contato</a>
+  </nav>
+  <div class="site-head__actions">
+    <a class="site-head__phone" href="tel:+551231057199"><svg class="icon icon--sm"><use href="#i-phone"/></svg>(12) 3105-7199</a>
+    <a class="btn btn--quiet btn--sm" href="#"><svg class="icon icon--sm"><use href="#i-user"/></svg>Área do cliente</a>
+  </div>
+</header>
+          <section class="contact-hero">
+            <div class="breadcrumb">Início <span class="sep">/</span> <b>Contato</b></div>
+            <p class="eyebrow eyebrow--accent" style="margin-top:20px">Atendimento</p>
+            <h3 class="was-h1">Fale com a Iterlex.</h3>
+            <p class="contact-hero__sub">Compra, locação, administração de imóvel ou uma dúvida sobre contrato. Uma mensagem chega à equipe certa, com o contexto que você já deu.</p>
+          </section>
+
+          <div class="contact-layout">
+            <section class="contact-form-card" aria-labelledby="form-title">
+              <div class="contact-form-card__head">
+                <div><h4 class="was-h2" id="form-title">Conte o que você precisa.</h4><p>Campos com asterisco são obrigatórios. Respondemos em até um dia útil.</p></div>
+                <span class="badge badge--neutral">Seg a sáb · 9h às 18h</span>
+              </div>
+              <form class="contact-form contact-form--page">
+                <div class="contact-row">
+                  <div><label for="nome">Nome completo *</label><input class="input" id="nome" placeholder="Como podemos chamar você"></div>
+                  <div><label for="fone">Telefone *</label><input class="input" id="fone" placeholder="(12) 99999-9999"></div>
+                </div>
+                <div class="contact-row">
+                  <div><label for="email">E-mail</label><input class="input" id="email" placeholder="voce@email.com"></div>
+                  <div><label for="assunto">Assunto *</label><select class="input" id="assunto"><option>Quero comprar</option><option>Quero alugar</option><option>Quero anunciar meu imóvel</option><option>Já sou cliente</option><option>Outro assunto</option></select></div>
+                </div>
+                <div><label for="bairro">Bairro de interesse</label><input class="input" id="bairro" placeholder="Vila Samaha, Ponte Alta, Santa Rita..."></div>
+                <div><label for="msg">Mensagem *</label><textarea class="textarea" id="msg" placeholder="Conte o que você procura, o prazo e o que não pode faltar."></textarea></div>
+                <label class="consent"><span class="checkbox"></span><span>Autorizo o contato da Iterlex sobre este assunto. O consentimento fica registrado com data, hora e versão do texto, e pode ser revogado a qualquer momento. <a href="#" style="color:var(--accent)">Política de privacidade</a>.</span></label>
+                <div class="contact-form__foot"><span><svg class="icon icon--sm"><use href="#i-lock"/></svg>Seus dados não são usados para outro fim.</span><button class="btn btn--primary" type="button">Enviar mensagem <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></button></div>
+              </form>
+            </section>
+
+            <aside class="contact-side">
+              <section class="contact-block">
+                <p class="eyebrow">Onde estamos</p>
+                <h5 class="was-h3">Rua Deputado<br>Oliveira Braga, 374</h5>
+                <p>Vila Samaha · Ponte Alta<br>Aparecida · SP · 12570-000</p>
+                <div class="contact-links">
+                  <a href="tel:+551231057199"><svg class="icon icon--sm"><use href="#i-phone"/></svg>(12) 3105-7199</a>
+                  <a href="https://www.openstreetmap.org/?mlat=-22.8456923&amp;mlon=-45.2297478#map=17/-22.84569/-45.22975" target="_blank" rel="noopener"><svg class="icon icon--sm"><use href="#i-map-pin"/></svg>Abrir rota no mapa</a>
+                </div>
+              </section>
+
+              <div class="contact-map">
+                <iframe title="Mapa da Iterlex em Aparecida" src="https://www.openstreetmap.org/export/embed.html?bbox=-45.2352%2C-22.8500%2C-45.2242%2C-22.8414&amp;layer=mapnik&amp;marker=-22.8456923%2C-45.2297478"></iframe>
+                <span class="contact-map__tag"><span class="dot"></span>190 m da Basílica Histórica</span>
+              </div>
+
+              <section class="contact-block contact-block--hours">
+                <p class="eyebrow">Horário</p>
+                <div class="contact-hours"><span>Segunda a sexta</span><b>9h às 18h</b></div>
+                <div class="contact-hours"><span>Sábado</span><b>9h às 12h</b></div>
+                <div class="contact-hours"><span>Domingo e feriado</span><b>Fechado</b></div>
+                <p class="contact-block__note">Visitas a imóveis são agendadas. O plantão do Santuário tem horário próprio em datas de romaria.</p>
+              </section>
+
+              <div class="contact-note"><svg class="icon icon--sm"><use href="#i-info"/></svg><p><b>Já é cliente?</b> O Portal do Cliente resolve segunda via, repasse e documentos sem passar pelo formulário.</p></div>
+            </aside>
+          </div>
+
+          <section class="contact-distances">
+            <div><span>Basílica Histórica</span><b>190 m</b></div>
+            <div><span>Santuário Nacional</span><b>720 m</b></div>
+            <div><span>Morro do Cruzeiro</span><b>850 m</b></div>
+            <div><span>Porto Itaguaçu</span><b>2,9 km</b></div>
+            <div><span>Rodovia Dutra</span><b>3,1 km</b></div>
+          </section>
+<footer class="site-footer">
+  <div class="site-footer__top">
+    <div>
+      <a class="site-logo" href="#"><strong>ITERLEX</strong><small>Imobiliária</small></a>
+      <p style="font-size:12px;color:var(--deep-muted);margin-top:10px;max-width:34ch;line-height:1.6">Rua Deputado Oliveira Braga, 374<br>Vila Samaha · Ponte Alta<br>Aparecida · SP · 12570-000</p>
+    </div>
+    <div class="site-footer__cols">
+      <div class="site-footer__col"><b>Imóveis</b><a href="#">Comprar</a><a href="#">Alugar</a><a href="#">Lançamentos</a></div>
+      <div class="site-footer__col"><b>Iterlex</b><a href="#">Sobre</a><a href="#">Contato</a><a href="#">Trabalhe conosco</a></div>
+      <div class="site-footer__col"><b>Atendimento</b><a href="tel:+551231057199">(12) 3105-7199</a><span>Seg a sáb · 9h às 18h</span><a href="#">Portal do cliente</a></div>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <span>© 2026 Iterlex Imobiliária · Aparecida, SP · Todos os direitos reservados</span>
+    <span>Política de privacidade · Termos de uso · LGPD</span>
+  </div>
+</footer>
+        </div>
+      </div>
+      <figcaption class="frame__caption"><span class="caption-index">01.8</span><p>O formulário declara a finalidade do contato e registra consentimento com versão do texto. Ao lado, o endereço real, o telefone e as distâncias conferidas no mapa.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="board" aria-labelledby="b9">
+    <div class="board__head">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">09 · Mobile · favoritos e conta</p>
+        <h2 class="board__title" id="b9">O que ficou salvo continua acessível.</h2>
+        <p class="board__desc">Favoritos com preço e bairro, conta com buscas salvas e privacidade. As duas telas completam a navegação mobile sem criar um aplicativo paralelo.</p>
+      </div>
+      <div class="board__tools"><button class="tool-btn" data-zoom><svg class="icon icon--sm"><use href="#i-eye"/></svg><span>Ver 1:1</span></button></div>
+    </div>
+    <div class="frames frames--phones">
+      <figure class="frame frame--phone" data-frame-w="390" data-frame-h="844">
+        <div class="frame__bar"><span><span class="frame__dot"></span><b>Favoritos</b> · mobile</span><span>390 × 844</span></div>
+        <div class="frame__viewport">
+          <div class="screen m-site">
+            <div class="m-site__head">
+              <span class="m-site__logo">ITERLEX</span>
+              <div class="row gap-2"><button class="m-site__icon" aria-label="Buscar"><svg class="icon icon--sm"><use href="#i-search"/></svg></button><button class="m-site__icon" aria-label="Menu"><svg class="icon icon--sm"><use href="#i-menu"/></svg></button></div>
+            </div>
+            <div class="m-fav-head">
+              <p class="eyebrow">Sua lista</p>
+              <h3 class="was-h1">Favoritos</h3>
+              <p>3 imóveis salvos · 1 com visita agendada</p>
+            </div>
+            <div class="m-fav-list">
+              <article class="m-fav">
+                <img src="assets/img/property-01.jpg" alt="Sala do apartamento na Vila Samaha" width="104" height="82">
+                <div>
+                  <p class="m-card__loc">Vila Samaha · Aparecida</p>
+                  <h4 class="was-h3">Apartamento com vista para a basílica</h4>
+                  <p class="m-card__price">R$ 2.400 <span>/mês</span></p>
+                  <p class="m-fav__note"><span class="dot"></span>Visita em 25/10 · 10h</p>
+                </div>
+                <button class="m-fav__heart" aria-label="Remover dos favoritos"><svg class="icon icon--sm"><use href="#i-heart"/></svg></button>
+              </article>
+              <article class="m-fav">
+                <img src="assets/img/property-03.jpg" alt="Sala da casa em Santa Rita" width="104" height="82">
+                <div>
+                  <p class="m-card__loc">Santa Rita · Aparecida</p>
+                  <h4 class="was-h3">Casa com quintal e varanda</h4>
+                  <p class="m-card__price">R$ 2.950 <span>/mês</span></p>
+                  <p class="m-fav__note">Pet friendly · 132 m²</p>
+                </div>
+                <button class="m-fav__heart" aria-label="Remover dos favoritos"><svg class="icon icon--sm"><use href="#i-heart"/></svg></button>
+              </article>
+              <article class="m-fav">
+                <img src="assets/img/property-06.jpg" alt="Fachada da casa na Vila Samaha" width="104" height="82">
+                <div>
+                  <p class="m-card__loc">Vila Samaha · Aparecida</p>
+                  <h4 class="was-h3">Casa de vila com jardim privativo</h4>
+                  <p class="m-card__price">R$ 780.000 <span>venda</span></p>
+                  <p class="m-fav__note">3 vagas · 320 m²</p>
+                </div>
+                <button class="m-fav__heart" aria-label="Remover dos favoritos"><svg class="icon icon--sm"><use href="#i-heart"/></svg></button>
+              </article>
+            </div>
+            <div class="m-fav-empty"><svg class="icon"><use href="#i-heart"/></svg><p>Salve um imóvel para comparar depois. A lista fica ligada à sua conta, não ao navegador.</p></div>
+            <nav class="m-tabbar" aria-label="Navegação móvel">
+              <span class="m-tab"><svg class="icon"><use href="#i-home"/></svg>Início</span>
+              <span class="m-tab"><svg class="icon"><use href="#i-search"/></svg>Buscar</span>
+              <span class="m-tab is-active"><svg class="icon"><use href="#i-heart"/></svg>Favoritos</span>
+              <span class="m-tab"><svg class="icon"><use href="#i-user"/></svg>Conta</span>
+            </nav>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="frame frame--phone" data-frame-w="390" data-frame-h="844">
+        <div class="frame__bar"><span><span class="frame__dot"></span><b>Conta</b> · mobile</span><span>390 × 844</span></div>
+        <div class="frame__viewport">
+          <div class="screen m-site">
+            <div class="m-site__head">
+              <span class="m-site__logo">ITERLEX</span>
+              <div class="row gap-2"><button class="m-site__icon" aria-label="Ajuda"><svg class="icon icon--sm"><use href="#i-info"/></svg></button><button class="m-site__icon" aria-label="Menu"><svg class="icon icon--sm"><use href="#i-menu"/></svg></button></div>
+            </div>
+            <div class="m-account-head">
+              <span class="m-account__avatar">HD</span>
+              <div><p class="eyebrow">Área do cliente</p><h3 class="was-h1">Helena Duarte</h3><p>Proprietária · 3 imóveis</p></div>
+            </div>
+            <div class="m-account-card">
+              <div><span>Próximo repasse</span><b>R$ 2.180</b></div>
+              <div><span>Crédito</span><b>10/11</b></div>
+              <button class="btn btn--primary btn--sm" type="button">Abrir portal</button>
+            </div>
+            <div class="m-account-menu">
+              <a href="#"><span><svg class="icon icon--sm"><use href="#i-heart"/></svg>Favoritos</span><span>3</span></a>
+              <a href="#"><span><svg class="icon icon--sm"><use href="#i-search"/></svg>Buscas salvas</span><span>2</span></a>
+              <a href="#"><span><svg class="icon icon--sm"><use href="#i-file"/></svg>Documentos</span><span>24</span></a>
+              <a href="#"><span><svg class="icon icon--sm"><use href="#i-message"/></svg>Atendimento</span><span>1</span></a>
+              <a href="#"><span><svg class="icon icon--sm"><use href="#i-shield"/></svg>Privacidade e LGPD</span><span></span></a>
+            </div>
+            <div class="m-account-foot">
+              <button class="btn btn--quiet" type="button" style="width:100%">Sair da conta</button>
+              <p>Versão 0.9 · conceito · sessão protegida</p>
+            </div>
+            <nav class="m-tabbar" aria-label="Navegação móvel">
+              <span class="m-tab"><svg class="icon"><use href="#i-home"/></svg>Início</span>
+              <span class="m-tab"><svg class="icon"><use href="#i-search"/></svg>Buscar</span>
+              <span class="m-tab"><svg class="icon"><use href="#i-heart"/></svg>Favoritos</span>
+              <span class="m-tab is-active"><svg class="icon"><use href="#i-user"/></svg>Conta</span>
+            </nav>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+
+</main>
+
+<footer class="review-footer">
+  <span><span class="dir">Frente anterior</span><a href="index.html"><svg class="icon icon--sm"><use href="#i-arrow-left"/></svg>Visão geral do ecossistema</a></span>
+  <a href="02-gestao.html"><span><span class="dir">Próxima frente</span>02 · Gestão administrativa</span><svg class="icon"><use href="#i-arrow-right"/></svg></a>
+</footer>
+
+<script src="assets/icons.js"></script>
+<script src="assets/canvas.js"></script>
+<script src="assets/tenant-core.js"></script>
+<script src="assets/tenant.js"></script>
+</body>
+</html>

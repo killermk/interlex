@@ -1,0 +1,17 @@
+{
+  "updatedAt": "2026-11-28T19:00:30Z",
+  "tenants": [
+    {
+      "slug": "iterlex",
+      "name": "Iterlex",
+      "vertical": "imobiliaria",
+      "status": "published"
+    },
+    {
+      "slug": "exemplo",
+      "name": "Soares Imóveis",
+      "vertical": "imobiliaria",
+      "status": "published"
+    }
+  ]
+}
